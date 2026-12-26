@@ -3,10 +3,10 @@
   "concept_id": "resink-hybrid-attention-sinks",
   "tier": "L3",
   "version": 1,
-  "renderer": "threejs",
-  "entry_file": "scene.html",
   "target_duration_sec": 44,
   "aspect_ratio": "9:16",
+  "renderer": "threejs",
+  "entry_file": "scene.html",
   "scene_class": "ReSinkHybridL3",
   "voice": {
     "provider": "elevenlabs",
@@ -20,7 +20,7 @@
       "url": "https://arxiv.org/abs/2612.32186"
     }
   ],
-  "youtube_id": null,
+  "youtube_id": "OGwApxGwuS8",
   "supersedes": null,
   "created_at": "2026-12-26T16:55:00Z"
 }

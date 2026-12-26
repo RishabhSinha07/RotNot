@@ -101,7 +101,7 @@ Smooth editorial SVG curve morphing and synchronized macro KPI tickers for finan
 | *Attention Is All You Need* (Vaswani et al., 2017) | `1706.03762` | `dot-product` (L1) → `self-attention` (L1) | Manim | Live on YouTube & Vercel |
 | *Looking Is Not Using: OVHead* (2026) | `2612.34997` | `qk-vs-ov-circuits` (L1) → `hidden-state-answer-direction` (L2) → `ovhead-reranking` (L3) | Manim | Live on YouTube & Vercel |
 | *FlashAttention* (Dao et al., 2022) | `2205.14135` | `gpu-memory-hierarchy` (L1) → `online-softmax-tiling` (L2) → `flash-attention` (L3) | Manim | Live on YouTube & Vercel |
-| *ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLMs* (Lu et al., 2026) | `2612.32186` | `resink-hybrid-attention-sinks` (L3) | Three.js 3D | Authored & visually verified |
+| *ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLMs* (Lu et al., 2026) | `2612.32186` | `resink-hybrid-attention-sinks` (L3) | Three.js 3D | Live on YouTube & Vercel |
 
 ---
 
