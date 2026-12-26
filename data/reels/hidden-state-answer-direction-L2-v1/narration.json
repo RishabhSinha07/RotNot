@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "To measure which passage helped an LLM write its answer, you need a target vector representing that answer. Problem: at reranking time, you don't have a ground-truth answer.",
+      "visual_cue": "Show problem statement card: No ground-truth answer at test time",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "dual_pass",
+      "text": "OVHead solves this in two fast forward passes on a frozen LLM. First, prompt it with the passages and query to generate a brief one-sentence answer, recording hidden state h_doc.",
+      "visual_cue": "Show Pass 1 box: Passages + Query -> Frozen LLM -> h_doc",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "subtract_prior",
+      "text": "Second, score that same short answer without any passages to get h_empty—the model's built-in prior knowledge. Subtract h_empty from h_doc.",
+      "visual_cue": "Show Pass 2 box (Empty + Query -> h_empty) and subtraction u_t = h_doc - h_empty",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "takeaway",
+      "text": "What remains is u_t: the pure answer direction added strictly by the retrieved passages. In our final part, we score every passage with positive OV projections.",
+      "visual_cue": "Highlight u_t vector badge and hand off to Part 5 OVHead Reranking",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

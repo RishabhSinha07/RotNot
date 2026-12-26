@@ -1,0 +1,28 @@
+{
+  "id": "gpu-memory-hierarchy",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "GPU Memory Wall (HBM vs. SRAM)",
+  "one_liner": "Standard attention is bottlenecked by slow GPU HBM reads and writes rather than math FLOPs, starving compute cores while tiny on-chip SRAM sits 10x faster.",
+  "tags": [
+    "gpu",
+    "systems",
+    "io-awareness",
+    "attention"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "self-attention",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2205.14135"
+  ],
+  "reels": {
+    "L1": [
+      "gpu-memory-hierarchy-L1-v1"
+    ]
+  }
+}

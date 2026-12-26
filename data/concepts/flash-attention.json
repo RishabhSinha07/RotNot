@@ -1,0 +1,32 @@
+{
+  "id": "flash-attention",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "FlashAttention: IO-Aware Exact Attention",
+  "one_liner": "Fuses tiled forward attention with on-chip backward recomputation to cut HBM accesses up to 9x, achieving linear memory and 3x faster GPT-2 training.",
+  "tags": [
+    "flash-attention",
+    "transformers",
+    "systems",
+    "long-context"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "online-softmax-tiling",
+      "strength": "required"
+    },
+    {
+      "concept_id": "gpu-memory-hierarchy",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2205.14135"
+  ],
+  "reels": {
+    "L3": [
+      "flash-attention-L3-v1"
+    ]
+  }
+}

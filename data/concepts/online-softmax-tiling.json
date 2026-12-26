@@ -1,0 +1,28 @@
+{
+  "id": "online-softmax-tiling",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "Tiling & Online Softmax",
+  "one_liner": "Splits Q, K, and V into SRAM-sized tiles and rescales running softmax statistics on the fly so exact attention never materializes the N x N matrix in HBM.",
+  "tags": [
+    "flash-attention",
+    "softmax",
+    "tiling",
+    "gpu"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "gpu-memory-hierarchy",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2205.14135"
+  ],
+  "reels": {
+    "L2": [
+      "online-softmax-tiling-L2-v1"
+    ]
+  }
+}

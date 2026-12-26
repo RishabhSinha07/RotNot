@@ -1,0 +1,32 @@
+{
+  "id": "resink-hybrid-attention-sinks",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "ReSink: Hybrid Attention Sinks",
+  "one_liner": "Why retaining recurrent state across a KV-cache eviction seam erases boundary attention sinks in hybrid LLMs, and how evaluating only the boundary token from zero state restores 1M-token stability.",
+  "tags": [
+    "hybrid-llms",
+    "attention-sinks",
+    "kv-cache",
+    "mamba",
+    "linear-recurrence",
+    "vllm",
+    "3d",
+    "simulation"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "self-attention",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2612.32186"
+  ],
+  "reels": {
+    "L3": [
+      "resink-hybrid-attention-sinks-L3-v1"
+    ]
+  }
+}

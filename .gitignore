@@ -1,0 +1,31 @@
+# Private user state and feedback logs (never commit personal data)
+local/
+
+# On-the-fly rendered videos, audio, exports, and Manim build artifacts
+.cache/
+exports/
+media/
+
+# Standalone public frontend repository (pushed separately to rotnot-web)
+site/
+
+# Renderer R&D bake-off & web-renderer node_modules
+experiments/renderer-bakeoff/node_modules
+experiments/renderer-bakeoff/out/
+tools/web-renderer/node_modules
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables / API keys
+.env
+.env.*
+
+# macOS
+.DS_Store

@@ -1,0 +1,28 @@
+{
+  "id": "hidden-state-answer-direction",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "Answer Direction Extraction",
+  "one_liner": "Subtracting a frozen LLM's hidden state without passages from its state with passages isolates the exact direction contributed by retrieved evidence.",
+  "tags": [
+    "rag",
+    "reranking",
+    "hidden-states",
+    "attribution"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "qk-vs-ov-circuits",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2612.34997"
+  ],
+  "reels": {
+    "L2": [
+      "hidden-state-answer-direction-L2-v1"
+    ]
+  }
+}

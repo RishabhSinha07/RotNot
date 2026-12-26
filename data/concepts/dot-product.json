@@ -1,0 +1,22 @@
+{
+  "id": "dot-product",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "Dot Product Similarity",
+  "one_liner": "Measures how closely two vectors point in the same direction—the core similarity score behind attention.",
+  "tags": [
+    "linear-algebra",
+    "fundamentals",
+    "embeddings"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "arxiv-1706.03762"
+  ],
+  "reels": {
+    "L1": [
+      "dot-product-L1-v1"
+    ]
+  }
+}

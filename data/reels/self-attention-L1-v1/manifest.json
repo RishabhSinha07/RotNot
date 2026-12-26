@@ -1,0 +1,29 @@
+{
+  "id": "self-attention-L1-v1",
+  "concept_id": "self-attention",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 35,
+  "aspect_ratio": "9:16",
+  "scene_class": "SelfAttentionL1",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "default_narrator",
+    "speed": 1.05
+  },
+  "credits": [
+    {
+      "source_id": "arxiv-2612.34997",
+      "display_text": "Part 2/5: Looking Is Not Using — Tang & Yang (2026, arXiv:2612.34997)",
+      "url": "https://arxiv.org/abs/2612.34997"
+    },
+    {
+      "source_id": "arxiv-1706.03762",
+      "display_text": "Foundation: Attention Is All You Need — Vaswani et al. (2017)",
+      "url": "https://arxiv.org/abs/1706.03762"
+    }
+  ],
+  "youtube_id": "BKDtHqTEzYE",
+  "supersedes": null,
+  "created_at": "2026-12-26T02:52:55.477978Z"
+}

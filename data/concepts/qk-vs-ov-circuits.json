@@ -1,0 +1,28 @@
+{
+  "id": "qk-vs-ov-circuits",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "QK vs. OV Circuits",
+  "one_liner": "Each attention head splits into two jobs: the QK circuit picks where to look, while the OV circuit decides what to write into the answer.",
+  "tags": [
+    "transformers",
+    "mechanistic-interpretability",
+    "attention"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "self-attention",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2612.34997",
+    "arxiv-1706.03762"
+  ],
+  "reels": {
+    "L1": [
+      "qk-vs-ov-circuits-L1-v1"
+    ]
+  }
+}

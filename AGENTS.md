@@ -1,0 +1,18 @@
+# RotNot — Agent Instructions
+
+RotNot is a local-first micro-learning platform that replaces doom-scrolling with 30–45s animated, voiceover-synced reels driven by a prerequisite knowledge graph and a multi-renderer router (`manim`, `remotion`, `html-gsap`, `threejs`).
+
+## Repository Rules
+- **Git tracks scripts & structured metadata only** (`data/`, `src/`, `tools/`, `.agents/skills/`).
+- **Never commit** rendered videos/audio (`.cache/`, `exports/`), `node_modules/`, or private user progress (`local/`).
+- **Route before authoring:** Run `uv run rotnot route <concept-id>` first so every reel uses the right renderer (`manim` for AI/math, `remotion` for SWE/system design/2-phase LeetCode, `html-gsap` for finance/data stories, `threejs` for 3D cars/drones/biotech/physics).
+- **Every reel must credit its source** in `manifest.json` (`credits`) and render the credit banner in the scene.
+- **No LaTeX assumed:** Use Manim `Text` / `MarkupText` + Unicode symbols in `scene.py` unless `pdflatex` is installed.
+- **Default YouTube Playlist:** Always target playlist `PLDIwsiFZv4ro` (*Research Papers Decoded*, stored in `data/config.json`) when exporting Shorts and run `uv run rotnot sync-youtube` after uploads to populate `youtube_id` in `manifest.json`.
+- Always run `uv run rotnot validate` after editing anything under `data/`.
+
+## Portable Skills (Antigravity, Claude CLI, or any agent)
+Skills live in `.agents/skills/` (symlinked at `.claude/skills/`):
+- `rotnot-ingest-paper` — Fetch an arXiv paper and expand `data/sources/` + `data/concepts/` DAG.
+- `rotnot-author-reel` — Route to the optimal renderer (`manim`/`remotion`/`html-gsap`/`threejs`), author a 30–45s voiceover-synced reel, test-render, and visually inspect `contact_sheet.png`.
+- `rotnot-improve-reel` — Upgrade `need_more`-flagged reels to `v2`.

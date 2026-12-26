@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "To keep Self-Attention inside tiny GPU SRAM, we have to split Q, K, and V into small blocks. One catch: softmax needs the maximum and sum across the entire row of length N.",
+      "visual_cue": "Show why standard softmax couples the full row of length N",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "tiling",
+      "text": "FlashAttention loads one small tile of Q, K, and V into fast SRAM at a time, computes its local attention scores, and immediately multiplies by the V tile—all inside one fused GPU kernel.",
+      "visual_cue": "Animate small Q_i, K_j, V_j tiles loaded into SRAM block",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "online_softmax",
+      "text": "To make block-by-block softmax mathematically exact, it tracks just two tiny running statistics per row: the current maximum m and denominator sum l. When a new tile updates m, it simply rescales the previous output.",
+      "visual_cue": "Show running (m, l) rescaling equation cleanly inside SRAM",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "paper_bridge",
+      "text": "No approximation, and the N by N matrix never touches HBM—shrinking memory from quadratic O of N squared to linear O of N. Next up: FlashAttention's backward pass and real speedups.",
+      "visual_cue": "Paper Bridge card: O(N^2) -> O(N) exact memory -> Next: Backward Recomputation",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

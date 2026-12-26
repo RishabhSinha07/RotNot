@@ -1,0 +1,21 @@
+{
+  "id": "ai-llms",
+  "name": "AI & Large Language Models",
+  "description": "Core mechanics, architectures, systems optimizations, and research papers behind modern LLMs.",
+  "entry_concepts": [
+    "dot-product",
+    "self-attention"
+  ],
+  "arxiv_categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI"
+  ],
+  "default_topics": [
+    "large language models",
+    "transformer attention",
+    "llm inference",
+    "reasoning",
+    "reinforcement learning"
+  ]
+}

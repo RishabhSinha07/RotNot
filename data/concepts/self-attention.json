@@ -1,0 +1,27 @@
+{
+  "id": "self-attention",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "Self-Attention",
+  "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
+  "tags": [
+    "transformers",
+    "architecture",
+    "attention"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "dot-product",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-1706.03762"
+  ],
+  "reels": {
+    "L1": [
+      "self-attention-L1-v1"
+    ]
+  }
+}

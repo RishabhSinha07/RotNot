@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hybrid_split",
+      "text": "Hybrid LLMs pair seventy-five percent recurrent layers like Mamba-2 with twenty-five percent softmax attention. Yet that twenty-five percent consumes over ninety percent of long-context memory—so serving engines evict old KV-cache blocks while keeping the compact recurrent state.",
+      "visual_cue": "3D hybrid pipeline: compact cyan recurrent core rail vs towering gold KV-cache blocks, anchored by glowing emerald Token-0 sink pillar (0.719)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "sink_collapse",
+      "text": "That eviction seam causes a hidden failure. Normally, starting from a zero linear state turns the first token into a shared attention sink. Carrying a non-zero recurrent state across the cut erases that trigger—collapsing the boundary sink over one thousand times and driving models into repetition loops.",
+      "visual_cue": "Crimson KV eviction plane slices old blocks; non-zero recurrent state floods the seam, shrinking sink pillar to 0.021 and tangling attention arcs into red loops",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "resink_fork",
+      "text": "Zero-value virtual sinks still break hybrid models because downstream recurrent layers depend on a non-zero sink value. Lu et al.'s ReSink solves this cleanly: evaluate only the new boundary token from a zero linear state to rebuild a fresh sink, while forwarding the intact prefix state to every token after.",
+      "visual_cue": "ReSink bypass bridge activates: S0=0 pulse hits only the boundary token raising emerald sink pillar to 0.766 while cyan prefix-state bridge arcs cleanly into subsequent tokens",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "paper_bridge",
+      "text": "No retraining, zero extra KV slots, no RoPE decay, and under zero-point-seven percent latency overhead. ReSink keeps hybrid LLMs loop-free to one million tokens and unlocks up to five-x higher goodput in vLLM and SGLang—from Lu et al., twenty twenty-six.",
+      "visual_cue": "Hero 3D orbit over stabilized high-speed hybrid pipeline with glowing ReSink bridge and final metrics: <0.7% overhead, 1M tokens, 4-5x goodput",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

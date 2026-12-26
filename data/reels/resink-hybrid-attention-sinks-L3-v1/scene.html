@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #080A10;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, sans-serif;
+      color: #F3F3F4;
+      position: relative;
+    }
+    #canvas-wrap { position: absolute; inset: 0; }
+
+    .header {
+      position: absolute; top: 68px; left: 56px; right: 56px; text-align: center; z-index: 10;
+    }
+    .header h1 {
+      font-size: 54px; font-weight: 800; letter-spacing: -0.025em;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+    }
+    .pill {
+      display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1.5px solid rgba(56, 189, 248, 0.52);
+      color: #7DD3FC; font-size: 20px; font-family: ui-monospace, Menlo, monospace;
+      font-weight: 700; letter-spacing: 0.06em;
+    }
+
+    .phase-banner {
+      position: absolute; top: 232px; left: 68px; right: 68px; z-index: 10;
+      padding: 15px 24px; border-radius: 16px;
+      background: rgba(13, 17, 26, 0.86); backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      text-align: center; font-family: ui-monospace, Menlo, monospace;
+      font-size: 23px; font-weight: 700; color: #7DD3FC;
+    }
+
+    .legend-row {
+      position: absolute; top: 312px; left: 68px; right: 68px; z-index: 10;
+      display: flex; justify-content: center; gap: 22px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 18px; color: #CBD5E1;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(13, 17, 26, 0.72); padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+    .callout-card {
+      position: absolute; bottom: 375px; left: 68px; right: 68px; z-index: 10;
+      padding: 16px 24px; border-radius: 16px;
+      background: rgba(13, 17, 26, 0.88); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      text-align: center; font-size: 23px; line-height: 1.35; color: #E2E8F0;
+      font-weight: 500;
+    }
+    .callout-card strong { color: #F8FAFC; font-weight: 700; }
+
+    .hud-grid {
+      position: absolute; bottom: 185px; left: 56px; right: 56px; z-index: 10;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .hud-card {
+      background: rgba(13, 17, 26, 0.88); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
+      padding: 18px 18px; text-align: center;
+    }
+    .hud-label {
+      font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: #94A3B8;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hud-val {
+      margin-top: 8px; font-family: ui-monospace, Menlo, monospace;
+      font-size: 33px; font-weight: 800; color: #F3F3F4;
+    }
+
+    .footer {
+      position: absolute; left: 56px; right: 56px; bottom: 60px; z-index: 10;
+      padding: 15px 22px; border-radius: 16px; background: rgba(13, 17, 26, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.11); text-align: center;
+      font-size: 21px; color: #94A3B8; font-family: ui-monospace, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="header">
+    <h1>ReSink: Hybrid Attention Sinks</h1>
+    <div class="pill">HYBRID LLMS · THREE.JS 3D STATE TRANSITIONS</div>
+  </div>
+
+  <div class="phase-banner" id="phase-banner">1. Hybrid 3:1 Architecture — Full KV Cache</div>
+
+  <div class="legend-row">
+    <div class="legend-item"><span class="dot" style="background:#38BDF8"></span>Recurrent State (75%)</div>
+    <div class="legend-item"><span class="dot" style="background:#F5B841"></span>KV Cache (25%)</div>
+    <div class="legend-item"><span class="dot" style="background:#3FB950"></span>Boundary Sink</div>
+  </div>
+
+  <div class="callout-card" id="callout-card">
+    <strong>Zero initial state (S₀ = 0)</strong> anchors Token 0 into a stable shared attention sink.
+  </div>
+
+  <div class="hud-grid">
+    <div class="hud-card">
+      <div class="hud-label" id="hud-l1">KV Memory Share</div>
+      <div class="hud-val" id="hud-v1" style="color:#F5B841;">&gt;90%</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label" id="hud-l2">Sink Weight</div>
+      <div class="hud-val" id="hud-v2" style="color:#3FB950;">0.719</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label" id="hud-l3">Generation</div>
+      <div class="hud-val" id="hud-v3" style="color:#7DD3FC;">STABLE</div>
+    </div>
+  </div>
+
+  <div class="footer" id="credit-footer">
+    ReSink — Lu et al. (2026, arXiv:2612.32186)
+  </div>
+
+  <script type="module">
+    import * as THREE from "/vendor/three/three.module.js";
+
+    // Populate credit from RotNot manifest when available
+    if (window.ROTNOT_MANIFEST?.credits?.[0]?.display_text) {
+      document.getElementById("credit-footer").textContent =
+        window.ROTNOT_MANIFEST.credits[0].display_text;
+    }
+
+    const b1 = window.rotnotBeat ? window.rotnotBeat("hybrid_split") : { start_sec: 0, duration_sec: 11 };
+    const b2 = window.rotnotBeat ? window.rotnotBeat("sink_collapse") : { start_sec: 11, duration_sec: 11 };
+    const b3 = window.rotnotBeat ? window.rotnotBeat("resink_fork") : { start_sec: 22, duration_sec: 11 };
+    const b4 = window.rotnotBeat ? window.rotnotBeat("paper_bridge") : { start_sec: 33, duration_sec: 10 };
+
+    const width = 1080, height = 1920;
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x080a10, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 160);
+    camera.position.set(8.5, 8.2, 13.5);
+    camera.lookAt(0, 0.8, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(1);
+    renderer.setClearColor(0x080a10, 1);
+    document.getElementById("canvas-wrap").appendChild(renderer.domElement);
+
+    // Studio lighting
+    scene.add(new THREE.AmbientLight(0x8fa3c4, 1.1));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+    keyLight.position.set(10, 18, 12);
+    scene.add(keyLight);
+    const cyanLight = new THREE.PointLight(0x38bdf8, 45, 36);
+    cyanLight.position.set(-7, 5, 4);
+    scene.add(cyanLight);
+    const goldLight = new THREE.PointLight(0xf5b841, 35, 36);
+    goldLight.position.set(7, 6, -3);
+    scene.add(goldLight);
+
+    // Subtle dark architectural floor grid
+    const grid = new THREE.GridHelper(34, 34, 0x243044, 0x131926);
+    grid.position.y = -1.6;
+    scene.add(grid);
+
+    // Main hybrid stage group
+    const stage = new THREE.Group();
+    scene.add(stage);
+
+    // --- 1. RECURRENT STATE CONDUIT (Left Rail, x = -2.4, Cyan) ---
+    const railGeo = new THREE.CylinderGeometry(0.24, 0.24, 17, 24);
+    railGeo.rotateX(Math.PI / 2);
+    const railMat = new THREE.MeshStandardMaterial({
+      color: 0x0ea5e9, emissive: 0x0369a1, emissiveIntensity: 0.45,
+      roughness: 0.25, metalness: 0.6, transparent: true, opacity: 0.72
+    });
+    const recurrentRail = new THREE.Mesh(railGeo, railMat);
+    recurrentRail.position.set(-2.5, 0.2, 0);
+    stage.add(recurrentRail);
+
+    // Compact recurrent state core (rotating glowing torus + sphere moving along the rail)
+    const stateCore = new THREE.Group();
+    const coreSphere = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.55, 2),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.65, roughness: 0.15 })
+    );
+    const coreRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.88, 0.08, 16, 40),
+      new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.8 })
+    );
+    stateCore.add(coreSphere, coreRing);
+    stateCore.position.set(-2.5, 0.2, -5);
+    stage.add(stateCore);
+
+    // --- 2. KV-CACHE MEMORY BLOCKS (Right Rail, x = +2.2, Gold -> Evicted on Z < 0) ---
+    const tokenCount = 12;
+    const kvBlocks = [];
+    const tokenNodes = [];
+    const zStart = -6.6;
+    const zStep = 1.2;
+
+    for (let i = 0; i < tokenCount; i++) {
+      const z = zStart + i * zStep;
+      const isPrefix = i < 5;      // Evicted prefix tokens
+      const isBoundary = i === 5;  // New window boundary token (seam)
+
+      // Token base pedestal along center conveyor (x = 0)
+      const ped = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1, 0.24, 0.72),
+        new THREE.MeshStandardMaterial({
+          color: isBoundary ? 0x3fb950 : 0x1e293b,
+          emissive: isBoundary ? 0x15803d : 0x0f172a,
+          emissiveIntensity: 0.5,
+          roughness: 0.4
+        })
+      );
+      ped.position.set(0, -1.25, z);
+      stage.add(ped);
+      tokenNodes.push({ mesh: ped, z, isPrefix, isBoundary });
+
+      // Tall gold KV-cache slab on right rail (x = +2.2)
+      const h = 1.6 + (i % 3) * 0.45;
+      const kvMat = new THREE.MeshStandardMaterial({
+        color: 0xf5b841, emissive: 0xb45309, emissiveIntensity: 0.35,
+        roughness: 0.25, metalness: 0.45, transparent: true, opacity: 0.92
+      });
+      const kv = new THREE.Mesh(new THREE.BoxGeometry(1.15, h, 0.68), kvMat);
+      kv.position.set(2.35, -1.25 + h / 2, z);
+      stage.add(kv);
+      kvBlocks.push({ mesh: kv, mat: kvMat, baseY: -1.25 + h / 2, z, isPrefix, isBoundary });
+    }
+
+    // --- 3. ATTENTION SINK PILLARS (Token 0 initial sink + Token 5 boundary sink) ---
+    function makeSinkPillar(zPos) {
+      const grp = new THREE.Group();
+      const pillarMat = new THREE.MeshStandardMaterial({
+        color: 0x3fb950, emissive: 0x22c55e, emissiveIntensity: 0.7,
+        roughness: 0.2, metalness: 0.35, transparent: true, opacity: 0.92
+      });
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.48, 4.2, 24), pillarMat);
+      pillar.position.y = 2.1;
+      grp.add(pillar);
+
+      const haloMat = new THREE.MeshBasicMaterial({ color: 0x7ee787, transparent: true, opacity: 0.75 });
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.06, 12, 36), haloMat);
+      halo.rotation.x = Math.PI / 2;
+      halo.position.y = 4.25;
+      grp.add(halo);
+
+      grp.position.set(0, -1.15, zPos);
+      stage.add(grp);
+      return { grp, pillar, pillarMat, halo, haloMat };
+    }
+
+    const initialSink = makeSinkPillar(zStart);                 // Token 0
+    const boundarySink = makeSinkPillar(zStart + 5 * zStep);    // Token 5 (new seam boundary)
+    boundarySink.grp.scale.set(1, 0.01, 1);
+
+    // --- 4. CRIMSON KV EVICTION SEAM LASER PLANE (between token 4 and 5) ---
+    const seamZ = zStart + 4.5 * zStep;
+    const seamMat = new THREE.MeshBasicMaterial({
+      color: 0xf43f5e, transparent: true, opacity: 0.0, side: THREE.DoubleSide
+    });
+    const seamPlane = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 5.2), seamMat);
+    seamPlane.position.set(0, 1.0, seamZ);
+    stage.add(seamPlane);
+
+    const seamFrame = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.PlaneGeometry(8.8, 5.2)),
+      new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.0 })
+    );
+    seamFrame.position.copy(seamPlane.position);
+    stage.add(seamFrame);
+
+    // --- 5. RESINK ZERO-STATE PULSE & PREFIX-STATE BYPASS BRIDGE ---
+    // Glowing cyan bridge arcing from before seam (token 4, x=-2.5) OVER boundary (token 5) to token 6 (x=-2.5)
+    const bridgeCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.5, 0.25, zStart + 4 * zStep),
+      new THREE.Vector3(-3.6, 2.35, zStart + 5 * zStep),
+      new THREE.Vector3(-2.5, 0.25, zStart + 6 * zStep),
+    ]);
+    const bridgeMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.85,
+      transparent: true, opacity: 0.0
+    });
+    const bypassBridge = new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve, 40, 0.14, 12, false), bridgeMat);
+    stage.add(bypassBridge);
+
+    // Zero-state S0=0 crisp white/emerald pulse sphere injecting cleanly into boundary token 5
+    const zeroPulseMat = new THREE.MeshStandardMaterial({
+      color: 0xecfdf5, emissive: 0x3fb950, emissiveIntensity: 1.0,
+      transparent: true, opacity: 0.0
+    });
+    const zeroPulse = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 20), zeroPulseMat);
+    zeroPulse.position.set(0, 3.6, zStart + 5 * zStep);
+    stage.add(zeroPulse);
+
+    // --- 6. DYNAMIC ATTENTION ARCS (from active window tokens i=6..11 back to sink) ---
+    const attentionArcs = [];
+    for (let i = 6; i < tokenCount; i++) {
+      const geo = new THREE.BufferGeometry();
+      const mat = new THREE.LineBasicMaterial({ color: 0x7ee787, transparent: true, opacity: 0.8 });
+      const line = new THREE.Line(geo, mat);
+      stage.add(line);
+      attentionArcs.push({ line, mat, tokenIdx: i, z: zStart + i * zStep });
+    }
+
+    // Chaotic red loop rings (appear during Beat 2 repetition collapse)
+    const chaosRings = [];
+    for (let i = 0; i < 4; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.0 });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95 + i * 0.35, 0.05, 10, 40), mat);
+      ring.position.set(0, 1.3 + i * 0.45, zStart + (7 + i) * zStep);
+      stage.add(ring);
+      chaosRings.push({ ring, mat, idx: i });
+    }
+
+    function smoothstep(e0, e1, x) {
+      const t = Math.max(0, Math.min(1, (x - e0) / Math.max(0.001, e1 - e0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function updateArc(arcObj, targetZ, targetY, chaosAmp, sec) {
+      const pts = [];
+      const z0 = arcObj.z;
+      const steps = 28;
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const z = z0 + (targetZ - z0) * u;
+        const arch = Math.sin(u * Math.PI) * (2.2 + (arcObj.tokenIdx - 5) * 0.32);
+        const y = -0.9 + (targetY + 0.9) * u + arch + chaosAmp * Math.sin(u * 14 + sec * 6 + arcObj.tokenIdx);
+        const x = (1 - u) * 0.4 + chaosAmp * 0.7 * Math.cos(u * 12 - sec * 5 + arcObj.tokenIdx);
+        pts.push(new THREE.Vector3(x, y, z));
+      }
+      arcObj.line.geometry.setFromPoints(pts);
+    }
+
+    const bannerEl = document.getElementById("phase-banner");
+    const calloutEl = document.getElementById("callout-card");
+    const l1 = document.getElementById("hud-l1"), v1 = document.getElementById("hud-v1");
+    const l2 = document.getElementById("hud-l2"), v2 = document.getElementById("hud-v2");
+    const l3 = document.getElementById("hud-l3"), v3 = document.getElementById("hud-v3");
+
+    window.__renderAt = (sec) => {
+      const t1End = b2.start_sec;
+      const t2End = b3.start_sec;
+      const t3End = b4.start_sec;
+
+      // Smooth transitions between the 4 beats
+      const pEvict = smoothstep(t1End, t1End + 2.2, sec);
+      const pResink = smoothstep(t2End, t2End + 2.4, sec);
+      const pBridge = smoothstep(t3End, t3End + 2.0, sec);
+
+      // Rotate & glide recurrent state core
+      coreSphere.rotation.y = sec * 1.4;
+      coreRing.rotation.x = sec * 2.1;
+      coreRing.rotation.z = sec * 1.2;
+
+      if (pResink > 0.2) {
+        // Ride over the ReSink bypass bridge continuously!
+        const loopT = (sec * 0.45) % 1;
+        const pos = bridgeCurve.getPoint(loopT);
+        stateCore.position.copy(pos);
+      } else {
+        const zGlide = zStart + ((sec * 2.2) % (tokenCount * zStep));
+        stateCore.position.set(-2.5, 0.25, zGlide);
+      }
+
+      // Evict prefix KV blocks (indices 0..4) downward & fade during Beat 2+
+      for (const kv of kvBlocks) {
+        if (kv.isPrefix) {
+          kv.mesh.position.y = kv.baseY - pEvict * 3.8;
+          kv.mat.opacity = Math.max(0.05, 0.92 * (1 - pEvict));
+        } else {
+          kv.mesh.position.y = kv.baseY + Math.sin(sec * 2 + kv.z) * 0.04;
+          kv.mat.opacity = 0.92;
+        }
+      }
+
+      // Initial Token-0 sink collapses when prefix KV is evicted
+      const initScaleY = Math.max(0.01, 1 - pEvict);
+      initialSink.grp.scale.set(1, initScaleY, 1);
+      initialSink.pillarMat.opacity = Math.max(0.0, 0.92 * (1 - pEvict));
+      initialSink.haloMat.opacity = Math.max(0.0, 0.75 * (1 - pEvict));
+
+      // Eviction seam laser plane visible in Beat 2 (crimson), softens to cyan-tinted gate in Beat 3+
+      seamMat.opacity = pEvict * (0.22 * (1 - pResink * 0.65));
+      seamFrame.material.opacity = pEvict * (0.85 * (1 - pResink * 0.5));
+      seamMat.color.setHex(pResink > 0.5 ? 0x38bdf8 : 0xf43f5e);
+      seamFrame.material.color.setHex(pResink > 0.5 ? 0x7dd3fc : 0xfb7185);
+
+      // Boundary Sink (Token 5):
+      // Beat 2 (eviction without ReSink): tiny unstable red nub (height 0.14)
+      // Beat 3+ (ReSink): rises smoothly to tall glowing emerald beacon (height 1.08)!
+      const bScale = pEvict * (0.14 * (1 - pResink) + 1.08 * pResink);
+      boundarySink.grp.scale.set(1, Math.max(0.01, bScale), 1);
+      boundarySink.pillarMat.color.setHex(pResink > 0.35 ? 0x3fb950 : 0xf43f5e);
+      boundarySink.pillarMat.emissive.setHex(pResink > 0.35 ? 0x22c55e : 0xe11d48);
+      boundarySink.haloMat.color.setHex(pResink > 0.35 ? 0x7ee787 : 0xfb7185);
+      boundarySink.halo.rotation.z = sec * 1.5;
+
+      // ReSink bypass bridge & S0=0 pulse
+      bridgeMat.opacity = pResink * 0.92;
+      zeroPulseMat.opacity = pResink * (0.55 + 0.45 * Math.sin(sec * 5));
+      zeroPulse.position.y = 3.6 - ((sec * 1.8) % 1) * 2.2;
+
+      // Attention arcs: point to Token 0 in Beat 1, tangle red in Beat 2, lock cleanly onto Boundary Sink (Token 5) in Beat 3+
+      const chaos = pEvict * (1 - pResink);
+      const targetZ = zStart + (pEvict > 0.4 ? 5 * zStep : 0);
+      const targetY = pEvict > 0.4 ? (pResink > 0.35 ? 3.2 : 0.2) : 3.0;
+
+      for (const a of attentionArcs) {
+        updateArc(a, targetZ, targetY, chaos * 0.9, sec);
+        a.mat.color.setHex(chaos > 0.35 ? 0xf43f5e : (pResink > 0.4 ? 0x7ee787 : 0xf5b841));
+        a.mat.opacity = 0.72 + 0.2 * Math.sin(sec * 3 + a.tokenIdx);
+      }
+
+      // Chaos repetition-loop rings (Beat 2 only)
+      for (const c of chaosRings) {
+        c.mat.opacity = chaos * 0.78;
+        c.ring.rotation.x = sec * 2.5 + c.idx;
+        c.ring.rotation.y = sec * 1.8 - c.idx;
+      }
+
+      // Cinematic camera orbit tuned per beat
+      const orbitAngle = 0.56 + Math.sin(sec * 0.22) * 0.28 + pBridge * 0.42;
+      const camR = 14.8 - pResink * 1.1 + pBridge * 1.4;
+      camera.position.set(
+        Math.sin(orbitAngle) * camR,
+        7.8 + Math.cos(sec * 0.3) * 0.7,
+        Math.cos(orbitAngle) * camR + 1.2
+      );
+      camera.lookAt(0, 0.7, pEvict * 1.3);
+
+      // Sync HUD & callout card strictly to beat timestamps
+      if (sec < t1End) {
+        bannerEl.textContent = "1. Hybrid 3:1 Architecture — Full KV Cache";
+        bannerEl.style.color = "#7DD3FC";
+        calloutEl.innerHTML =
+          "<strong>75% recurrent layers</strong> hold constant state, while <strong>25% attention</strong> consumes <strong>&gt;90%</strong> of KV-cache VRAM.";
+        l1.textContent = "KV Memory Share"; v1.textContent = ">90%"; v1.style.color = "#F5B841";
+        l2.textContent = "Sink Weight"; v2.textContent = "0.719"; v2.style.color = "#3FB950";
+        l3.textContent = "Generation"; v3.textContent = "STABLE"; v3.style.color = "#7DD3FC";
+      } else if (sec < t2End) {
+        bannerEl.textContent = "2. Eviction Seam Erases the Boundary Sink";
+        bannerEl.style.color = "#FB7185";
+        calloutEl.innerHTML =
+          "Carrying <strong>non-zero state (Sₜ ≠ 0)</strong> across the cut erases the sink trigger — a <strong>1,050× sink collapse</strong>.";
+        l1.textContent = "Boundary State"; v1.textContent = "Sₜ ≠ 0"; v1.style.color = "#FB7185";
+        l2.textContent = "Sink Weight"; v2.textContent = "0.021"; v2.style.color = "#F43F5E";
+        l3.textContent = "Failure Mode"; v3.textContent = "LOOPS"; v3.style.color = "#F43F5E";
+      } else if (sec < t3End) {
+        bannerEl.textContent = "3. ReSink: Zero-State Boundary + Prefix Bypass";
+        bannerEl.style.color = "#7EE787";
+        calloutEl.innerHTML =
+          "Evaluate <strong>only the boundary token</strong> from <strong>S₀ = 0</strong>, then forward intact prefix state to every token after.";
+        l1.textContent = "Boundary Init"; v1.textContent = "S₀ = 0"; v1.style.color = "#7EE787";
+        l2.textContent = "Sink Weight"; v2.textContent = "0.766"; v2.style.color = "#3FB950";
+        l3.textContent = "Extra KV Slots"; v3.textContent = "0 SLOTS"; v3.style.color = "#7DD3FC";
+      } else {
+        bannerEl.textContent = "4. Loop-Free to 1M Tokens in vLLM & SGLang";
+        bannerEl.style.color = "#F5B841";
+        calloutEl.innerHTML =
+          "<strong>Training-free</strong>, zero RoPE decay, and drop-in compatible with <strong>vLLM</strong> &amp; <strong>SGLang</strong>.";
+        l1.textContent = "Latency Cost"; v1.textContent = "<0.7%"; v1.style.color = "#7EE787";
+        l2.textContent = "Stable Context"; v2.textContent = "1M TOK"; v2.style.color = "#7DD3FC";
+        l3.textContent = "Valid Goodput"; v3.textContent = "4–5×"; v3.style.color = "#F5B841";
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    window.__renderAt(0);
+  </script>
+</body>
+</html>

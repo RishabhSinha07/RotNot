@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "With our pure answer direction u_t ready, one problem remains: most passage tokens are filler. Their OV vectors point away from u_t, creating negative scores that cancel out real answer tokens.",
+      "visual_cue": "Show token OV contributions: mostly negative/noisy vs two strong positive peaks",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "formula",
+      "text": "OVHead fixes this with positive projection clipping: for each passage token n, multiply calibrated attention a_{t,n} by max(⟨W_O v_n, u_t⟩, 0), so unrelated tokens contribute zero instead of dragging the score down.",
+      "visual_cue": "Display core equation card: Score = Σ a_{t,n} · max(⟨W_O v_n, u_t⟩, 0)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "head_selection",
+      "text": "Next, it calibrates once on a tiny labeled set to pick only the top deeper OV heads—roughly half of which differ from QK heads and sit in middle-to-upper Transformer layers.",
+      "visual_cue": "Show Transformer layer stack highlighting selected deeper OV heads",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "takeaway",
+      "text": "Zero fine-tuning required: OVHead beats QK baselines by up to 4.1 NDCG@10 on BEIR and 3.3 points on BRIGHT-Pro reasoning search—from Tang and Yang, 2026.",
+      "visual_cue": "Show benchmark gain cards: BEIR +4.1 NDCG@10 and BRIGHT-Pro +3.3",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

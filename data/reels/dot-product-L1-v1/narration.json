@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Inside an LLM, every word is just a list of numbers—a vector pointing somewhere in space. So how does a model tell if two words match?",
+      "visual_cue": "Show two 2D arrows representing word vectors",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "aligned",
+      "text": "It computes their dot product. Multiply matching coordinates and add them up. When two vectors point in the same direction, their dot product is large and positive.",
+      "visual_cue": "Animate aligned vectors with glowing green +0.94 score bar",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "orthogonal",
+      "text": "Rotate one vector ninety degrees away, and the dot product drops to zero. Point them in opposite directions, and it turns negative.",
+      "visual_cue": "Rotate vector to 90 degrees (0.00) and 180 degrees (-0.94)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "takeaway",
+      "text": "Why does this matter for Tang and Yang's 2026 paper, Looking Is Not Using? Because standard rerankers stop at Q-K dot products—showing where an LLM looks, not what it uses. Next up: Self-Attention.",
+      "visual_cue": "Show Paper Bridge card linking Q·K dot product to OVHead (2026) and next episode",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

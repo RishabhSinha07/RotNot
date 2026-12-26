@@ -1,0 +1,32 @@
+{
+  "id": "ovhead-reranking",
+  "domain_ids": [
+    "ai-llms"
+  ],
+  "title": "OVHead Reranking",
+  "one_liner": "Scores retrieved passages by positive OV-circuit projections along the answer direction across calibrated deeper attention heads.",
+  "tags": [
+    "rag",
+    "reranking",
+    "ov-circuit",
+    "training-free"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "hidden-state-answer-direction",
+      "strength": "required"
+    },
+    {
+      "concept_id": "qk-vs-ov-circuits",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "arxiv-2612.34997"
+  ],
+  "reels": {
+    "L3": [
+      "ovhead-reranking-L3-v1"
+    ]
+  }
+}

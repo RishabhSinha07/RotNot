@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #070B14;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, sans-serif;
+      color: #F8FAFC;
+      position: relative;
+    }
+    #canvas-wrap { position: absolute; inset: 0; }
+    .header {
+      position: absolute; top: 76px; left: 64px; right: 64px; text-align: center; z-index: 10;
+    }
+    .header h1 { font-size: 62px; font-weight: 800; letter-spacing: -0.025em; }
+    .pill {
+      display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 999px;
+      background: rgba(163,113,247,0.16); border: 1.5px solid rgba(163,113,247,0.55);
+      color: #C4B5FD; font-size: 21px; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .legend {
+      position: absolute; bottom: 185px; left: 68px; right: 68px; z-index: 10;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    .pair-card {
+      background: rgba(15, 20, 34, 0.86); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255,255,255,0.12); border-radius: 22px;
+      padding: 24px 28px; text-align: center;
+    }
+    .pair-title { font-family: ui-monospace, Menlo, monospace; font-size: 32px; font-weight: 800; }
+    .pair-sub { margin-top: 8px; font-size: 21px; color: #94A3B8; }
+    .footer {
+      position: absolute; left: 68px; right: 68px; bottom: 62px; z-index: 10;
+      padding: 16px 24px; border-radius: 16px; background: rgba(15, 20, 34, 0.9);
+      border: 1.5px solid rgba(255,255,255,0.1); text-align: center;
+      font-size: 22px; color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div class="header">
+    <h1>DNA Double Helix</h1>
+    <div class="pill">THREE.JS WEBGL 3D · BIOTECH &amp; SCIENCE</div>
+  </div>
+  <div class="legend">
+    <div class="pair-card" style="border-color: rgba(63,185,80,0.5);">
+      <div class="pair-title" style="color:#7EE787;">A ↔ T</div>
+      <div class="pair-sub">2 Hydrogen Bonds</div>
+    </div>
+    <div class="pair-card" style="border-color: rgba(88,166,255,0.5);">
+      <div class="pair-title" style="color:#79C0FF;">G ↔ C</div>
+      <div class="pair-sub">3 Hydrogen Bonds</div>
+    </div>
+  </div>
+  <div class="footer">
+    Engine 4/4: Three.js WebGL 3D (Headless Chrome)  ·  Sector: Biotech &amp; 3D Science
+  </div>
+
+  <script type="module">
+    import * as THREE from "../node_modules/three/build/three.module.js";
+
+    const width = 1080, height = 1920;
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x070b14, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    camera.position.set(0, 0.4, 15.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(1);
+    document.getElementById("canvas-wrap").appendChild(renderer.domElement);
+
+    // Studio 3-point lighting
+    scene.add(new THREE.AmbientLight(0x8aa4d6, 0.9));
+    const keyLight = new THREE.PointLight(0x58a6ff, 55, 40);
+    keyLight.position.set(6, 8, 10);
+    scene.add(keyLight);
+    const rimLight = new THREE.PointLight(0xa371f7, 45, 40);
+    rimLight.position.set(-7, -5, 8);
+    scene.add(rimLight);
+    const warmLight = new THREE.PointLight(0xf5b841, 25, 35);
+    warmLight.position.set(0, -9, 6);
+    scene.add(warmLight);
+
+    // Build 3D DNA Double Helix
+    const helix = new THREE.Group();
+    const pairs = 22;
+    const radius = 2.05;
+    const heightSpan = 11.2;
+
+    const matBackboneA = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.45, roughness: 0.25 });
+    const matBackboneB = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.45, roughness: 0.25 });
+    const matAT = new THREE.MeshStandardMaterial({ color: 0x3fb950, emissive: 0x164e2a, roughness: 0.28, metalness: 0.2 });
+    const matGC = new THREE.MeshStandardMaterial({ color: 0x58a6ff, emissive: 0x123266, roughness: 0.28, metalness: 0.2 });
+
+    const sphereGeo = new THREE.SphereGeometry(0.28, 24, 24);
+    const rungGeo = new THREE.CylinderGeometry(0.11, 0.11, radius * 1.9, 16);
+    rungGeo.rotateZ(Math.PI / 2);
+
+    const curvePtsA = [];
+    const curvePtsB = [];
+
+    for (let i = 0; i < pairs; i++) {
+      const t = i / (pairs - 1);
+      const y = (t - 0.5) * heightSpan + 0.35;
+      const angle = t * Math.PI * 3.4;
+
+      const ax = Math.cos(angle) * radius;
+      const az = Math.sin(angle) * radius;
+      const bx = -ax;
+      const bz = -az;
+      curvePtsA.push(new THREE.Vector3(ax, y, az));
+      curvePtsB.push(new THREE.Vector3(bx, y, bz));
+
+      const sA = new THREE.Mesh(sphereGeo, matBackboneA);
+      sA.position.set(ax, y, az);
+      const sB = new THREE.Mesh(sphereGeo, matBackboneB);
+      sB.position.set(bx, y, bz);
+      helix.add(sA, sB);
+
+      const rung = new THREE.Mesh(rungGeo, i % 2 === 0 ? matAT : matGC);
+      rung.position.set(0, y, 0);
+      rung.rotation.y = -angle;
+      helix.add(rung);
+    }
+
+    const tubeA = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePtsA), 120, 0.12, 12, false),
+      matBackboneA
+    );
+    const tubeB = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePtsB), 120, 0.12, 12, false),
+      matBackboneB
+    );
+    helix.add(tubeA, tubeB);
+    helix.rotation.z = 0.18;
+    scene.add(helix);
+
+    // Ambient floating particles for 3D depth
+    const pGeo = new THREE.BufferGeometry();
+    const pArr = new Float32Array(240 * 3);
+    for (let i = 0; i < 240; i++) {
+      pArr[i * 3] = (Math.sin(i * 12.7) * 8);
+      pArr[i * 3 + 1] = (Math.cos(i * 7.3) * 10);
+      pArr[i * 3 + 2] = (Math.sin(i * 3.9) * 8) - 2;
+    }
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pArr, 3));
+    const particles = new THREE.Points(
+      pGeo,
+      new THREE.PointsMaterial({ color: 0x64748b, size: 0.09, transparent: true, opacity: 0.55 })
+    );
+    scene.add(particles);
+
+    window.__renderAt = (sec) => {
+      helix.rotation.y = sec * 0.95;
+      helix.position.y = Math.sin(sec * 0.9) * 0.25;
+      camera.position.z = 15.5 - Math.sin(sec * 0.45) * 1.4;
+      particles.rotation.y = sec * 0.15;
+      renderer.render(scene, camera);
+    };
+
+    window.__renderAt(0);
+    window.__ready = true;
+  </script>
+</body>
+</html>

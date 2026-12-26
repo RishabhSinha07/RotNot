@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Read this sentence: The trophy did not fit in the suitcase because it was too big. How does an LLM know what 'it' refers to?",
+      "visual_cue": "Show sentence with 'it' highlighted in yellow",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "qkv_intro",
+      "text": "Self-attention lets every word ask every other word a question in parallel. The word 'it' sends out a Query looking for a noun.",
+      "visual_cue": "Show token boxes and Query beam from 'it' to 'trophy' and 'suitcase'",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "weights",
+      "text": "Using dot products against each word's Key, 'it' scores high on 'trophy' and low on 'suitcase', then pulls in mostly 'trophy's Value.",
+      "visual_cue": "Animate attention weight bars: trophy 0.78, suitcase 0.14, other 0.08",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "takeaway",
+      "text": "That's the exact mechanism Tang and Yang dissect in 2026: instead of trusting Q-K weights to rank passages, OVHead tracks what the Value side actually writes. Next up: QK versus OV circuits.",
+      "visual_cue": "Show Paper Bridge card connecting Self-Attention Value routing to OVHead (2026)",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

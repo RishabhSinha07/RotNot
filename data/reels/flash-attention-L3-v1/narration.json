@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "With tiled forward attention solved, one big question remains: backpropagation. Normally training saves the massive N by N attention matrix to compute gradients.",
+      "visual_cue": "Show backward pass memory problem: saving N x N ruins O(N) memory",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "recompute",
+      "text": "FlashAttention uses a counterintuitive trick: store only the tiny softmax stats m and l, then recompute attention blocks on-chip in SRAM during the backward pass. Doing more math actually runs faster because it skips slow HBM reads.",
+      "visual_cue": "Show Recompute in SRAM vs Read N x N from HBM comparison",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "io_bound",
+      "text": "Dao et al. prove FlashAttention cuts HBM accesses to O of N squared d squared over M—up to nine times fewer HBM trips than standard attention, and asymptotically optimal across SRAM sizes.",
+      "visual_cue": "Highlight IO complexity equation O(N^2 d^2 M^-1) and 9x fewer HBM accesses",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "paper_bridge",
+      "text": "The payoff: 3x faster GPT-2 training, 15 percent faster BERT-large than the MLPerf record, and the first Transformer to solve 16K Path-X and 64K Path-256—exact attention, unlocked by IO-awareness, from Dao et al., 2022.",
+      "visual_cue": "Show benchmark win cards: 3x GPT-2, 9x less HBM IO, 16K-64K context",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

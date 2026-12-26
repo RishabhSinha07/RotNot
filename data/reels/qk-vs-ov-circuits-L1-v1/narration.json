@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Ask an LLM: Anna's delivery is box 84. Where was Anna's package left? One passage repeats the question and says nobody knew. Another says reception signed for box 84 at the front desk.",
+      "visual_cue": "Show Query + Distractor d1 vs Relevant d2 passage cards",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "qk_trap",
+      "text": "Standard QK attention gets fooled by word overlap. It stares hard at the useless distractor—scoring 1.12 versus only 0.45 on the real answer.",
+      "visual_cue": "Show QK Attention card ranking d1 > d2 with red X",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "two_circuits",
+      "text": "Yet the LLM still answers front desk! Why? Because every attention head has two circuits: QK decides where to look, while the OV circuit decides what information actually gets written into the answer.",
+      "visual_cue": "Split diagram showing QK (Where to Look) vs OV (What to Write)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "takeaway",
+      "text": "Measure the OV circuit instead, and the relevant passage jumps to 2.56 while the distractor drops to 0.19. Next up: how OVHead extracts the answer direction without ground truth.",
+      "visual_cue": "Show OVHead card ranking d2 (2.56) > d1 (0.19) with forward handoff to Part 4",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Why is standard Self-Attention so slow on long prompts? Most people blame the matrix math. On modern GPUs, the real bottleneck isn't math—it's moving data.",
+      "visual_cue": "Contrast GPU Compute vs Memory Traffic bottleneck",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "hierarchy",
+      "text": "An NVIDIA A100 has two main memory tiers: tiny on-chip SRAM—just 20 megabytes total, blazing at 19 terabytes per second—and huge HBM, up to 80 gigabytes, but ten times slower at 1.5 to 2 terabytes per second.",
+      "visual_cue": "Show clean visual hierarchy: Fast tiny SRAM (19 TB/s) vs Huge slow HBM (1.5-2 TB/s)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "hbm_thrash",
+      "text": "Standard attention builds the giant N by N score matrix, writes it out to slow HBM, reads it back for softmax, writes it again, and reads it a third time to multiply by V. Your compute cores sit idle waiting on memory.",
+      "visual_cue": "Animate repeated back-and-forth HBM trips for N x N matrices S and P",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "paper_bridge",
+      "text": "In FlashAttention, Dao et al. prove standard attention is IO-bound, not compute-bound. Next up: how tiling and online softmax avoid ever writing that N by N matrix to HBM.",
+      "visual_cue": "Paper Bridge card: IO-Aware Attention -> Next: Tiling & Online Softmax",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

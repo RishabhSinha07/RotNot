@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #070A12;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, sans-serif;
+      color: #F3F3F4;
+      position: relative;
+    }
+    #canvas-wrap { position: absolute; inset: 0; }
+    .header {
+      position: absolute; top: 70px; left: 60px; right: 60px; text-align: center; z-index: 10;
+    }
+    .header h1 { font-size: 58px; font-weight: 800; letter-spacing: -0.025em; text-shadow: 0 6px 24px rgba(0,0,0,0.7); }
+    .pill {
+      display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 999px;
+      background: rgba(63,185,80,0.16); border: 1.5px solid rgba(63,185,80,0.55);
+      color: #7EE787; font-size: 20px; font-family: ui-monospace, Menlo, monospace;
+      font-weight: 700; letter-spacing: 0.06em;
+    }
+    .phase-banner {
+      position: absolute; top: 236px; left: 80px; right: 80px; z-index: 10;
+      padding: 14px 24px; border-radius: 14px;
+      background: rgba(12, 16, 26, 0.84); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      text-align: center; font-family: ui-monospace, Menlo, monospace;
+      font-size: 23px; font-weight: 700; color: #F5B841;
+    }
+    .hud-grid {
+      position: absolute; bottom: 185px; left: 60px; right: 60px; z-index: 10;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .hud-card {
+      background: rgba(12, 16, 26, 0.86); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255,255,255,0.12); border-radius: 20px;
+      padding: 20px 22px; text-align: center;
+    }
+    .hud-label {
+      font-family: ui-monospace, Menlo, monospace; font-size: 17px; color: #8B8B96;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hud-val {
+      margin-top: 8px; font-family: ui-monospace, Menlo, monospace;
+      font-size: 36px; font-weight: 800; color: #F3F3F4;
+    }
+    .footer {
+      position: absolute; left: 60px; right: 60px; bottom: 60px; z-index: 10;
+      padding: 15px 22px; border-radius: 16px; background: rgba(12, 16, 26, 0.9);
+      border: 1.5px solid rgba(255,255,255,0.1); text-align: center;
+      font-size: 21px; color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div class="header">
+    <h1>MPC Path Planning</h1>
+    <div class="pill">THREE.JS 3D SIMULATION · AUTONOMOUS SYSTEMS</div>
+  </div>
+  <div class="phase-banner" id="phase-banner">1. LiDAR Scans Road Ahead</div>
+
+  <div class="hud-grid">
+    <div class="hud-card">
+      <div class="hud-label">LiDAR Obstacle</div>
+      <div class="hud-val" id="hud-dist" style="color:#7EE787;">CLEAR</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">Steering Angle</div>
+      <div class="hud-val" id="hud-steer" style="color:#58A6FF;">0.0°</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">Planner State</div>
+      <div class="hud-val" id="hud-state" style="color:#F5B841;">CRUISE</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Engine 6: Three.js 3D Physics &amp; Sensor Sim  ·  Cars, Drones, Fluids &amp; Real-World Systems
+  </div>
+
+  <script type="module">
+    import * as THREE from "../node_modules/three/build/three.module.js";
+
+    const width = 1080, height = 1920;
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x070a12, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 200);
+    camera.position.set(0, 12.5, 16.5);
+    camera.lookAt(0, 0, -8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(1);
+    renderer.setClearColor(0x070a12, 1);
+    document.getElementById("canvas-wrap").appendChild(renderer.domElement);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0x8899bb, 1.0));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight.position.set(10, 22, 14);
+    scene.add(dirLight);
+    const blueRim = new THREE.PointLight(0x58a6ff, 40, 45);
+    blueRim.position.set(-8, 8, 6);
+    scene.add(blueRim);
+
+    // 3-lane highway road
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0x141824, roughness: 0.85, metalness: 0.1 });
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 220), roadMat);
+    road.rotation.x = -Math.PI / 2;
+    road.position.z = -50;
+    scene.add(road);
+
+    // Road shoulders
+    const borderMat = new THREE.MeshStandardMaterial({ color: 0x2a3347, roughness: 0.6 });
+    [-6.9, 6.9].forEach((bx) => {
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, 220), borderMat);
+      curb.position.set(bx, 0.17, -50);
+      scene.add(curb);
+    });
+
+    // Moving lane dashes (group scrolled continuously for realistic forward motion)
+    const dashes = new THREE.Group();
+    const dashMat = new THREE.MeshBasicMaterial({ color: 0x475569 });
+    const dashGeo = new THREE.PlaneGeometry(0.18, 2.8);
+    dashGeo.rotateX(-Math.PI / 2);
+    for (let z = 30; z >= -140; z -= 7) {
+      [-2.25, 2.25].forEach((lx) => {
+        const d = new THREE.Mesh(dashGeo, dashMat);
+        d.position.set(lx, 0.02, z);
+        dashes.add(d);
+      });
+    }
+    scene.add(dashes);
+
+    // Helper: Stylized 3D car builder (chassis + cabin + glowing headlights/taillights + wheels)
+    function buildCar(bodyColor, accentColor, isEgo = false) {
+      const car = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.55, roughness: 0.25 });
+      const cabinMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.15 });
+      const wheelMat = new THREE.MeshStandardMaterial({ color: 0x090b10, roughness: 0.9 });
+
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.72, 4.4), bodyMat);
+      chassis.position.y = 0.62;
+      car.add(chassis);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.62, 2.25), cabinMat);
+      cabin.position.set(0, 1.24, 0.15);
+      car.add(cabin);
+
+      // Headlights & Taillights
+      const headMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+      [-0.68, 0.68].forEach((lx) => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.18, 0.08), headMat);
+        hl.position.set(lx, 0.68, -2.21);
+        car.add(hl);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.18, 0.08), tailMat);
+        tl.position.set(lx, 0.68, 2.21);
+        car.add(tl);
+      });
+
+      // Wheels
+      const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 16);
+      wheelGeo.rotateZ(Math.PI / 2);
+      [[-1.08, -1.35], [1.08, -1.35], [-1.08, 1.35], [1.08, 1.35]].forEach(([wx, wz]) => {
+        const w = new THREE.Mesh(wheelGeo, wheelMat);
+        w.position.set(wx, 0.38, wz);
+        car.add(w);
+      });
+
+      if (isEgo) {
+        // Spinning roof LiDAR puck
+        const lidar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.32, 0.24, 20),
+          new THREE.MeshStandardMaterial({ color: accentColor, emissive: accentColor, emissiveIntensity: 0.45 })
+        );
+        lidar.position.set(0, 1.66, 0.05);
+        car.add(lidar);
+      }
+      return car;
+    }
+
+    const egoCar = buildCar(0x38bdf8, 0x3fb950, true);
+    egoCar.position.set(0, 0, 4.5);
+    scene.add(egoCar);
+
+    // Slower obstacle vehicle in center lane + bounding detection box
+    const obsCar = buildCar(0xe06c75, 0xe06c75, false);
+    obsCar.position.set(0, 0, -24);
+    scene.add(obsCar);
+
+    const detectBox = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(2.6, 1.9, 5.0)),
+      new THREE.LineBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0 })
+    );
+    detectBox.position.set(0, 0.95, 0);
+    obsCar.add(detectBox);
+
+    // 3D LiDAR fan rays radiating forward from ego roof
+    const rayCount = 19;
+    const lidarRays = [];
+    for (let i = 0; i < rayCount; i++) {
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 1.66, 0),
+        new THREE.Vector3(0, 0.5, -14),
+      ]);
+      const mat = new THREE.LineBasicMaterial({ color: 0x3fb950, transparent: true, opacity: 0.55 });
+      const line = new THREE.Line(geo, mat);
+      egoCar.add(line);
+      lidarRays.push({ line, angle: ((i / (rayCount - 1)) - 0.5) * 0.92 });
+    }
+
+    // Glowing predicted MPC trajectory ribbon on the road
+    const pathGeo = new THREE.BufferGeometry();
+    const pathMat = new THREE.LineBasicMaterial({ color: 0x3fb950, linewidth: 3 });
+    const pathLine = new THREE.Line(pathGeo, pathMat);
+    scene.add(pathLine);
+
+    // Smooth S-curve lane-change trajectory helper
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function egoXAt(sec) {
+      // Cruise center (0..3.4s) -> overtake left lane x=-4.4 (3.4..6.6s) -> merge back center (7.6..10.2s)
+      const out = smoothstep(3.4, 6.4, sec);
+      const back = smoothstep(7.6, 10.4, sec);
+      return -4.4 * (out - back);
+    }
+
+    window.__renderAt = (sec) => {
+      // Scroll lane markings smoothly
+      dashes.position.z = (sec * 16) % 7;
+
+      // Relative obstacle motion: approaches from z=-28 to z=+18 as ego overtakes
+      const obsZ = -26 + sec * 4.5;
+      obsCar.position.z = obsZ;
+
+      const x = egoXAt(sec);
+      const xNext = egoXAt(sec + 0.08);
+      const vx = (xNext - x) / 0.08;
+      egoCar.position.x = x;
+      egoCar.rotation.y = Math.atan2(-vx, 12.0) * 0.85;
+
+      // Obstacle distance & detection state
+      const dz = egoCar.position.z - obsZ;
+      const detected = dz > 0 && dz < 22 && Math.abs(x) < 3.6;
+      detectBox.material.opacity = detected ? 0.9 : 0.0;
+
+      // Update LiDAR rays (turn red when intersecting obstacle car!)
+      for (const r of lidarRays) {
+        let len = 18.0;
+        let hit = false;
+        const rayWorldDx = Math.sin(r.angle - egoCar.rotation.y);
+        const rayWorldDz = -Math.cos(r.angle - egoCar.rotation.y);
+        if (dz > 2.5 && dz < 20) {
+          const tHit = (obsZ + 2.2 - egoCar.position.z) / rayWorldDz;
+          if (tHit > 1 && tHit < len) {
+            const hx = egoCar.position.x + rayWorldDx * tHit;
+            if (Math.abs(hx - obsCar.position.x) < 1.35) {
+              len = tHit;
+              hit = true;
+            }
+          }
+        }
+        const posAttr = r.line.geometry.attributes.position;
+        posAttr.setXYZ(1, Math.sin(r.angle) * len, 0.55, -Math.cos(r.angle) * len);
+        posAttr.needsUpdate = true;
+        r.line.material.color.setHex(hit ? 0xf43f5e : 0x3fb950);
+        r.line.material.opacity = hit ? 0.95 : 0.42;
+      }
+
+      // Draw MPC predicted future path ribbon (next 2.4 seconds)
+      const pts = [];
+      for (let i = 0; i <= 24; i++) {
+        const dt = i * 0.1;
+        const px = egoXAt(sec + dt);
+        const pz = egoCar.position.z - dt * 7.5;
+        pts.push(new THREE.Vector3(px, 0.12, pz));
+      }
+      pathLine.geometry.setFromPoints(pts);
+      pathMat.color.setHex(Math.abs(vx) > 0.25 ? 0xf5b841 : 0x3fb950);
+
+      // Dynamic camera subtle follow
+      camera.position.x = x * 0.35;
+      camera.lookAt(x * 0.4, 0.5, -7);
+
+      // Update HUD
+      const banner = document.getElementById("phase-banner");
+      const hudDist = document.getElementById("hud-dist");
+      const hudSteer = document.getElementById("hud-steer");
+      const hudState = document.getElementById("hud-state");
+
+      const steerDeg = (-egoCar.rotation.y * 180) / Math.PI;
+      hudSteer.textContent = `${steerDeg >= 0 ? "+" : ""}${steerDeg.toFixed(1)}°`;
+
+      if (sec < 3.2) {
+        banner.textContent = "1. LiDAR Detects Slow Vehicle Ahead";
+        banner.style.color = detected ? "#F43F5E" : "#7EE787";
+        hudDist.textContent = detected ? `${dz.toFixed(1)} m` : "CLEAR";
+        hudDist.style.color = detected ? "#F43F5E" : "#7EE787";
+        hudState.textContent = detected ? "ALERT" : "CRUISE";
+        hudState.style.color = detected ? "#F43F5E" : "#7EE787";
+      } else if (sec < 7.2) {
+        banner.textContent = "2. MPC Optimizes Smooth Overtake Trajectory";
+        banner.style.color = "#F5B841";
+        hudDist.textContent = dz > 0 ? `${dz.toFixed(1)} m` : "PASSED";
+        hudDist.style.color = "#F5B841";
+        hudState.textContent = "OVERTAKE";
+        hudState.style.color = "#F5B841";
+      } else {
+        banner.textContent = "3. Safe Re-Entry to Center Lane";
+        banner.style.color = "#7EE787";
+        hudDist.textContent = "CLEAR";
+        hudDist.style.color = "#7EE787";
+        hudState.textContent = "MERGE ✓";
+        hudState.style.color = "#7EE787";
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    window.__renderAt(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "id": "ovhead-reranking-L3-v1",
+  "concept_id": "ovhead-reranking",
+  "tier": "L3",
+  "version": 1,
+  "target_duration_sec": 40,
+  "aspect_ratio": "9:16",
+  "scene_class": "OvHeadRerankingL3",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "default_narrator",
+    "speed": 1.05
+  },
+  "credits": [
+    {
+      "source_id": "arxiv-2612.34997",
+      "display_text": "Looking Is Not Using — Tang & Yang (2026, arXiv:2612.34997)",
+      "url": "https://arxiv.org/abs/2612.34997"
+    }
+  ],
+  "youtube_id": "7htNjbkhi78",
+  "supersedes": null,
+  "created_at": "2026-12-26T02:52:55.477835Z"
+}
