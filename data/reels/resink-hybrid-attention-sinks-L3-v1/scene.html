@@ -6,107 +6,176 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       width: 1080px; height: 1920px; overflow: hidden;
-      background: #080A10;
+      background: #0B0D14;
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, sans-serif;
-      color: #F3F3F4;
+      color: #F3F4F6;
       position: relative;
     }
     #canvas-wrap { position: absolute; inset: 0; }
 
+    /* Crisp projected 3D callout labels & leader lines */
+    #overlay-svg {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      pointer-events: none; z-index: 8;
+    }
+    #labels-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 9;
+    }
+    .tag3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(11, 13, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: none;
+    }
+    .tag3d.cyan   { color: #7DD3FC; border-color: rgba(56, 189, 248, 0.65); }
+    .tag3d.gold   { color: #FCD34D; border-color: rgba(245, 184, 65, 0.65); }
+    .tag3d.green  { color: #86EFAC; border-color: rgba(63, 185, 80, 0.7); }
+    .tag3d.red    { color: #FDA4AF; border-color: rgba(244, 63, 94, 0.75); background: rgba(34, 10, 18, 0.94); }
+    .tag3d.white  { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.55); }
+    .tok-lbl {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #CBD5E1;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(11, 13, 20, 0.82);
+    }
+
     .header {
-      position: absolute; top: 68px; left: 56px; right: 56px; text-align: center; z-index: 10;
+      position: absolute; top: 64px; left: 52px; right: 52px; text-align: center; z-index: 12;
     }
     .header h1 {
-      font-size: 54px; font-weight: 800; letter-spacing: -0.025em;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+      font-size: 52px; font-weight: 800; letter-spacing: -0.025em;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
     }
     .pill {
-      display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14); border: 1.5px solid rgba(56, 189, 248, 0.52);
-      color: #7DD3FC; font-size: 20px; font-family: ui-monospace, Menlo, monospace;
+      display: inline-block; margin-top: 12px; padding: 7px 20px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1.5px solid rgba(56, 189, 248, 0.5);
+      color: #7DD3FC; font-size: 19px; font-family: ui-monospace, Menlo, monospace;
       font-weight: 700; letter-spacing: 0.06em;
     }
 
     .phase-banner {
-      position: absolute; top: 232px; left: 68px; right: 68px; z-index: 10;
-      padding: 15px 24px; border-radius: 16px;
-      background: rgba(13, 17, 26, 0.86); backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      position: absolute; top: 222px; left: 56px; right: 56px; z-index: 12;
+      padding: 14px 22px; border-radius: 14px;
+      background: rgba(15, 19, 30, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       text-align: center; font-family: ui-monospace, Menlo, monospace;
-      font-size: 23px; font-weight: 700; color: #7DD3FC;
+      font-size: 22px; font-weight: 700; color: #7DD3FC;
     }
 
-    .legend-row {
-      position: absolute; top: 312px; left: 68px; right: 68px; z-index: 10;
-      display: flex; justify-content: center; gap: 22px;
-      font-family: ui-monospace, Menlo, monospace; font-size: 18px; color: #CBD5E1;
+    /* Live Output Preview Bar (shows healthy text vs repetition loop!) */
+    .output-strip {
+      position: absolute; bottom: 486px; left: 56px; right: 56px; z-index: 12;
+      padding: 14px 22px; border-radius: 14px;
+      background: rgba(15, 19, 30, 0.92);
+      border: 1.5px solid rgba(63, 185, 80, 0.45);
+      display: flex; align-items: center; gap: 14px;
+      font-family: ui-monospace, Menlo, monospace;
     }
-    .legend-item {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(13, 17, 26, 0.72); padding: 7px 14px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .out-badge {
+      padding: 5px 12px; border-radius: 8px; font-size: 16px; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; flex-shrink: 0;
+      background: rgba(63, 185, 80, 0.18); color: #86EFAC;
     }
-    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .out-text {
+      font-size: 20px; color: #E2E8F0; overflow: hidden; white-space: nowrap;
+    }
+
+    /* Comparison table overlay (Beat 4 only) */
+    .compare-card {
+      position: absolute; bottom: 486px; left: 56px; right: 56px; z-index: 13;
+      padding: 16px 22px; border-radius: 16px;
+      background: rgba(12, 16, 26, 0.96);
+      border: 1.5px solid rgba(63, 185, 80, 0.55);
+      display: none;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+    .cmp-row {
+      display: grid; grid-template-columns: 1.4fr 0.8fr 1.2fr; gap: 12px;
+      padding: 7px 6px; font-size: 18px; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .cmp-row:last-child { border-bottom: none; }
+    .cmp-head { color: #94A3B8; font-size: 15px; text-transform: uppercase; font-weight: 700; }
 
     .callout-card {
-      position: absolute; bottom: 375px; left: 68px; right: 68px; z-index: 10;
-      padding: 16px 24px; border-radius: 16px;
-      background: rgba(13, 17, 26, 0.88); backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      text-align: center; font-size: 23px; line-height: 1.35; color: #E2E8F0;
-      font-weight: 500;
+      position: absolute; bottom: 344px; left: 56px; right: 56px; z-index: 12;
+      padding: 18px 24px; border-radius: 16px;
+      background: rgba(15, 19, 30, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      text-align: center; font-size: 23px; line-height: 1.38; color: #E2E8F0;
     }
-    .callout-card strong { color: #F8FAFC; font-weight: 700; }
+    .callout-card strong { color: #FFFFFF; font-weight: 700; }
 
     .hud-grid {
-      position: absolute; bottom: 185px; left: 56px; right: 56px; z-index: 10;
+      position: absolute; bottom: 164px; left: 56px; right: 56px; z-index: 12;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
     }
     .hud-card {
-      background: rgba(13, 17, 26, 0.88); backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
-      padding: 18px 18px; text-align: center;
+      background: rgba(15, 19, 30, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 18px;
+      padding: 16px 14px; text-align: center;
     }
     .hud-label {
-      font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: #94A3B8;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: ui-monospace, Menlo, monospace; font-size: 15px; color: #94A3B8;
+      text-transform: uppercase; letter-spacing: 0.05em;
     }
     .hud-val {
       margin-top: 8px; font-family: ui-monospace, Menlo, monospace;
-      font-size: 33px; font-weight: 800; color: #F3F3F4;
+      font-size: 32px; font-weight: 800; color: #F3F4F6;
     }
 
     .footer {
-      position: absolute; left: 56px; right: 56px; bottom: 60px; z-index: 10;
-      padding: 15px 22px; border-radius: 16px; background: rgba(13, 17, 26, 0.92);
+      position: absolute; left: 56px; right: 56px; bottom: 56px; z-index: 12;
+      padding: 14px 20px; border-radius: 14px; background: rgba(15, 19, 30, 0.94);
       border: 1.5px solid rgba(255, 255, 255, 0.11); text-align: center;
-      font-size: 21px; color: #94A3B8; font-family: ui-monospace, Menlo, monospace;
+      font-size: 20px; color: #94A3B8; font-family: ui-monospace, Menlo, monospace;
     }
   </style>
 </head>
 <body>
   <div id="canvas-wrap"></div>
+  <svg id="overlay-svg" viewBox="0 0 1080 1920"></svg>
+  <div id="labels-layer"></div>
 
   <div class="header">
     <h1>ReSink: Hybrid Attention Sinks</h1>
-    <div class="pill">HYBRID LLMS · THREE.JS 3D STATE TRANSITIONS</div>
+    <div class="pill">HYBRID LLMS · THREE.JS 3D ARCHITECTURE</div>
   </div>
 
-  <div class="phase-banner" id="phase-banner">1. Hybrid 3:1 Architecture — Full KV Cache</div>
+  <div class="phase-banner" id="phase-banner">1. Hybrid LLM: Recurrent State vs. KV Cache</div>
 
-  <div class="legend-row">
-    <div class="legend-item"><span class="dot" style="background:#38BDF8"></span>Recurrent State (75%)</div>
-    <div class="legend-item"><span class="dot" style="background:#F5B841"></span>KV Cache (25%)</div>
-    <div class="legend-item"><span class="dot" style="background:#3FB950"></span>Boundary Sink</div>
+  <div class="output-strip" id="output-strip">
+    <div class="out-badge" id="out-badge">LLM OUTPUT</div>
+    <div class="out-text" id="out-text">"Attending cleanly across long context..."</div>
+  </div>
+
+  <div class="compare-card" id="compare-card">
+    <div class="cmp-row cmp-head"><span>Method (4K Window)</span><span>Sink Wt</span><span>1M Context Result</span></div>
+    <div class="cmp-row"><span style="color:#FDA4AF;">Window Eviction</span><span style="color:#F43F5E;font-weight:800;">0.021</span><span style="color:#FDA4AF;">Repetition Loops</span></div>
+    <div class="cmp-row"><span style="color:#FCD34D;">StreamingLLM Pin</span><span style="color:#F5B841;font-weight:800;">RoPE</span><span style="color:#FCD34D;">Extra KV + Drift</span></div>
+    <div class="cmp-row"><span style="color:#86EFAC;font-weight:800;">ReSink (Ours)</span><span style="color:#3FB950;font-weight:800;">0.766</span><span style="color:#86EFAC;font-weight:800;">0% Loops · 4–5× Goodput</span></div>
   </div>
 
   <div class="callout-card" id="callout-card">
-    <strong>Zero initial state (S₀ = 0)</strong> anchors Token 0 into a stable shared attention sink.
+    <strong>75% Recurrent layers</strong> pass one tiny state <strong>Sₜ</strong>; <strong>25% Attention layers</strong> store every token's KV cache.
   </div>
 
   <div class="hud-grid">
     <div class="hud-card">
-      <div class="hud-label" id="hud-l1">KV Memory Share</div>
+      <div class="hud-label" id="hud-l1">KV Cache VRAM</div>
       <div class="hud-val" id="hud-v1" style="color:#F5B841;">&gt;90%</div>
     </div>
     <div class="hud-card">
@@ -126,198 +195,223 @@
   <script type="module">
     import * as THREE from "/vendor/three/three.module.js";
 
-    // Populate credit from RotNot manifest when available
     if (window.ROTNOT_MANIFEST?.credits?.[0]?.display_text) {
       document.getElementById("credit-footer").textContent =
         window.ROTNOT_MANIFEST.credits[0].display_text;
     }
 
-    const b1 = window.rotnotBeat ? window.rotnotBeat("hybrid_split") : { start_sec: 0, duration_sec: 11 };
-    const b2 = window.rotnotBeat ? window.rotnotBeat("sink_collapse") : { start_sec: 11, duration_sec: 11 };
-    const b3 = window.rotnotBeat ? window.rotnotBeat("resink_fork") : { start_sec: 22, duration_sec: 11 };
-    const b4 = window.rotnotBeat ? window.rotnotBeat("paper_bridge") : { start_sec: 33, duration_sec: 10 };
+    const b1 = window.rotnotBeat ? window.rotnotBeat("hybrid_split") : { start_sec: 0, duration_sec: 18 };
+    const b2 = window.rotnotBeat ? window.rotnotBeat("sink_collapse") : { start_sec: 18, duration_sec: 20 };
+    const b3 = window.rotnotBeat ? window.rotnotBeat("resink_fork") : { start_sec: 38, duration_sec: 20 };
+    const b4 = window.rotnotBeat ? window.rotnotBeat("paper_bridge") : { start_sec: 58, duration_sec: 19 };
 
-    const width = 1080, height = 1920;
+    const W = 1080, H = 1920;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x080a10, 0.022);
 
-    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 160);
-    camera.position.set(8.5, 8.2, 13.5);
-    camera.lookAt(0, 0.8, 0);
+    // Calm, crisp 3/4 isometric view: left-to-right token timeline (x = -4.9 .. +4.9)
+    // Back lane (z = -2.2): Recurrent State Rail (Cyan)
+    // Center lane (z = 0.0): Token Sequence t0..t7 + Attention Sink Pillars (Green/Red)
+    // Front lane (z = +2.3): Attention KV Cache Blocks (Gold)
+    const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 120);
+    camera.position.set(0.0, 12.2, 22.4);
+    camera.lookAt(0.0, 0.25, 0.1);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setSize(width, height);
+    renderer.setSize(W, H);
     renderer.setPixelRatio(1);
-    renderer.setClearColor(0x080a10, 1);
+    renderer.setClearColor(0x0b0d14, 1);
     document.getElementById("canvas-wrap").appendChild(renderer.domElement);
 
-    // Studio lighting
-    scene.add(new THREE.AmbientLight(0x8fa3c4, 1.1));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
-    keyLight.position.set(10, 18, 12);
+    // Clean studio lighting
+    scene.add(new THREE.AmbientLight(0xa3b3cc, 1.25));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
+    keyLight.position.set(6, 16, 12);
     scene.add(keyLight);
-    const cyanLight = new THREE.PointLight(0x38bdf8, 45, 36);
-    cyanLight.position.set(-7, 5, 4);
-    scene.add(cyanLight);
-    const goldLight = new THREE.PointLight(0xf5b841, 35, 36);
-    goldLight.position.set(7, 6, -3);
-    scene.add(goldLight);
+    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+    fillLight.position.set(-10, 8, -6);
+    scene.add(fillLight);
 
-    // Subtle dark architectural floor grid
-    const grid = new THREE.GridHelper(34, 34, 0x243044, 0x131926);
-    grid.position.y = -1.6;
+    // Architectural base platform (dark matte slate)
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0x111521, roughness: 0.9, metalness: 0.1 });
+    const basePlate = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.2, 7.0), baseMat);
+    basePlate.position.set(0, -1.2, 0.1);
+    scene.add(basePlate);
+
+    const grid = new THREE.GridHelper(16, 16, 0x222c40, 0x151b2b);
+    grid.position.set(0, -1.09, 0.1);
     scene.add(grid);
 
-    // Main hybrid stage group
     const stage = new THREE.Group();
+    stage.position.y = 0.55; // Centered vertically between top header & bottom HUD!
     scene.add(stage);
 
-    // --- 1. RECURRENT STATE CONDUIT (Left Rail, x = -2.4, Cyan) ---
-    const railGeo = new THREE.CylinderGeometry(0.24, 0.24, 17, 24);
-    railGeo.rotateX(Math.PI / 2);
+    // Token X coordinates: 8 cleanly separated columns, all comfortably inside 9:16 portrait frame
+    const N = 8;
+    const xCoords = [];
+    for (let i = 0; i < N; i++) xCoords.push(-3.675 + i * 1.05);
+    const seamX = (xCoords[3] + xCoords[4]) / 2; // Between t3 and t4
+
+    // --- 1. BACK LANE (z = -2.5): RECURRENT STATE PIPE (75% Mamba-2 / GDN layers) ---
+    const railGeo = new THREE.CylinderGeometry(0.18, 0.18, 8.6, 24);
+    railGeo.rotateZ(Math.PI / 2);
     const railMat = new THREE.MeshStandardMaterial({
-      color: 0x0ea5e9, emissive: 0x0369a1, emissiveIntensity: 0.45,
-      roughness: 0.25, metalness: 0.6, transparent: true, opacity: 0.72
+      color: 0x0ea5e9, emissive: 0x0369a1, emissiveIntensity: 0.45, roughness: 0.3, metalness: 0.5
     });
     const recurrentRail = new THREE.Mesh(railGeo, railMat);
-    recurrentRail.position.set(-2.5, 0.2, 0);
+    recurrentRail.position.set(0, 0.25, -2.5);
     stage.add(recurrentRail);
 
-    // Compact recurrent state core (rotating glowing torus + sphere moving along the rail)
-    const stateCore = new THREE.Group();
-    const coreSphere = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.55, 2),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.65, roughness: 0.15 })
+    // Moving glowing Recurrent State Packet (S_t)
+    const statePacket = new THREE.Group();
+    const packetCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.38, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.75, roughness: 0.2 })
     );
-    const coreRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.88, 0.08, 16, 40),
-      new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.8 })
+    const packetRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.56, 0.055, 12, 32),
+      new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 0.8 })
     );
-    stateCore.add(coreSphere, coreRing);
-    stateCore.position.set(-2.5, 0.2, -5);
-    stage.add(stateCore);
+    statePacket.add(packetCore, packetRing);
+    statePacket.position.set(xCoords[0], 0.25, -2.5);
+    stage.add(statePacket);
 
-    // --- 2. KV-CACHE MEMORY BLOCKS (Right Rail, x = +2.2, Gold -> Evicted on Z < 0) ---
-    const tokenCount = 12;
-    const kvBlocks = [];
-    const tokenNodes = [];
-    const zStart = -6.6;
-    const zStep = 1.2;
-
-    for (let i = 0; i < tokenCount; i++) {
-      const z = zStart + i * zStep;
-      const isPrefix = i < 5;      // Evicted prefix tokens
-      const isBoundary = i === 5;  // New window boundary token (seam)
-
-      // Token base pedestal along center conveyor (x = 0)
-      const ped = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 0.24, 0.72),
-        new THREE.MeshStandardMaterial({
-          color: isBoundary ? 0x3fb950 : 0x1e293b,
-          emissive: isBoundary ? 0x15803d : 0x0f172a,
-          emissiveIntensity: 0.5,
-          roughness: 0.4
-        })
-      );
-      ped.position.set(0, -1.25, z);
-      stage.add(ped);
-      tokenNodes.push({ mesh: ped, z, isPrefix, isBoundary });
-
-      // Tall gold KV-cache slab on right rail (x = +2.2)
-      const h = 1.6 + (i % 3) * 0.45;
-      const kvMat = new THREE.MeshStandardMaterial({
-        color: 0xf5b841, emissive: 0xb45309, emissiveIntensity: 0.35,
-        roughness: 0.25, metalness: 0.45, transparent: true, opacity: 0.92
-      });
-      const kv = new THREE.Mesh(new THREE.BoxGeometry(1.15, h, 0.68), kvMat);
-      kv.position.set(2.35, -1.25 + h / 2, z);
-      stage.add(kv);
-      kvBlocks.push({ mesh: kv, mat: kvMat, baseY: -1.25 + h / 2, z, isPrefix, isBoundary });
-    }
-
-    // --- 3. ATTENTION SINK PILLARS (Token 0 initial sink + Token 5 boundary sink) ---
-    function makeSinkPillar(zPos) {
-      const grp = new THREE.Group();
-      const pillarMat = new THREE.MeshStandardMaterial({
-        color: 0x3fb950, emissive: 0x22c55e, emissiveIntensity: 0.7,
-        roughness: 0.2, metalness: 0.35, transparent: true, opacity: 0.92
-      });
-      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.48, 4.2, 24), pillarMat);
-      pillar.position.y = 2.1;
-      grp.add(pillar);
-
-      const haloMat = new THREE.MeshBasicMaterial({ color: 0x7ee787, transparent: true, opacity: 0.75 });
-      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.06, 12, 36), haloMat);
-      halo.rotation.x = Math.PI / 2;
-      halo.position.y = 4.25;
-      grp.add(halo);
-
-      grp.position.set(0, -1.15, zPos);
-      stage.add(grp);
-      return { grp, pillar, pillarMat, halo, haloMat };
-    }
-
-    const initialSink = makeSinkPillar(zStart);                 // Token 0
-    const boundarySink = makeSinkPillar(zStart + 5 * zStep);    // Token 5 (new seam boundary)
-    boundarySink.grp.scale.set(1, 0.01, 1);
-
-    // --- 4. CRIMSON KV EVICTION SEAM LASER PLANE (between token 4 and 5) ---
-    const seamZ = zStart + 4.5 * zStep;
-    const seamMat = new THREE.MeshBasicMaterial({
-      color: 0xf43f5e, transparent: true, opacity: 0.0, side: THREE.DoubleSide
-    });
-    const seamPlane = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 5.2), seamMat);
-    seamPlane.position.set(0, 1.0, seamZ);
-    stage.add(seamPlane);
-
-    const seamFrame = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.PlaneGeometry(8.8, 5.2)),
-      new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.0 })
-    );
-    seamFrame.position.copy(seamPlane.position);
-    stage.add(seamFrame);
-
-    // --- 5. RESINK ZERO-STATE PULSE & PREFIX-STATE BYPASS BRIDGE ---
-    // Glowing cyan bridge arcing from before seam (token 4, x=-2.5) OVER boundary (token 5) to token 6 (x=-2.5)
-    const bridgeCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-2.5, 0.25, zStart + 4 * zStep),
-      new THREE.Vector3(-3.6, 2.35, zStart + 5 * zStep),
-      new THREE.Vector3(-2.5, 0.25, zStart + 6 * zStep),
+    // ReSink Prefix-State Bypass Bridge: clean cyan arch hopping OVER t4 (from x[3] to x[5])
+    const bypassCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(xCoords[3], 0.25, -2.5),
+      new THREE.Vector3(xCoords[4], 2.55, -2.5),
+      new THREE.Vector3(xCoords[5], 0.25, -2.5),
     ]);
-    const bridgeMat = new THREE.MeshStandardMaterial({
+    const bypassMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.85,
       transparent: true, opacity: 0.0
     });
-    const bypassBridge = new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve, 40, 0.14, 12, false), bridgeMat);
-    stage.add(bypassBridge);
+    const bypassArch = new THREE.Mesh(new THREE.TubeGeometry(bypassCurve, 36, 0.14, 14, false), bypassMat);
+    stage.add(bypassArch);
 
-    // Zero-state S0=0 crisp white/emerald pulse sphere injecting cleanly into boundary token 5
-    const zeroPulseMat = new THREE.MeshStandardMaterial({
-      color: 0xecfdf5, emissive: 0x3fb950, emissiveIntensity: 1.0,
-      transparent: true, opacity: 0.0
-    });
-    const zeroPulse = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 20), zeroPulseMat);
-    zeroPulse.position.set(0, 3.6, zStart + 5 * zStep);
-    stage.add(zeroPulse);
+    // --- 2. MIDDLE LANE (z = 0): TOKEN NODES t0..t7 ---
+    const tokenMeshes = [];
+    for (let i = 0; i < N; i++) {
+      const x = xCoords[i];
+      const isBoundary = i === 4;
+      const mat = new THREE.MeshStandardMaterial({
+        color: i === 0 ? 0x22c55e : (isBoundary ? 0x334155 : 0x1e293b),
+        emissive: i === 0 ? 0x15803d : 0x0f172a,
+        emissiveIntensity: 0.55,
+        roughness: 0.35
+      });
+      const tile = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.3, 0.86), mat);
+      tile.position.set(x, -0.92, 0);
+      stage.add(tile);
+      tokenMeshes.push({ mesh: tile, mat, x, idx: i });
 
-    // --- 6. DYNAMIC ATTENTION ARCS (from active window tokens i=6..11 back to sink) ---
-    const attentionArcs = [];
-    for (let i = 6; i < tokenCount; i++) {
-      const geo = new THREE.BufferGeometry();
-      const mat = new THREE.LineBasicMaterial({ color: 0x7ee787, transparent: true, opacity: 0.8 });
-      const line = new THREE.Line(geo, mat);
-      stage.add(line);
-      attentionArcs.push({ line, mat, tokenIdx: i, z: zStart + i * zStep });
+      // Small connector spoke from recurrent rail (z=-2.5) to token (z=0)
+      const spokeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 });
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 2.1), spokeMat);
+      spoke.position.set(x, -0.45, -1.25);
+      stage.add(spoke);
+      tokenMeshes[i].spoke = spoke;
+      tokenMeshes[i].spokeMat = spokeMat;
     }
 
-    // Chaotic red loop rings (appear during Beat 2 repetition collapse)
-    const chaosRings = [];
-    for (let i = 0; i < 4; i++) {
-      const mat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.0 });
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95 + i * 0.35, 0.05, 10, 40), mat);
-      ring.position.set(0, 1.3 + i * 0.45, zStart + (7 + i) * zStep);
-      stage.add(ring);
-      chaosRings.push({ ring, mat, idx: i });
+    // --- 3. FRONT LANE (z = +2.4): KV-CACHE MEMORY BLOCKS (Gold, 25% layers = >90% VRAM) ---
+    const kvBlocks = [];
+    for (let i = 0; i < N; i++) {
+      const x = xCoords[i];
+      const isPrefix = i < 4;
+      const h = 1.12 + (i % 2) * 0.22;
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xf5b841, emissive: 0x92400e, emissiveIntensity: 0.35,
+        roughness: 0.25, metalness: 0.4, transparent: true, opacity: 0.94
+      });
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(0.78, h, 0.76), mat);
+      slab.position.set(x, -1.05 + h / 2, 2.4);
+      stage.add(slab);
+      kvBlocks.push({ mesh: slab, mat, baseY: -1.05 + h / 2, x, isPrefix });
+    }
+
+    // --- 4. ATTENTION SINK PILLARS (t0 Initial Sink & t4 Boundary Sink) ---
+    function buildSinkPillar(xPos) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x3fb950, emissive: 0x16a34a, emissiveIntensity: 0.72,
+        roughness: 0.2, metalness: 0.3, transparent: true, opacity: 0.95
+      });
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 3.1, 24), mat);
+      cyl.position.y = 1.55;
+      grp.add(cyl);
+
+      const capMat = new THREE.MeshBasicMaterial({ color: 0x86efac, transparent: true, opacity: 0.9 });
+      const cap = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.055, 10, 32), capMat);
+      cap.rotation.x = Math.PI / 2;
+      cap.position.y = 3.15;
+      grp.add(cap);
+
+      grp.position.set(xPos, -0.76, 0);
+      stage.add(grp);
+      return { grp, mat, cap, capMat };
+    }
+
+    const sinkT0 = buildSinkPillar(xCoords[0]);
+    const sinkT4 = buildSinkPillar(xCoords[4]);
+    sinkT4.grp.scale.set(1, 0.001, 1);
+
+    // --- 5. CRIMSON KV EVICTION SEAM PLANE (between t3 and t4) ---
+    const seamMat = new THREE.MeshBasicMaterial({
+      color: 0xf43f5e, transparent: true, opacity: 0.0, side: THREE.DoubleSide
+    });
+    const seamPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 4.2), seamMat);
+    seamPlane.rotation.y = Math.PI / 2;
+    seamPlane.position.set(seamX, 1.0, 0.2);
+    stage.add(seamPlane);
+
+    const seamEdgeMat = new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.0 });
+    const seamEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(5.8, 4.2)), seamEdgeMat);
+    seamEdges.rotation.y = Math.PI / 2;
+    seamEdges.position.copy(seamPlane.position);
+    stage.add(seamEdges);
+
+    // --- 6. RESINK ZERO-STATE RESET PULSE (S0 = 0 dropping cleanly onto t4 only!) ---
+    const resetPulseMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff, emissive: 0x3fb950, emissiveIntensity: 1.0, transparent: true, opacity: 0.0
+    });
+    const resetPulse = new THREE.Mesh(new THREE.OctahedronGeometry(0.38, 1), resetPulseMat);
+    resetPulse.position.set(xCoords[4], 3.4, 0);
+    stage.add(resetPulse);
+
+    // --- 7. ATTENTION ARCS (from active window tokens t5, t6, t7 back to sink!) ---
+    const arcs = [];
+    for (let i = 5; i < N; i++) {
+      const geo = new THREE.BufferGeometry();
+      const mat = new THREE.LineBasicMaterial({ color: 0x86efac, transparent: true, opacity: 0.88 });
+      const line = new THREE.Line(geo, mat);
+      stage.add(line);
+      arcs.push({ line, mat, idx: i, x: xCoords[i] });
+    }
+
+    function setArc(arc, targetX, targetY, broken, sec) {
+      const pts = [];
+      const steps = 28;
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const x = arc.x + (targetX - arc.x) * u;
+        const archH = broken ? (0.85 + 0.35 * Math.sin(u * 10 + sec * 4)) : (1.5 + (arc.idx - 4) * 0.45);
+        const y = -0.65 + (targetY + 0.65) * u + Math.sin(u * Math.PI) * archH;
+        const z = broken ? Math.sin(u * 9 + arc.idx) * 0.65 : 0.0;
+        pts.push(new THREE.Vector3(x, y, z));
+      }
+      arc.line.geometry.setFromPoints(pts);
+    }
+
+    // --- PROJECTED 3D->2D CRISP HTML LABELS ---
+    const overlaySvg = document.getElementById("overlay-svg");
+    const labelsLayer = document.getElementById("labels-layer");
+
+    function project3D(vec3) {
+      const v = vec3.clone().add(stage.position).project(camera);
+      return {
+        x: (v.x * 0.5 + 0.5) * W,
+        y: (-v.y * 0.5 + 0.5) * H,
+      };
     }
 
     function smoothstep(e0, e1, x) {
@@ -325,154 +419,265 @@
       return t * t * (3 - 2 * t);
     }
 
-    function updateArc(arcObj, targetZ, targetY, chaosAmp, sec) {
-      const pts = [];
-      const z0 = arcObj.z;
-      const steps = 28;
-      for (let s = 0; s <= steps; s++) {
-        const u = s / steps;
-        const z = z0 + (targetZ - z0) * u;
-        const arch = Math.sin(u * Math.PI) * (2.2 + (arcObj.tokenIdx - 5) * 0.32);
-        const y = -0.9 + (targetY + 0.9) * u + arch + chaosAmp * Math.sin(u * 14 + sec * 6 + arcObj.tokenIdx);
-        const x = (1 - u) * 0.4 + chaosAmp * 0.7 * Math.cos(u * 12 - sec * 5 + arcObj.tokenIdx);
-        pts.push(new THREE.Vector3(x, y, z));
-      }
-      arcObj.line.geometry.setFromPoints(pts);
-    }
-
     const bannerEl = document.getElementById("phase-banner");
     const calloutEl = document.getElementById("callout-card");
+    const outStrip = document.getElementById("output-strip");
+    const outBadge = document.getElementById("out-badge");
+    const outText = document.getElementById("out-text");
+    const compareCard = document.getElementById("compare-card");
     const l1 = document.getElementById("hud-l1"), v1 = document.getElementById("hud-v1");
     const l2 = document.getElementById("hud-l2"), v2 = document.getElementById("hud-v2");
     const l3 = document.getElementById("hud-l3"), v3 = document.getElementById("hud-v3");
 
-    window.__renderAt = (sec) => {
-      const t1End = b2.start_sec;
-      const t2End = b3.start_sec;
-      const t3End = b4.start_sec;
+    function drawAnnotations(items, tokenStatus) {
+      labelsLayer.innerHTML = "";
+      let svgHtml = "";
 
-      // Smooth transitions between the 4 beats
-      const pEvict = smoothstep(t1End, t1End + 2.2, sec);
-      const pResink = smoothstep(t2End, t2End + 2.4, sec);
-      const pBridge = smoothstep(t3End, t3End + 2.0, sec);
-
-      // Rotate & glide recurrent state core
-      coreSphere.rotation.y = sec * 1.4;
-      coreRing.rotation.x = sec * 2.1;
-      coreRing.rotation.z = sec * 1.2;
-
-      if (pResink > 0.2) {
-        // Ride over the ReSink bypass bridge continuously!
-        const loopT = (sec * 0.45) % 1;
-        const pos = bridgeCurve.getPoint(loopT);
-        stateCore.position.copy(pos);
-      } else {
-        const zGlide = zStart + ((sec * 2.2) % (tokenCount * zStep));
-        stateCore.position.set(-2.5, 0.25, zGlide);
+      // Always label token pedestals t0..t7 cleanly right on the middle token lane
+      for (let i = 0; i < N; i++) {
+        const p = project3D(new THREE.Vector3(xCoords[i], -0.72, 0.12));
+        const div = document.createElement("div");
+        div.className = "tok-lbl";
+        div.style.left = `${p.x}px`;
+        div.style.top = `${p.y}px`;
+        const isEvicted = tokenStatus === "evicted" && i < 4;
+        div.style.opacity = isEvicted ? "0.35" : "1.0";
+        if (i === 4 && tokenStatus !== "full") {
+          div.style.color = tokenStatus === "resink" ? "#86EFAC" : "#FDA4AF";
+          div.style.border = tokenStatus === "resink" ? "1.5px solid #3FB950" : "1.5px solid #F43F5E";
+        }
+        div.textContent = i === 4 && tokenStatus !== "full" ? "t4*" : `t${i}`;
+        labelsLayer.appendChild(div);
       }
 
-      // Evict prefix KV blocks (indices 0..4) downward & fade during Beat 2+
-      for (const kv of kvBlocks) {
-        if (kv.isPrefix) {
-          kv.mesh.position.y = kv.baseY - pEvict * 3.8;
-          kv.mat.opacity = Math.max(0.05, 0.92 * (1 - pEvict));
+      // Draw each component callout pill + crisp leader line + target dot
+      for (const it of items) {
+        if (it.opacity <= 0.05) continue;
+        const target = project3D(it.worldPos);
+        const lx = it.labelX ?? target.x;
+        const ly = it.labelY ?? (target.y - 80);
+
+        svgHtml += `
+          <line x1="${target.x.toFixed(1)}" y1="${target.y.toFixed(1)}"
+                x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}"
+                stroke="${it.lineColor}" stroke-width="2.5" stroke-dasharray="${it.dashed ? '6 5' : 'none'}"
+                opacity="${(it.opacity * 0.85).toFixed(2)}" />
+          <circle cx="${target.x.toFixed(1)}" cy="${target.y.toFixed(1)}" r="6"
+                  fill="${it.lineColor}" opacity="${it.opacity.toFixed(2)}" />
+        `;
+
+        const pill = document.createElement("div");
+        pill.className = `tag3d ${it.cls}`;
+        pill.style.left = `${lx}px`;
+        pill.style.top = `${ly}px`;
+        pill.style.opacity = String(it.opacity);
+        pill.textContent = it.text;
+        labelsLayer.appendChild(pill);
+      }
+      overlaySvg.innerHTML = svgHtml;
+    }
+
+    window.__renderAt = (sec) => {
+      const t2 = b2.start_sec;
+      const t3 = b3.start_sec;
+      const t4 = b4.start_sec;
+
+      // Sub-phase smooth progress variables
+      const pEvict = smoothstep(t2 + 0.4, t2 + 4.5, sec);       // Evict old KV blocks t0..t3
+      const pFlood = smoothstep(t2 + 4.5, t2 + 9.5, sec);       // Non-zero S_t crosses into t4 -> sink dies
+      const pResetPulse = smoothstep(t3 + 3.0, t3 + 8.0, sec);  // ReSink Step 1: S0=0 hits t4 -> fresh sink rises!
+      const pBypass = smoothstep(t3 + 8.0, t3 + 13.0, sec);     // ReSink Step 2: Bypass arch carries prefix S_t -> t5!
+      const pSummary = smoothstep(t4, t4 + 1.8, sec);           // Beat 4: Payoff table
+
+      // Ultra-calm subtle breathing camera (stays completely readable!)
+      camera.position.set(Math.sin(sec * 0.12) * 0.35, 12.2, 22.4);
+      camera.lookAt(0.0, 0.25, 0.1);
+
+      // Rotate packet gently
+      packetRing.rotation.x = sec * 1.6;
+      packetRing.rotation.y = sec * 1.1;
+
+      // Position Recurrent State packet (S_t) meaningfully per beat!
+      if (sec < t2) {
+        // Beat 1: Glides smoothly left -> right along the 75% recurrent rail
+        const u = (sec % 7.5) / 7.5;
+        statePacket.position.set(xCoords[0] + (xCoords[7] - xCoords[0]) * u, 0.25, -2.5);
+      } else if (sec < t3) {
+        // Beat 2: Crosses right over the crimson eviction seam directly into t4 (showing WHY sink breaks!)
+        const u = 0.28 + 0.55 * smoothstep(t2 + 2.0, t2 + 12.0, sec);
+        statePacket.position.set(xCoords[0] + (xCoords[7] - xCoords[0]) * u, 0.25, -2.5);
+      } else {
+        // Beat 3 & 4: Rides cleanly UP AND OVER t4 via the ReSink Bypass Arch into t5!
+        const loopU = ((sec - t3) * 0.24) % 1;
+        if (pBypass > 0.15) {
+          const pos = bypassCurve.getPoint(loopU);
+          statePacket.position.copy(pos);
         } else {
-          kv.mesh.position.y = kv.baseY + Math.sin(sec * 2 + kv.z) * 0.04;
-          kv.mat.opacity = 0.92;
+          // Hold right before t4 while S0=0 resets t4!
+          statePacket.position.set(xCoords[3], 0.25, -2.5);
         }
       }
 
-      // Initial Token-0 sink collapses when prefix KV is evicted
-      const initScaleY = Math.max(0.01, 1 - pEvict);
-      initialSink.grp.scale.set(1, initScaleY, 1);
-      initialSink.pillarMat.opacity = Math.max(0.0, 0.92 * (1 - pEvict));
-      initialSink.haloMat.opacity = Math.max(0.0, 0.75 * (1 - pEvict));
+      // Token t4 spoke: dims/disconnects from recurrent pipe once ReSink activates!
+      tokenMeshes[4].spokeMat.opacity = pResetPulse > 0.2 ? 0.08 : 0.65;
+      tokenMeshes[4].spokeMat.color.setHex(pFlood > 0.2 && pResetPulse < 0.2 ? 0xf43f5e : 0x38bdf8);
 
-      // Eviction seam laser plane visible in Beat 2 (crimson), softens to cyan-tinted gate in Beat 3+
-      seamMat.opacity = pEvict * (0.22 * (1 - pResink * 0.65));
-      seamFrame.material.opacity = pEvict * (0.85 * (1 - pResink * 0.5));
-      seamMat.color.setHex(pResink > 0.5 ? 0x38bdf8 : 0xf43f5e);
-      seamFrame.material.color.setHex(pResink > 0.5 ? 0x7dd3fc : 0xfb7185);
-
-      // Boundary Sink (Token 5):
-      // Beat 2 (eviction without ReSink): tiny unstable red nub (height 0.14)
-      // Beat 3+ (ReSink): rises smoothly to tall glowing emerald beacon (height 1.08)!
-      const bScale = pEvict * (0.14 * (1 - pResink) + 1.08 * pResink);
-      boundarySink.grp.scale.set(1, Math.max(0.01, bScale), 1);
-      boundarySink.pillarMat.color.setHex(pResink > 0.35 ? 0x3fb950 : 0xf43f5e);
-      boundarySink.pillarMat.emissive.setHex(pResink > 0.35 ? 0x22c55e : 0xe11d48);
-      boundarySink.haloMat.color.setHex(pResink > 0.35 ? 0x7ee787 : 0xfb7185);
-      boundarySink.halo.rotation.z = sec * 1.5;
-
-      // ReSink bypass bridge & S0=0 pulse
-      bridgeMat.opacity = pResink * 0.92;
-      zeroPulseMat.opacity = pResink * (0.55 + 0.45 * Math.sin(sec * 5));
-      zeroPulse.position.y = 3.6 - ((sec * 1.8) % 1) * 2.2;
-
-      // Attention arcs: point to Token 0 in Beat 1, tangle red in Beat 2, lock cleanly onto Boundary Sink (Token 5) in Beat 3+
-      const chaos = pEvict * (1 - pResink);
-      const targetZ = zStart + (pEvict > 0.4 ? 5 * zStep : 0);
-      const targetY = pEvict > 0.4 ? (pResink > 0.35 ? 3.2 : 0.2) : 3.0;
-
-      for (const a of attentionArcs) {
-        updateArc(a, targetZ, targetY, chaos * 0.9, sec);
-        a.mat.color.setHex(chaos > 0.35 ? 0xf43f5e : (pResink > 0.4 ? 0x7ee787 : 0xf5b841));
-        a.mat.opacity = 0.72 + 0.2 * Math.sin(sec * 3 + a.tokenIdx);
+      // Evict prefix KV blocks (t0..t3) downward cleanly during Beat 2+
+      for (const kv of kvBlocks) {
+        if (kv.isPrefix) {
+          kv.mesh.position.y = kv.baseY - pEvict * 3.0;
+          kv.mat.opacity = Math.max(0.08, 0.94 * (1 - pEvict));
+        } else {
+          kv.mesh.position.y = kv.baseY;
+          kv.mat.opacity = 0.94;
+        }
       }
 
-      // Chaos repetition-loop rings (Beat 2 only)
-      for (const c of chaosRings) {
-        c.mat.opacity = chaos * 0.78;
-        c.ring.rotation.x = sec * 2.5 + c.idx;
-        c.ring.rotation.y = sec * 1.8 - c.idx;
+      // Initial Sink at t0: full height in Beat 1, hides cleanly when evicted
+      const t0Scale = Math.max(0.001, 1 - pEvict);
+      sinkT0.grp.visible = t0Scale > 0.03;
+      sinkT0.grp.scale.set(1, t0Scale, 1);
+      sinkT0.mat.opacity = 0.95 * (1 - pEvict);
+      sinkT0.capMat.opacity = 0.9 * (1 - pEvict);
+
+      // Crimson KV Eviction Seam plane
+      seamPlane.visible = pEvict > 0.02;
+      seamEdges.visible = pEvict > 0.02;
+      seamMat.opacity = pEvict * (pResetPulse > 0.4 ? 0.08 : 0.2);
+      seamEdgeMat.opacity = pEvict * (pResetPulse > 0.4 ? 0.45 : 0.9);
+      seamMat.color.setHex(pResetPulse > 0.4 ? 0x38bdf8 : 0xf43f5e);
+      seamEdgeMat.color.setHex(pResetPulse > 0.4 ? 0x7dd3fc : 0xfb7185);
+
+      // Boundary Sink at t4: hidden in Beat 1, red stub in Beat 2, tall emerald beacon in Beat 3+!
+      const t4Scale = pEvict * (0.14 * (1 - pResetPulse) + 1.05 * pResetPulse);
+      sinkT4.grp.visible = pEvict > 0.05;
+      sinkT4.grp.scale.set(1, Math.max(0.001, t4Scale), 1);
+      const t4Healthy = pResetPulse > 0.3;
+      sinkT4.mat.color.setHex(t4Healthy ? 0x3fb950 : 0xf43f5e);
+      sinkT4.mat.emissive.setHex(t4Healthy ? 0x16a34a : 0xe11d48);
+      sinkT4.capMat.color.setHex(t4Healthy ? 0x86efac : 0xfda4af);
+      tokenMeshes[4].mat.color.setHex(pEvict < 0.2 ? 0x334155 : (t4Healthy ? 0x22c55e : 0xf43f5e));
+
+      // ReSink S0=0 pulse & Bypass Arch
+      resetPulseMat.opacity = pResetPulse * (1 - pSummary * 0.4) * (0.7 + 0.3 * Math.sin(sec * 4));
+      resetPulse.position.y = 3.55 - ((sec * 0.9) % 1) * 1.1;
+      resetPulse.rotation.y = sec * 2.0;
+      bypassMat.opacity = pBypass * 0.95;
+
+      // Attention Arcs (from t5, t6, t7)
+      const isBroken = pEvict > 0.4 && !t4Healthy;
+      const arcTargetX = pEvict > 0.4 ? xCoords[4] : xCoords[0];
+      const arcTargetY = pEvict > 0.4 ? (t4Healthy ? 2.4 : -0.2) : 2.3;
+      for (const a of arcs) {
+        setArc(a, arcTargetX, arcTargetY, isBroken, sec);
+        a.mat.color.setHex(isBroken ? 0xf43f5e : (t4Healthy ? 0x86efac : 0xfcd34d));
+        a.mat.opacity = isBroken ? 0.72 : 0.88;
       }
 
-      // Cinematic camera orbit tuned per beat
-      const orbitAngle = 0.56 + Math.sin(sec * 0.22) * 0.28 + pBridge * 0.42;
-      const camR = 14.8 - pResink * 1.1 + pBridge * 1.4;
-      camera.position.set(
-        Math.sin(orbitAngle) * camR,
-        7.8 + Math.cos(sec * 0.3) * 0.7,
-        Math.cos(orbitAngle) * camR + 1.2
-      );
-      camera.lookAt(0, 0.7, pEvict * 1.3);
+      // Render 3D scene FIRST so camera matrices are fresh for 3D->2D label projection!
+      renderer.render(scene, camera);
 
-      // Sync HUD & callout card strictly to beat timestamps
-      if (sec < t1End) {
-        bannerEl.textContent = "1. Hybrid 3:1 Architecture — Full KV Cache";
+      // --- BEAT-SPECIFIC HUD, OUTPUT STRIP & LABELED 3D CALLOUTS (ZERO OVERLAPS!) ---
+      const annotations = [];
+      let tokenStatus = "full";
+
+      if (sec < t2) {
+        tokenStatus = "full";
+        outStrip.style.display = "flex";
+        compareCard.style.display = "none";
+        outStrip.style.borderColor = "rgba(63, 185, 80, 0.45)";
+        outBadge.style.background = "rgba(63, 185, 80, 0.18)";
+        outBadge.style.color = "#86EFAC";
+        outBadge.textContent = "LLM OUTPUT";
+        outText.style.color = "#E2E8F0";
+        outText.textContent = '"Attending cleanly across full context..."';
+
+        bannerEl.textContent = "1. Hybrid LLM: Recurrent State (75%) + KV Cache (25%)";
         bannerEl.style.color = "#7DD3FC";
         calloutEl.innerHTML =
-          "<strong>75% recurrent layers</strong> hold constant state, while <strong>25% attention</strong> consumes <strong>&gt;90%</strong> of KV-cache VRAM.";
-        l1.textContent = "KV Memory Share"; v1.textContent = ">90%"; v1.style.color = "#F5B841";
+          "<strong>Recurrent rail</strong> stays tiny, but the <strong>gold KV cache</strong> eats <strong>&gt;90% VRAM</strong> — so engines evict old KV blocks.";
+        l1.textContent = "KV Cache VRAM"; v1.textContent = ">90%"; v1.style.color = "#F5B841";
         l2.textContent = "Sink Weight"; v2.textContent = "0.719"; v2.style.color = "#3FB950";
         l3.textContent = "Generation"; v3.textContent = "STABLE"; v3.style.color = "#7DD3FC";
-      } else if (sec < t2End) {
-        bannerEl.textContent = "2. Eviction Seam Erases the Boundary Sink";
-        bannerEl.style.color = "#FB7185";
+
+        // 4 clean, well-separated component callout pills (zero overlaps with 3D geometry!)
+        annotations.push(
+          { worldPos: new THREE.Vector3(0.4, 0.35, -2.5), labelX: 745, labelY: 425, text: "RECURRENT RAIL (75% · Tiny Sₜ)", cls: "cyan", lineColor: "#38BDF8", opacity: 1 },
+          { worldPos: new THREE.Vector3(xCoords[0], 2.4, 0), labelX: 280, labelY: 495, text: "t0 ATTENTION SINK (0.719)", cls: "green", lineColor: "#3FB950", opacity: 1 },
+          { worldPos: new THREE.Vector3(xCoords[5], 1.25, 0), labelX: 790, labelY: 605, text: "Attention Arcs → t0 Sink", cls: "gold", lineColor: "#F5B841", opacity: 1, dashed: true },
+          { worldPos: new THREE.Vector3(0.0, -0.4, 2.4), labelX: 540, labelY: 1270, text: "ATTENTION KV CACHE (25% Layers · >90% VRAM)", cls: "gold", lineColor: "#F5B841", opacity: 1 }
+        );
+      } else if (sec < t3) {
+        tokenStatus = "evicted";
+        outStrip.style.display = "flex";
+        compareCard.style.display = "none";
+        outStrip.style.borderColor = "rgba(244, 63, 94, 0.7)";
+        outBadge.style.background = "rgba(244, 63, 94, 0.22)";
+        outBadge.style.color = "#FDA4AF";
+        outBadge.textContent = "LOOP FAILURE";
+        outText.style.color = "#FDA4AF";
+        outText.textContent = '"the model the model the model the model..."';
+
+        bannerEl.textContent = "2. Evicting Old KV + Keeping Sₜ Destroys the Sink";
+        bannerEl.style.color = "#FDA4AF";
         calloutEl.innerHTML =
-          "Carrying <strong>non-zero state (Sₜ ≠ 0)</strong> across the cut erases the sink trigger — a <strong>1,050× sink collapse</strong>.";
-        l1.textContent = "Boundary State"; v1.textContent = "Sₜ ≠ 0"; v1.style.color = "#FB7185";
+          "Carrying <strong>non-zero Sₜ ≠ 0</strong> into boundary <strong>t4*</strong> erases the sink trigger — a <strong>1,050× sink collapse</strong>.";
+        l1.textContent = "t4* Input State"; v1.textContent = "Sₜ ≠ 0"; v1.style.color = "#FDA4AF";
         l2.textContent = "Sink Weight"; v2.textContent = "0.021"; v2.style.color = "#F43F5E";
-        l3.textContent = "Failure Mode"; v3.textContent = "LOOPS"; v3.style.color = "#F43F5E";
-      } else if (sec < t3End) {
-        bannerEl.textContent = "3. ReSink: Zero-State Boundary + Prefix Bypass";
-        bannerEl.style.color = "#7EE787";
+        l3.textContent = "Output"; v3.textContent = "LOOPS"; v3.style.color = "#F43F5E";
+
+        annotations.push(
+          { worldPos: new THREE.Vector3(seamX, 2.4, 0.2), labelX: 315, labelY: 425, text: "KV EVICTION CUT (t0–t3 Dropped)", cls: "red", lineColor: "#F43F5E", opacity: 1 },
+          { worldPos: statePacket.position.clone(), labelX: 785, labelY: 495, text: "Non-Zero Sₜ Floods t4*", cls: "cyan", lineColor: "#38BDF8", opacity: 1 },
+          { worldPos: new THREE.Vector3(xCoords[4], -0.25, 0), labelX: 765, labelY: 615, text: "SINK COLLAPSED (0.021 · 1050× Drop)", cls: "red", lineColor: "#F43F5E", opacity: 1 },
+          { worldPos: new THREE.Vector3(xCoords[1], -1.8, 2.4), labelX: 265, labelY: 1270, text: "Evicted Prefix KV (t0–t3)", cls: "gold", lineColor: "#F5B841", opacity: 0.8, dashed: true },
+          { worldPos: new THREE.Vector3(xCoords[6], -0.4, 2.4), labelX: 790, labelY: 1270, text: "Active KV Window (t4–t7)", cls: "gold", lineColor: "#F5B841", opacity: 1 }
+        );
+      } else if (sec < t4) {
+        tokenStatus = "resink";
+        outStrip.style.display = "flex";
+        compareCard.style.display = "none";
+        outStrip.style.borderColor = "rgba(63, 185, 80, 0.65)";
+        outBadge.style.background = "rgba(63, 185, 80, 0.2)";
+        outBadge.style.color = "#86EFAC";
+        outBadge.textContent = "RESINK FIXED";
+        outText.style.color = "#86EFAC";
+        outText.textContent = '"Fresh sink restored — coherent long context!"';
+
+        bannerEl.textContent = "3. ReSink: Zero State on t4* + Prefix State Bypass";
+        bannerEl.style.color = "#86EFAC";
         calloutEl.innerHTML =
-          "Evaluate <strong>only the boundary token</strong> from <strong>S₀ = 0</strong>, then forward intact prefix state to every token after.";
-        l1.textContent = "Boundary Init"; v1.textContent = "S₀ = 0"; v1.style.color = "#7EE787";
+          "Run <strong>only t4*</strong> from <strong>S₀ = 0</strong> to rebuild the sink, while routing <strong>intact prefix Sₜ</strong> directly to <strong>t5–t7</strong>.";
+        l1.textContent = "t4* Init State"; v1.textContent = "S₀ = 0"; v1.style.color = "#86EFAC";
         l2.textContent = "Sink Weight"; v2.textContent = "0.766"; v2.style.color = "#3FB950";
         l3.textContent = "Extra KV Slots"; v3.textContent = "0 SLOTS"; v3.style.color = "#7DD3FC";
+
+        annotations.push(
+          { worldPos: new THREE.Vector3(xCoords[3], 1.5, -2.5), labelX: 280, labelY: 420, text: "STEP 2: Prefix Sₜ Bypass → t5", cls: "cyan", lineColor: "#38BDF8", opacity: Math.max(0.25, pBypass) },
+          { worldPos: new THREE.Vector3(xCoords[4], 3.1, 0), labelX: 800, labelY: 420, text: "STEP 1: S₀ = 0 on t4* ONLY", cls: "white", lineColor: "#86EFAC", opacity: Math.max(0.35, pResetPulse) },
+          { worldPos: new THREE.Vector3(xCoords[4] + 0.35, 1.5, 0), labelX: 830, labelY: 635, text: "FRESH SINK (0.766)", cls: "green", lineColor: "#3FB950", opacity: Math.max(0.3, pResetPulse) },
+          { worldPos: new THREE.Vector3(xCoords[6], -0.4, 2.4), labelX: 540, labelY: 1270, text: "0 EXTRA KV SLOTS · NO ROPE DRIFT", cls: "gold", lineColor: "#F5B841", opacity: 1 }
+        );
       } else {
-        bannerEl.textContent = "4. Loop-Free to 1M Tokens in vLLM & SGLang";
-        bannerEl.style.color = "#F5B841";
+        tokenStatus = "resink";
+        outStrip.style.display = "none";
+        compareCard.style.display = "block";
+
+        bannerEl.textContent = "4. ReSink Payoff: Loop-Free to 1M Tokens";
+        bannerEl.style.color = "#FCD34D";
         calloutEl.innerHTML =
-          "<strong>Training-free</strong>, zero RoPE decay, and drop-in compatible with <strong>vLLM</strong> &amp; <strong>SGLang</strong>.";
-        l1.textContent = "Latency Cost"; v1.textContent = "<0.7%"; v1.style.color = "#7EE787";
-        l2.textContent = "Stable Context"; v2.textContent = "1M TOK"; v2.style.color = "#7DD3FC";
+          "<strong>Training-free</strong> drop-in for <strong>vLLM &amp; SGLang</strong> — zero extra KV slots and <strong>&lt;0.7% latency overhead</strong>.";
+        l1.textContent = "Latency Cost"; v1.textContent = "<0.7%"; v1.style.color = "#86EFAC";
+        l2.textContent = "Stable Horizon"; v2.textContent = "1M TOK"; v2.style.color = "#7DD3FC";
         l3.textContent = "Valid Goodput"; v3.textContent = "4–5×"; v3.style.color = "#F5B841";
+
+        annotations.push(
+          { worldPos: new THREE.Vector3(xCoords[3], 1.5, -2.5), labelX: 280, labelY: 425, text: "Prefix Sₜ Bypass (Intact Memory)", cls: "cyan", lineColor: "#38BDF8", opacity: 1 },
+          { worldPos: new THREE.Vector3(xCoords[4] + 0.35, 2.1, 0), labelX: 815, labelY: 470, text: "Fresh t4* Sink (0.766)", cls: "green", lineColor: "#3FB950", opacity: 1 }
+        );
       }
 
-      renderer.render(scene, camera);
+      drawAnnotations(annotations, tokenStatus);
     };
 
     window.__renderAt(0);
