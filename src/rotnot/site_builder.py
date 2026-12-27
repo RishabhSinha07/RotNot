@@ -38,6 +38,7 @@ const IS_TOUCH_DEVICE =
 const state = {
   catalog: null,
   mastery: loadMastery(),
+  activeDomainId: "all",
   activePaperId: null,
   activeReels: [],
   activeIndex: 0,
@@ -70,6 +71,9 @@ function loadYouTubeApi() {
 const els = {
   directoryView: document.getElementById("directory-view"),
   playerView: document.getElementById("player-view"),
+  domainTabs: document.getElementById("domain-tabs"),
+  directoryTitle: document.getElementById("directory-title"),
+  directorySub: document.getElementById("directory-sub"),
   papersGrid: document.getElementById("papers-grid"),
   globalStats: document.getElementById("global-stats"),
   playlistLinkBtn: document.getElementById("playlist-link-btn"),
@@ -156,9 +160,63 @@ async function ensureCatalog() {
 /* ---------- View 1: Research Paper Directory ---------- */
 async function renderDirectory() {
   const catalog = await ensureCatalog();
-  const papers = catalog.papers || [];
+  const allPapers = catalog.papers || [];
+  const domains = catalog.domains || [];
   const nodes = catalog.graph?.nodes || [];
   const playlist = catalog.playlist || {};
+
+  // Render dynamic domain tabs driven strictly by data/domains/*.json
+  if (els.domainTabs) {
+    const activeDomains = domains.filter((d) =>
+      allPapers.some((p) => (p.domain_ids || []).includes(d.id))
+    );
+    if (activeDomains.length > 1) {
+      els.domainTabs.classList.remove("hidden");
+      const tabs = [
+        { id: "all", name: "All Tracks", count: allPapers.length },
+        ...activeDomains.map((d) => ({
+          id: d.id,
+          name: d.name,
+          count: allPapers.filter((p) => (p.domain_ids || []).includes(d.id)).length,
+        })),
+      ];
+      els.domainTabs.innerHTML = tabs
+        .map(
+          (t) => `
+          <button class="domain-tab ${state.activeDomainId === t.id ? "active" : ""}" data-domain-id="${escapeHtml(t.id)}" type="button">
+            <span>${escapeHtml(t.name)}</span>
+            <span class="domain-tab-count">${t.count}</span>
+          </button>`
+        )
+        .join("");
+      els.domainTabs.querySelectorAll(".domain-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeDomainId = btn.getAttribute("data-domain-id") || "all";
+          renderDirectory();
+        });
+      });
+    } else {
+      els.domainTabs.classList.add("hidden");
+      state.activeDomainId = "all";
+    }
+  }
+
+  const activeDomain = domains.find((d) => d.id === state.activeDomainId);
+  if (els.directoryTitle && els.directorySub) {
+    if (activeDomain) {
+      els.directoryTitle.textContent = activeDomain.name;
+      els.directorySub.textContent = activeDomain.description;
+    } else {
+      els.directoryTitle.textContent = "Learning Library";
+      els.directorySub.textContent =
+        "Pick any research paper or interview track below to launch its vertical reels ramp—from intuition to mechanics and code.";
+    }
+  }
+
+  const papers =
+    state.activeDomainId === "all"
+      ? allPapers
+      : allPapers.filter((p) => (p.domain_ids || []).includes(state.activeDomainId));
 
   if (playlist.youtube_playlist_url) {
     els.playlistLinkBtn.href = playlist.youtube_playlist_url;
@@ -321,7 +379,7 @@ function updateMuteButton() {
 }
 
 function renderStepper() {
-  const header = `<div class="stepper-title">Paper Learning Arc</div>`;
+  const header = `<div class="stepper-title">Learning Arc</div>`;
   const rows = state.activeReels
     .map((r, idx) => {
       const st = conceptStatus(r.concept_id);
@@ -580,7 +638,7 @@ async function openPaper(sourceId, pushHash = true) {
             </div>
 
             <div class="credit-box">
-              <span class="credit-label">Paper Credit</span>
+              <span class="credit-label">Source Credit</span>
               ${creditsHtml}
               <a class="credit-link" href="${escapeHtml(r.youtube_url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;">
                 <span>Open on YouTube</span>${ICONS.external}
@@ -863,7 +921,7 @@ STATIC_INDEX_HTML = """<!DOCTYPE html>
             <span class="brand-mark">RN</span>
             <div>
               <h1 class="brand-title">RotNot</h1>
-              <p class="brand-sub">Replace doom-scrolling with research-paper reels</p>
+              <p class="brand-sub">Replace doom-scrolling with bite-sized learning reels</p>
             </div>
           </div>
           <div class="topbar-actions">
@@ -880,11 +938,12 @@ STATIC_INDEX_HTML = """<!DOCTYPE html>
 
       <main class="directory-main">
         <section class="hero-strip">
-          <h2>Research Paper Library</h2>
-          <p>
-            Pick any paper below to launch its vertical reels ramp—from core intuition to
-            mechanics and paper math.
+          <h2 id="directory-title">Learning Library</h2>
+          <p id="directory-sub">
+            Pick any research paper or interview track below to launch its vertical reels ramp—from
+            intuition to mechanics and code.
           </p>
+          <div id="domain-tabs" class="domain-tabs hidden" role="tablist" aria-label="Content tracks"></div>
         </section>
 
         <div id="papers-grid" class="papers-grid"></div>
@@ -895,7 +954,7 @@ STATIC_INDEX_HTML = """<!DOCTYPE html>
       <header class="player-topbar">
         <button id="back-btn" class="btn btn-ghost btn-sm" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          <span>Papers</span>
+          <span>Library</span>
         </button>
         <div class="player-paper-meta">
           <div id="player-paper-title" class="player-paper-title"></div>
@@ -1077,6 +1136,14 @@ def build_static_site(store: DataStore, out_dir: Path | None = None) -> SiteBuil
     catalog = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "playlist": cfg.model_dump(),
+        "domains": [
+            {
+                "id": d.id,
+                "name": d.name,
+                "description": d.description,
+            }
+            for d in sorted(kg.domains.values(), key=lambda x: x.id)
+        ],
         "graph": kg.to_ui_dict(profile=None),
         "papers": papers_payload,
     }

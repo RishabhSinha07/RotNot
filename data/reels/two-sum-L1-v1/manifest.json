@@ -1,0 +1,26 @@
+{
+  "id": "two-sum-L1-v1",
+  "concept_id": "two-sum",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 90,
+  "aspect_ratio": "9:16",
+  "scene_class": "TwoSumL1",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_liam",
+    "speed": 1.05
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week01",
+      "display_text": "LeetCode #1 · Two Sum (Hashing Pattern)",
+      "url": "https://leetcode.com/problems/two-sum/"
+    }
+  ],
+  "youtube_id": null,
+  "supersedes": null,
+  "created_at": "2026-12-27T18:24:00Z"
+}

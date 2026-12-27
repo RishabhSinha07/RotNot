@@ -133,7 +133,7 @@ class ReelManifest(BaseModel):
     concept_id: str
     tier: ComplexityTier
     version: int = Field(default=1, ge=1)
-    target_duration_sec: int = Field(default=40, ge=15, le=90)
+    target_duration_sec: int = Field(default=40, ge=15, le=120)
     aspect_ratio: Literal["9:16", "16:9"] = "9:16"
     renderer: RendererType = RendererType.MANIM
     entry_file: str | None = None

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an array of integers and a target—here 2, 11, 7, and 15 with target 9—return the indices of the two numbers that add up to 9. You cannot reuse the same element twice, and there is always one valid pair.",
+      "visual_cue": "Phase 1A: Array tiles [2, 11, 7, 15], target = 9 badge, highlight 2 + 7 = 9 -> [0, 2]",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "intuition",
+      "text": "Brute force checks every pair with a nested loop—that is O of N squared. Flip the question instead: standing on any number X, you already know the exact partner you need—target minus X. Store numbers you have already visited in a HashMap, and checking for that complement drops from O of N down to O of 1.",
+      "visual_cue": "Phase 1B: O(n^2) nested pair comparison vs key complement formula need = target - x with O(1) HashMap lookup (zero code)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Now watch the single-pass Python code trace live. Start with an empty dictionary called seen. At index 0, num is 2, so we need 7—not in seen yet, so store 2 at index 0. At index 1, num is 11, we need minus 2—not in seen, store 11 at index 1. At index 2, num is 7, we need 2—hit! 2 is already in seen at index 0, so we immediately return 0 and 2.",
+      "visual_cue": "Phase 2: Live pointer-synced trace across [2, 11, 7, 15], live seen HashMap entries, active highlighted Python line bar",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "One pass gives O of N time and O of N space. Here is your interview trigger: whenever you need a partner value or instant membership in unsorted data, reach for a HashMap first—only sort if extra space is forbidden.",
+      "visual_cue": "Summary cards: O(n) Time, O(n) Space, Pattern Trigger box (HashMap vs Sort trade-off)",
+      "pause_after_sec": 0.5
+    }
+  ]
+}

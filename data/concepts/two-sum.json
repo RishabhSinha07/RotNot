@@ -1,0 +1,25 @@
+{
+  "id": "two-sum",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Two Sum (LC #1)",
+  "one_liner": "Replace an O(n²) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+  "tags": [
+    "leetcode",
+    "hashing",
+    "hashmap",
+    "two-sum",
+    "coding-interview",
+    "phase1-week01"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "dsa-phase1-week01"
+  ],
+  "reels": {
+    "L1": [
+      "two-sum-L1-v1"
+    ]
+  }
+}

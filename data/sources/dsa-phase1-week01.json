@@ -1,0 +1,19 @@
+{
+  "id": "dsa-phase1-week01",
+  "type": "article",
+  "title": "Hashing & Two Pointers",
+  "authors": [
+    "Rishabh Sinha"
+  ],
+  "year": 2026,
+  "url": "https://leetcode.com/problems/two-sum/",
+  "citation_short": "DSA Patterns · Hashing & Two Pointers",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "introduces_concepts": [
+    "two-sum"
+  ],
+  "requires_concepts": [],
+  "abstract": "Core hashing and two-pointer interview patterns: HashMaps for O(1) complement lookup, prefix/suffix passes, and inward pointers on sorted arrays."
+}

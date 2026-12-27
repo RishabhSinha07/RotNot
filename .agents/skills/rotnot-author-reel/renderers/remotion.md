@@ -10,13 +10,15 @@
 - Always render the bottom source credit pill using `manifest.credits[0].display_text` at `bottom: 58px` (1080×1920 canvas).
 
 ## Mandatory Two-Phase LeetCode Template (`template: "two-phase-leetcode"`)
-1. **Phase 1 — Problem & Visual Intuition (first ~40–45% of runtime, ZERO code):**
-   - Visually demonstrate the input, constraint, and expected output (bars, arrays, trees, grids).
+- **Zero curriculum/phase jargon in video:** Never mention "Phase 1", "Phase 2", or "Week N" in narration or on-screen badges—keep curriculum organization strictly on the web app. Use clean viewer-facing badges (`PROBLEM STATEMENT`, `INTUITION`, `LIVE PYTHON TRACE`, `COMPLEXITY & TRIGGER`).
+1. **Problem Statement & Visual Intuition (first ~40–45% of runtime, ZERO code):**
+   - **Display the readable Problem Statement text card on screen** (2–3 concise lines) right above the visual example so viewers can read the exact prompt while listening or watching muted.
+   - Visually demonstrate the input, constraints, and expected output (arrays, bars, trees, grids).
    - Reveal the core mental-model formula or invariant before showing any syntax.
-2. **Phase 2 — Live Synced Code Walkthrough (remaining ~55–60% of runtime):**
+2. **Live Synced Code Walkthrough (remaining ~55–60% of runtime):**
    - Precompute a deterministic step-by-step execution trace in TypeScript (`TRACE[]`).
    - Top half: Live visual data structure + moving pointer highlights + live variable pills.
-   - Bottom half: Clean syntax-highlighted code with a glowing active-line bar synced to the exact trace step, closing on a crisp `Time | Space | Result` complexity badge.
+   - Bottom half: Clean syntax-highlighted code with a glowing active-line bar synced to the exact trace step, closing on a crisp `Time | Space | Trigger` complexity badge.
 
 ## Reference Examples
 - `experiments/renderer-bakeoff/02_remotion_swe/src/RaftConsensusDemo.tsx`

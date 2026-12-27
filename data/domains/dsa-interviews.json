@@ -1,0 +1,19 @@
+{
+  "id": "dsa-interviews",
+  "name": "DSA Interviews",
+  "description": "Dependency-sequenced DSA patterns covering problem, intuition, solution, and live code walkthroughs.",
+  "entry_concepts": [
+    "two-sum"
+  ],
+  "arxiv_categories": [],
+  "default_topics": [
+    "leetcode",
+    "hashing",
+    "two-pointers",
+    "sliding-window",
+    "binary-search",
+    "trees",
+    "graphs",
+    "dynamic-programming"
+  ]
+}
