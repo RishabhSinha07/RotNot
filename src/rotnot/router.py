@@ -152,6 +152,39 @@ _HTML_GSAP_KEYWORDS = {
     "law",
 }
 
+_PUPPET_2D_KEYWORDS = {
+    "story",
+    "storytelling",
+    "narrative",
+    "character",
+    "characters",
+    "puppet",
+    "stickman",
+    "stick-figure",
+    "dialogue",
+    "fable",
+    "parable",
+    "psychology",
+    "habits",
+    "habit",
+    "bias",
+    "cognitive-bias",
+    "decision-making",
+    "behavioral",
+    "productivity",
+    "biography",
+    "founder-story",
+    "career",
+    "interview-story",
+    "mental-model",
+    "whiteboard",
+    "sketch",
+    "scenario",
+    "comedy",
+    "philosophy",
+    "stoicism",
+}
+
 _MANIM_KEYWORDS = {
     "math",
     "mathematics",
@@ -192,6 +225,7 @@ _PLAYBOOK_PATHS: dict[RendererType, str] = {
     RendererType.REMOTION: ".agents/skills/rotnot-author-reel/renderers/remotion.md",
     RendererType.HTML_GSAP: ".agents/skills/rotnot-author-reel/renderers/html-gsap.md",
     RendererType.THREEJS: ".agents/skills/rotnot-author-reel/renderers/threejs.md",
+    RendererType.PUPPET_2D: ".agents/skills/rotnot-author-reel/renderers/puppet-2d.md",
 }
 
 
@@ -255,6 +289,7 @@ def route_renderer(
     hits_lc = _match_keywords(combined_lower, tokens, _LEETCODE_KEYWORDS)
     hits_remotion = _match_keywords(combined_lower, tokens, _REMOTION_KEYWORDS)
     hits_gsap = _match_keywords(combined_lower, tokens, _HTML_GSAP_KEYWORDS)
+    hits_puppet = _match_keywords(combined_lower, tokens, _PUPPET_2D_KEYWORDS)
     hits_manim = _match_keywords(combined_lower, tokens, _MANIM_KEYWORDS)
 
     # Score each renderer (specialized visual signals carry slightly higher weight than broad AI/LLM tags)
@@ -262,6 +297,7 @@ def route_renderer(
         RendererType.THREEJS: len(hits_3d) * 2.4,
         RendererType.REMOTION: len(hits_lc) * 3.0 + len(hits_remotion) * 2.0,
         RendererType.HTML_GSAP: len(hits_gsap) * 2.2,
+        RendererType.PUPPET_2D: len(hits_puppet) * 2.5,
         RendererType.MANIM: len(hits_manim) * 1.6,
     }
 
@@ -273,9 +309,17 @@ def route_renderer(
         scores[RendererType.REMOTION] += 3.0
     if "biotech" in all_domains or "robotics" in all_domains or "physics-3d" in all_domains:
         scores[RendererType.THREEJS] += 3.0
+    if "storytelling" in all_domains or "psychology" in all_domains or "philosophy" in all_domains:
+        scores[RendererType.PUPPET_2D] += 3.2
 
     best_renderer = max(
-        [RendererType.THREEJS, RendererType.REMOTION, RendererType.HTML_GSAP, RendererType.MANIM],
+        [
+            RendererType.PUPPET_2D,
+            RendererType.THREEJS,
+            RendererType.REMOTION,
+            RendererType.HTML_GSAP,
+            RendererType.MANIM,
+        ],
         key=lambda r: scores[r],
     )
     best_score = scores[best_renderer]
@@ -308,6 +352,10 @@ def route_renderer(
         template = "3d-world-simulation"
         matched = hits_3d
         reason = "Detected 3D physical/sensor/molecular signals → Three.js WebGL 3D (moving 3D world + live telemetry HUD)."
+    elif best_renderer == RendererType.PUPPET_2D:
+        template = "character-storytelling"
+        matched = hits_puppet
+        reason = "Detected storytelling/character/psychology signals → 2D Puppet Engine (@napi-rs/canvas + 2-bone IK + beat-synced gestures & safe-area QA)."
     elif best_renderer == RendererType.HTML_GSAP:
         template = "editorial-data-chart"
         matched = hits_gsap

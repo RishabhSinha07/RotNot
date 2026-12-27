@@ -24,6 +24,7 @@ class RendererType(StrEnum):
     REMOTION = "remotion"    # React + TS (SWE, system design, 2-phase LeetCode)
     HTML_GSAP = "html-gsap"  # Plain HTML/SVG + GSAP (Finance, quant, editorial charts)
     THREEJS = "threejs"      # Three.js WebGL 3D (Cars, drones, biotech, physics sims)
+    PUPPET_2D = "puppet-2d"  # Native @napi-rs/canvas 2D Puppet + IK (Storytelling, character explainers)
 
 
 DEFAULT_ENTRY_FILES: dict[RendererType, str] = {
@@ -31,6 +32,7 @@ DEFAULT_ENTRY_FILES: dict[RendererType, str] = {
     RendererType.REMOTION: "Scene.tsx",
     RendererType.HTML_GSAP: "scene.html",
     RendererType.THREEJS: "scene.html",
+    RendererType.PUPPET_2D: "scene.mjs",
 }
 
 

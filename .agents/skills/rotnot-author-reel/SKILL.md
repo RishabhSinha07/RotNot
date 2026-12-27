@@ -2,7 +2,7 @@
 name: rotnot-author-reel
 description: >-
   Route a RotNot concept or topic to the optimal video renderer (Manim, Remotion,
-  HTML+SVG+GSAP, or Three.js 3D), author a 30-45s voiceover-synced micro-learning
+  HTML+SVG+GSAP, Three.js 3D, or Puppet 2D), author a 30-45s voiceover-synced micro-learning
   reel (manifest.json, narration.json, and renderer entry script), test-render it,
   visually inspect frames, and self-heal any errors.
 ---
@@ -24,14 +24,15 @@ Run the deterministic router against the concept ID (or topic):
 uv run rotnot route <concept-id>
 ```
 The router inspects domain, tags, title, and description and outputs:
-- **`renderer`:** `manim` | `remotion` | `html-gsap` | `threejs`
-- **`entry_file`:** `scene.py` (`manim`), `Scene.tsx` (`remotion`), or `scene.html` (`html-gsap` / `threejs`)
-- **`template`:** e.g., `math-vector-proof`, `two-phase-leetcode`, `swe-architecture-code`, `editorial-data-chart`, `3d-world-simulation`
+- **`renderer`:** `manim` | `remotion` | `html-gsap` | `threejs` | `puppet-2d`
+- **`entry_file`:** `scene.py` (`manim`), `Scene.tsx` (`remotion`), `scene.html` (`html-gsap` / `threejs`), or `scene.mjs` (`puppet-2d`)
+- **`template`:** e.g., `math-vector-proof`, `two-phase-leetcode`, `swe-architecture-code`, `editorial-data-chart`, `3d-world-simulation`, `character-storytelling`
 - **`playbook`:** Read the matched renderer playbook before writing any code:
   - **Manim (AI/ML, Math, Proofs):** [renderers/manim.md](renderers/manim.md)
   - **Remotion (SWE, System Design, 2-Phase LeetCode):** [renderers/remotion.md](renderers/remotion.md)
   - **HTML + SVG + GSAP (Finance, Quant, Editorial Data):** [renderers/html-gsap.md](renderers/html-gsap.md)
   - **Three.js WebGL 3D (Cars, Drones, Biotech, 3D Physics):** [renderers/threejs.md](renderers/threejs.md)
+  - **Puppet 2D (Storytelling, Psychology, Character Explainers):** [renderers/puppet-2d.md](renderers/puppet-2d.md)
 
 *(You may override only if the user explicitly requests a specific renderer via `--renderer <type>`.)*
 
@@ -44,8 +45,8 @@ Write 3 files:
 1. **`manifest.json`**:
    - `id`: must match folder name (e.g. `raft-consensus-L1-v1`)
    - `concept_id`, `tier`, `version`, `target_duration_sec` (30–45), `aspect_ratio` (`"9:16"` default)
-   - `renderer`: `"manim"` | `"remotion"` | `"html-gsap"` | `"threejs"` (from Step 1!)
-   - `entry_file`: optional override (defaults to `scene.py`, `Scene.tsx`, or `scene.html`)
+   - `renderer`: `"manim"` | `"remotion"` | `"html-gsap"` | `"threejs"` | `"puppet-2d"` (from Step 1!)
+   - `entry_file`: optional override (defaults to `scene.py`, `Scene.tsx`, `scene.html`, or `scene.mjs`)
    - `scene_class`: exact class name when `renderer == "manim"`
    - `voice.voice_id`: rotate across the curated ElevenLabs narrator pool per paper/series (`narrator_george`, `narrator_sarah`, `narrator_liam`, `narrator_alice`, `narrator_charlie`, `narrator_matilda`).
    - `credits`: **required** — at least one citation referencing a `source_id` in `data/sources/` with `display_text` and `url`.

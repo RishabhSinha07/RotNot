@@ -1,0 +1,10 @@
+{
+  "provider": "demo",
+  "total_duration_sec": 16.0,
+  "beats": [
+    { "id": "entry", "start_sec": 0.0, "audio_duration_sec": 3.6, "duration_sec": 4.0, "text": "You walk into a room wearing an awkward shirt." },
+    { "id": "spotlight", "start_sec": 4.0, "audio_duration_sec": 3.6, "duration_sec": 4.0, "text": "Your brain puts a spotlight on you—predicting 50% stared." },
+    { "id": "reality", "start_sec": 8.0, "audio_duration_sec": 3.6, "duration_sec": 4.0, "text": "In reality, only 23% noticed. Everyone else is thinking about their own day." },
+    { "id": "takeaway", "start_sec": 12.0, "audio_duration_sec": 3.6, "duration_sec": 4.0, "text": "Remember the Spotlight Effect—people notice half as much as you fear." }
+  ]
+}

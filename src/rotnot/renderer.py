@@ -233,6 +233,46 @@ def _render_web_video(
     return silent_video
 
 
+def _render_puppet_video(
+    store: DataStore,
+    bundle: ReelBundle,
+    out_dir: Path,
+    timestamps_path: Path,
+    quality: str,
+) -> Path:
+    pixel_w, pixel_h, _fw, _fh, fps = _geometry_for(bundle.manifest.aspect_ratio, quality)
+    puppet_tools = store.paths.root / "tools" / "puppet-engine"
+    runner_script = puppet_tools / "render_puppet.mjs"
+    if not runner_script.exists():
+        raise FileNotFoundError(f"Puppet engine runner missing: {runner_script}")
+    if not (puppet_tools / "node_modules").exists():
+        raise RuntimeError(
+            f"Puppet engine dependencies not installed in {puppet_tools}. Run: cd {puppet_tools} && npm install"
+        )
+
+    silent_video = out_dir / "silent.mp4"
+    cmd = [
+        _resolve_node_command(),
+        str(runner_script.resolve()),
+        str(bundle.scene_path.resolve()),
+        str(timestamps_path.resolve()),
+        str((bundle.reel_dir / "manifest.json").resolve()),
+        str(silent_video.resolve()),
+        str(pixel_w),
+        str(pixel_h),
+        str(fps),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"puppet-2d render failed for {bundle.manifest.id} (exit {proc.returncode}):\n"
+            f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+        )
+    if not silent_video.exists():
+        raise FileNotFoundError(f"Puppet renderer succeeded but produced no video at {silent_video}")
+    return silent_video
+
+
 def render_reel(
     store: DataStore,
     reel_id: str,
@@ -274,9 +314,11 @@ def render_reel(
         provider_override=tts_provider,
     )
 
-    # 2. Dispatch video rendering to the manifest's chosen engine (manim | remotion | html-gsap | threejs)
+    # 2. Dispatch video rendering to the manifest's chosen engine (manim | remotion | html-gsap | threejs | puppet-2d)
     if bundle.manifest.renderer == RendererType.MANIM:
         silent_video = _render_manim_video(store, bundle, out_dir, synth.timestamps_path, quality)
+    elif bundle.manifest.renderer == RendererType.PUPPET_2D:
+        silent_video = _render_puppet_video(store, bundle, out_dir, synth.timestamps_path, quality)
     else:
         silent_video = _render_web_video(store, bundle, out_dir, synth.timestamps_path, quality)
 

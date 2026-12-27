@@ -1,0 +1,11 @@
+{
+  "id": "spotlight-effect-demo",
+  "renderer": "puppet-2d",
+  "credits": [
+    {
+      "source_id": "gilovich-2000",
+      "display_text": "Gilovich, Medvec & Savitsky (2000) · Spotlight Effect",
+      "url": "https://doi.org/10.1037/0022-3514.78.2.211"
+    }
+  ]
+}

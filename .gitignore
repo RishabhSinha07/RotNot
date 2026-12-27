@@ -9,10 +9,11 @@ media/
 # Standalone public frontend repository (pushed separately to rotnot-web)
 site/
 
-# Renderer R&D bake-off & web-renderer node_modules
+# Renderer R&D bake-off & web/puppet renderer node_modules
 experiments/renderer-bakeoff/node_modules
 experiments/renderer-bakeoff/out/
 tools/web-renderer/node_modules
+tools/puppet-engine/node_modules
 
 # Python / uv
 .venv/

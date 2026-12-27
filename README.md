@@ -7,7 +7,7 @@
 [![Standalone Frontend Repo](https://img.shields.io/badge/Frontend_Repo-rotnot--web-181717?style=for-the-badge&logo=github)](https://github.com/RishabhSinha07/rotnot-web)
 
 RotNot is split into two cleanly decoupled parts:
-1. **Part 1 — Local Data & Multi-Renderer Engine (this repository):** Discovers research papers tailored to your background, decomposes them backward into a prerequisite knowledge graph (DAG), routes each concept to the optimal programmatic video engine (**Manim**, **Remotion**, **HTML+SVG+GSAP**, or **Three.js 3D**), renders beat-synced 1080×1920 HD videos with ElevenLabs narration locally, and tracks `understood` / `need_more` mastery feedback.
+1. **Part 1 — Local Data & Multi-Renderer Engine (this repository):** Discovers research papers tailored to your background, decomposes them backward into a prerequisite knowledge graph (DAG), routes each concept to the optimal programmatic video engine (**Manim**, **Remotion**, **HTML+SVG+GSAP**, **Three.js 3D**, or **Puppet 2D**), renders beat-synced 1080×1920 HD videos with ElevenLabs narration locally, and tracks `understood` / `need_more` mastery feedback.
 2. **Part 2 — Public Zero-Credential Web Viewer ([`rotnot-web`](https://github.com/RishabhSinha07/rotnot-web) → [`rotnot-web.vercel.app`](https://rotnot-web.vercel.app)):** A static, mobile-first vertical reel feed compiled from Git-tracked metadata (`uv run rotnot build-site`) that streams Shorts directly from YouTube (`PLDIwsiFZv4ro`) with zero backend servers, zero login, and zero exposed API keys.
 
 ---
@@ -23,7 +23,8 @@ flowchart LR
         R --> RM["Remotion<br/>SWE & 2-Phase LeetCode"]
         R --> G["HTML + GSAP<br/>Finance & Quant"]
         R --> T["Three.js WebGL 3D<br/>Robotics, Biotech & Hybrid LLMs"]
-        M & RM & G & T --> TTS["ElevenLabs TTS + ffmpeg<br/>.cache/renders/ (gitignored)"]
+        R --> P["Puppet 2D (@napi-rs/canvas)<br/>Storytelling & Character Rigs"]
+        M & RM & G & T & P --> TTS["ElevenLabs TTS + ffmpeg<br/>.cache/renders/ (gitignored)"]
         TTS --> EXP["YouTube Export Pack<br/>exports/ (gitignored)"]
     end
 
@@ -54,6 +55,7 @@ Instead of forcing every subject into a single graphics tool, `uv run rotnot rou
 | **Remotion (React + TS)** | `Scene.tsx` | Software engineering, distributed systems, **Two-Phase LeetCode** (Intuition → Live Code) | ~$0.12–$0.22 (LLM + ElevenLabs) |
 | **HTML + SVG + GSAP** | `scene.html` | Finance, quant/yield curves, economics, editorial data charts & KPIs | ~$0.06–$0.11 (LLM + ElevenLabs) |
 | **Three.js WebGL 3D** | `scene.html` | 3D physical simulations (autonomous cars/LiDAR, drones, biotech DNA, hybrid LLM state pipelines) | ~$0.09–$0.17 (LLM + ElevenLabs) |
+| **Puppet 2D (`@napi-rs/canvas`)** | `scene.mjs` | Non-mathematical storytelling, psychology, cognitive biases, character dialogues (2-bone IK + locked cutout rigs + safe-area QA) | ~$0.06–$0.12 (LLM + ElevenLabs) |
 
 > Full 7-library benchmark, 3D physics engine evaluation, non-robotics simulation sectors, and detailed token-cost math live in [`experiments/renderer-bakeoff/REPORT.md`](experiments/renderer-bakeoff/REPORT.md).
 
@@ -92,6 +94,11 @@ Smooth editorial SVG curve morphing and synchronized macro KPI tickers for finan
 
 ![HTML + GSAP Yield Curve Contact Sheet](docs/images/03_html_gsap_finance.png)
 
+#### 6. Puppet 2D (`@napi-rs/canvas`) — *The Spotlight Effect* (Editorial Character Storytelling)
+Deterministic 2D articulated character rigs with 2-bone analytic Inverse Kinematics (`outsideElbow`), grounded floor planes (`supportedY`), non-overlapping beat-synced gesture tracks, SHA-256 cutout kit support, and hard safe-area typography QA gates—rendering 480 full 1080×1920 HD frames natively in ~6 seconds (kinematic & cutout primitives adapted under MIT from `doorlessai/stickman-video-director`).
+
+![Puppet 2D Storytelling Contact Sheet](docs/images/09_puppet_2d_story.png)
+
 ---
 
 ## Published Knowledge Graph & Research Papers
@@ -118,8 +125,9 @@ Smooth editorial SVG curve morphing and synchronized macro KPI tickers for finan
 # Install Python engine & dev tools
 uv sync --extra dev
 
-# Install unified web-renderer runners (Three.js, GSAP, Remotion, Playwright)
+# Install unified web-renderer & 2D puppet runners
 cd tools/web-renderer && npm install && cd ../..
+cd tools/puppet-engine && npm install && cd ../..
 
 # Validate all schemas and DAG acyclicity
 uv run rotnot validate
@@ -181,7 +189,9 @@ RotNot/
 │   ├── concepts/                   # Prerequisite DAG nodes & complexity tiers
 │   └── reels/<reel-id>/            # manifest.json + narration.json + (scene.py | Scene.tsx | scene.html)
 ├── src/rotnot/                     # Python Data Engine, router, renderer, TTS, exporter, site compiler, FastAPI
-├── tools/web-renderer/             # Unified Node runners (render_html.mjs, render_remotion.mjs)
+├── tools/
+│   ├── web-renderer/               # Unified Node runners (render_html.mjs, render_remotion.mjs)
+│   └── puppet-engine/              # Native @napi-rs/canvas 2D puppet rig, 2-bone IK, cutout & QA runner
 ├── experiments/renderer-bakeoff/   # 7-library R&D report & 6 verified demo templates
 ├── docs/images/                    # Tracked 1080×1920 contact sheets for documentation
 └── tests/                          # Unit & FastAPI integration tests

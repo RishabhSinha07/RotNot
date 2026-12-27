@@ -260,7 +260,13 @@ def test_multi_renderer_router_and_api(tmp_path: Path) -> None:
     assert d_3d.renderer == RendererType.THREEJS
     assert d_3d.entry_file == "scene.html"
 
-    # 6. Explicit override
+    # 6. Storytelling / Psychology / Character Narrative -> Puppet 2D
+    d_story = route_renderer(topic="The Spotlight Effect cognitive bias psychology storytelling character")
+    assert d_story.renderer == RendererType.PUPPET_2D
+    assert d_story.entry_file == "scene.mjs"
+    assert d_story.template == "character-storytelling"
+
+    # 7. Explicit override
     d_override = route_renderer(
         topic="Self-attention transformers",
         override=RendererType.THREEJS,
@@ -308,6 +314,30 @@ def test_multi_renderer_manifest_loading(tmp_path: Path) -> None:
     assert bundle.manifest.renderer == RendererType.THREEJS
     assert bundle.scene_path.name == "scene.html"
     assert bundle.content_hash()
+
+    # Also verify puppet-2d resolves scene.mjs cleanly
+    p_dir = store.paths.reels_dir / "dot-product-L2-v1"
+    p_dir.mkdir(parents=True, exist_ok=True)
+    (p_dir / "manifest.json").write_text(
+        """{
+  "id": "dot-product-L2-v1",
+  "concept_id": "dot-product",
+  "tier": "L2",
+  "version": 1,
+  "renderer": "puppet-2d",
+  "target_duration_sec": 30,
+  "credits": [{"source_id": "arxiv-1706.03762", "display_text": "Vaswani et al., 2017", "url": "https://arxiv.org/abs/1706.03762"}]
+}""",
+        encoding="utf-8",
+    )
+    (p_dir / "narration.json").write_text(
+        """{"beats": [{"id": "hook", "text": "Hello puppet."}]}""",
+        encoding="utf-8",
+    )
+    (p_dir / "scene.mjs").write_text("export function createScene(){ return () => {}; }", encoding="utf-8")
+    p_bundle = store.load_reel("dot-product-L2-v1")
+    assert p_bundle.manifest.renderer == RendererType.PUPPET_2D
+    assert p_bundle.scene_path.name == "scene.mjs"
 
 
 
