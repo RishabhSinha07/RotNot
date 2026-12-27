@@ -1,0 +1,26 @@
+{
+  "id": "valid-palindrome-L1-v1",
+  "concept_id": "valid-palindrome",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 75,
+  "aspect_ratio": "9:16",
+  "scene_class": "ValidPalindromeL1",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_sarah",
+    "speed": 1.05
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week01",
+      "display_text": "LeetCode #125 · Valid Palindrome (Inward Two Pointers Pattern)",
+      "url": "https://leetcode.com/problems/valid-palindrome/"
+    }
+  ],
+  "youtube_id": "XiXoJeRgawY",
+  "supersedes": null,
+  "created_at": "2026-12-27T18:56:00Z"
+}

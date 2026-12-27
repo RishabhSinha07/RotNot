@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given a string s, return true if it reads the same forward and backward after converting uppercase letters to lowercase and ignoring all non-alphanumeric characters. Race a car is false; A man, a plan, a canal: Panama is true.",
+      "visual_cue": "Readable Problem card + ['r','a','c','e',' ','c','a','r'] / 'A,b:a' -> True",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Building a filtered string and reversing it works, but allocates O of N extra memory. Instead, place one pointer L at the start and R at the end. Skip any punctuation or spaces in place, compare the two lowercased characters, and march both pointers inward until they meet.",
+      "visual_cue": "Filter + reverse O(n) space vs inward two pointers L -> <- R in O(1) space",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Trace the string A, comma, b, colon, b, a. L starts at index 0 and R at index 5: both lowercase to a—match! Advance L to 1, which is a comma, so the inner while loop skips it to b. R steps to b—match! Advance again, L crosses R, loop ends, and we return true.",
+      "visual_cue": "Live two-pointer trace on ['A',',','b',':','b','a'] skipping punctuation and matching pairs",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Each character is visited once for O of N time and O of 1 space. Interview trigger: whenever you check symmetry or pair opposite ends without allocating a copy, use converging L and R pointers.",
+      "visual_cue": "O(n) Time, O(1) Space, Converging Two Pointers trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

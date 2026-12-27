@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an integer array nums, return all unique triplets at distinct indices that sum to zero. No duplicate triplets are allowed. For minus 1, 0, 1, 2, minus 1, minus 4, the unique answers are minus 1, minus 1, 2 and minus 1, 0, 1.",
+      "visual_cue": "Readable Problem card + [-1, 0, 1, 2, -1, -4] -> [[-1,-1,2], [-1,0,1]]",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Three nested loops take O of N cubed and still struggle with duplicates. Sort the array first—that unlocks two superpowers. First, duplicates sit side by side so skipping them is trivial. Second, once you fix one anchor element a, finding two numbers that sum to minus a becomes sorted Two Sum with L and R pointers moving inward.",
+      "visual_cue": "Sort -> Fix anchor a -> Two Pointers L/R for sum == 0 + skip duplicate neighbors",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Trace the sorted array: minus 4, minus 1, minus 1, 0, 1, 2. Anchor minus 4 cannot reach zero, so move to index 1, anchor minus 1. L starts at minus 1, R at 2: total is zero—save minus 1, minus 1, 2! Advance L to 0 and R to 1: total is zero again—save minus 1, 0, 1! Next anchor is duplicate minus 1, so we skip it cleanly and return both triplets.",
+      "visual_cue": "Live Python trace with purple anchor a, gold L, cyan R finding both unique triplets and skipping duplicate anchor",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Sorting plus an O of N two-pointer scan per anchor gives O of N squared time and O of 1 extra space beyond sorting. Interview trigger: for k-sum problems without duplicates, sort first, fix an anchor, two-point the remainder, and skip identical neighbors.",
+      "visual_cue": "O(n^2) Time, O(1) Aux Space, Sort + Fix One + Two Pointers trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

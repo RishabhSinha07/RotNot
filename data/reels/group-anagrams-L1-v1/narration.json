@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an array of strings, group all anagrams together into sublists. For eat, tea, tan, ate, and nat, we group eat, tea, and ate together, and tan with nat.",
+      "visual_cue": "Readable Problem card + ['eat','tea','tan','ate','nat'] grouped into [['eat','tea','ate'], ['tan','nat']]",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Comparing every pair of words is way too slow. Instead, give every anagram family one canonical signature key. Sorting each word costs O of K log K per word—or better yet, build a 26-slot letter count tuple in O of K so identical letter counts always hash to the exact same bucket.",
+      "visual_cue": "Canonical signature key tuple(counts[26]) mapping anagrams to identical HashMap bucket",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace. Create a defaultdict of lists called groups. Eat builds the a-e-t count key and starts a bucket. Tea produces the exact same key and joins eat. Tan creates a new a-n-t bucket. Ate joins eat and tea, and nat joins tan. Return list of groups values.",
+      "visual_cue": "Live Python trace bucketing eat, tea, tan, ate, nat by canonical count tuple",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Using a 26-letter count tuple runs in O of N times K time and O of N times K space, beating per-word sorting. Interview trigger: whenever you must cluster equivalent items, design an immutable canonical key and group them in a HashMap.",
+      "visual_cue": "O(n · k) Time, O(n · k) Space, Canonical Key HashMap trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

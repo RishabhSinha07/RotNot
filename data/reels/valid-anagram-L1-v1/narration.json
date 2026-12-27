@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given two strings s and t, return true if t is an anagram of s—meaning both use the exact same characters with the exact same counts. Listen and silent match, so return true.",
+      "visual_cue": "Readable Problem card + s='anagram' vs t='nagaram' / 'rat' vs 'tar' -> True",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Sorting both strings works, but costs O of N log N. Instead, notice order does not matter—only character counts do. First reject mismatched lengths immediately, then increment counts for string s and decrement for string t. If every count returns to zero, they are anagrams.",
+      "visual_cue": "Sorting O(n log n) vs single frequency balance count[s[i]] += 1, count[t[i]] -= 1",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Trace the code on r, a, t and t, a, r. Lengths match at 3. First loop adds r, a, and t to count, giving one each. Second loop subtracts t, a, and r—each count drops cleanly to zero, never going negative, so we return true.",
+      "visual_cue": "Live Python trace across ['r','a','t'] and ['t','a','r'] updating counts map to all zeros",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Time is O of N, and space is O of 1 for fixed 26 lowercase letters—or O of K for Unicode. Interview trigger: when order is irrelevant and exact character frequencies decide the answer, count with a HashMap or fixed array instead of sorting.",
+      "visual_cue": "O(n) Time, O(1) Space (26 chars), Frequency Map trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

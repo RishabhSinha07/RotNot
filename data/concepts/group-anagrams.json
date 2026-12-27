@@ -1,0 +1,10 @@
+{
+  "id": "group-anagrams",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Group Anagrams (LC #49)",
+  "one_liner": "Map every word to a 26-letter frequency tuple signature so anagrams collide into the exact same HashMap bucket in O(n · k).",
+  "tags": ["leetcode", "hashing", "hashmap", "coding-interview"],
+  "prerequisites": [{ "concept_id": "valid-anagram", "strength": "required" }],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["group-anagrams-L1-v1"] }
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an integer array nums and an integer k, return the k most frequent elements. For 1, 1, 1, 2, 2, 3 with k equals 2, the top two frequent numbers are 1 and 2.",
+      "visual_cue": "Readable Problem card + [1,1,1,2,2,3], k=2 -> [1, 2]",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Sorting by frequency costs O of N log N, and a min-heap of size k costs O of N log k. We can beat both to true O of N using bucket sort: no element can appear more than N times, so make an array of buckets indexed directly by frequency, then scan from highest frequency down.",
+      "visual_cue": "Frequency bounded by [1..n] -> invert map into buckets[freq].append(num) -> O(n)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Trace the Python solution. First count occurrences: 1 appears three times, 2 appears twice, and 3 appears once. Next place each number into buckets at its count index: bucket 3 gets 1, bucket 2 gets 2, bucket 1 gets 3. Walking backward from index 6, we collect 1 then 2, hit length k equals 2, and return.",
+      "visual_cue": "Live Python trace building counts, populating frequency buckets, scanning backward to collect [1, 2]",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Bucket sort hits O of N time and O of N space—faster than sorting or a heap. Interview trigger: when values or frequencies have a tight bound like 1 to N, index an array by frequency instead of sorting.",
+      "visual_cue": "O(n) Time, O(n) Space, Bounded-Frequency Bucket Sort trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "longest-consecutive-sequence",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Longest Consecutive Sequence (LC #128)",
+  "one_liner": "Put all numbers in a HashSet and only start counting streaks from true sequence starts (where num - 1 is absent) for true O(n) time.",
+  "tags": ["leetcode", "hashing", "hashset", "coding-interview"],
+  "prerequisites": [{ "concept_id": "contains-duplicate", "strength": "required" }],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["longest-consecutive-sequence-L1-v1"] }
+}

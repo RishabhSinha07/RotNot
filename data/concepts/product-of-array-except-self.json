@@ -1,0 +1,10 @@
+{
+  "id": "product-of-array-except-self",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Product of Array Except Self (LC #238)",
+  "one_liner": "Multiply running prefix products left-to-right and suffix products right-to-left directly in the output array—O(n) time, no division, O(1) extra space.",
+  "tags": ["leetcode", "prefix-suffix", "arrays", "coding-interview"],
+  "prerequisites": [{ "concept_id": "two-sum", "strength": "recommended" }],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["product-of-array-except-self-L1-v1"] }
+}

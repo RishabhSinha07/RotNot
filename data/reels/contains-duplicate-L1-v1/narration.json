@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an integer array nums, return true if any value appears at least twice, and false if every element is distinct. In 1, 2, 3, 1, the number 1 repeats, so we return true.",
+      "visual_cue": "Readable Problem card + [1, 2, 3, 1] highlighting indices 0 and 3 -> True",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Comparing every pair takes O of N squared, and sorting takes O of N log N. Because we only care whether we have seen a value before—not its index or count—a HashSet is enough. Checking membership and inserting each number both run in O of 1 average time.",
+      "visual_cue": "O(n^2) vs O(1) HashSet membership check x in seen",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the single-pass Python trace. Start with an empty set called seen. At 1, not in seen—add 1. At 2, add 2. At 3, add 3. At the second 1, it is already in seen—so we exit early and immediately return true.",
+      "visual_cue": "Live pointer tracing [1, 2, 3, 1] into seen set, hitting duplicate 1 at index 3",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "One pass gives O of N time and O of N space. Your interview trigger: whenever you only need fast existence or duplicate checks without indices or counts, reach for a HashSet first—only sort if extra memory is forbidden.",
+      "visual_cue": "O(n) Time, O(n) Space, HashSet existence trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

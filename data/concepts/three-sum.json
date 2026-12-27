@@ -1,0 +1,13 @@
+{
+  "id": "three-sum",
+  "domain_ids": ["dsa-interviews"],
+  "title": "3Sum (LC #15)",
+  "one_liner": "Sort the array, fix one anchor element, run inward two pointers on the remainder, and skip duplicates to find all unique zero-sum triplets in O(n²).",
+  "tags": ["leetcode", "two-pointers", "sorting", "coding-interview"],
+  "prerequisites": [
+    { "concept_id": "two-sum", "strength": "required" },
+    { "concept_id": "valid-palindrome", "strength": "recommended" }
+  ],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["three-sum-L1-v1"] }
+}

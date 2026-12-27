@@ -3,7 +3,7 @@
   "name": "DSA Interviews",
   "description": "Dependency-sequenced DSA patterns covering problem, intuition, solution, and live code walkthroughs.",
   "entry_concepts": [
-    "two-sum"
+    "contains-duplicate"
   ],
   "arxiv_categories": [],
   "default_topics": [

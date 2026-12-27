@@ -1,0 +1,26 @@
+{
+  "id": "valid-anagram-L1-v1",
+  "concept_id": "valid-anagram",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 78,
+  "aspect_ratio": "9:16",
+  "scene_class": "ValidAnagramL1",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_george",
+    "speed": 1.05
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week01",
+      "display_text": "LeetCode #242 · Valid Anagram (Frequency Map Pattern)",
+      "url": "https://leetcode.com/problems/valid-anagram/"
+    }
+  ],
+  "youtube_id": "hLTjypo6q1U",
+  "supersedes": null,
+  "created_at": "2026-12-27T18:56:00Z"
+}

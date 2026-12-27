@@ -12,8 +12,16 @@
     "dsa-interviews"
   ],
   "introduces_concepts": [
-    "two-sum"
+    "contains-duplicate",
+    "valid-anagram",
+    "two-sum",
+    "group-anagrams",
+    "top-k-frequent-elements",
+    "product-of-array-except-self",
+    "longest-consecutive-sequence",
+    "valid-palindrome",
+    "three-sum"
   ],
   "requires_concepts": [],
-  "abstract": "Core hashing and two-pointer interview patterns: HashMaps for O(1) complement lookup, prefix/suffix passes, and inward pointers on sorted arrays."
+  "abstract": "Core hashing and two-pointer interview patterns: HashSets for O(1) membership, frequency maps, bucket sort, prefix/suffix passes, and inward pointers on sorted arrays."
 }

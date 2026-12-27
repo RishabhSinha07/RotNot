@@ -1,0 +1,10 @@
+{
+  "id": "contains-duplicate",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Contains Duplicate (LC #217)",
+  "one_liner": "Track seen elements in a HashSet for O(1) membership checks instead of O(n²) pair comparisons or O(n log n) sorting.",
+  "tags": ["leetcode", "hashing", "hashset", "coding-interview"],
+  "prerequisites": [],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["contains-duplicate-L1-v1"] }
+}

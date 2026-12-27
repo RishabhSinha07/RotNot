@@ -1,0 +1,10 @@
+{
+  "id": "valid-palindrome",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Valid Palindrome (LC #125)",
+  "one_liner": "Walk left and right pointers inward, skipping non-alphanumeric characters and comparing lowercased letters in O(n) time and O(1) space.",
+  "tags": ["leetcode", "two-pointers", "strings", "coding-interview"],
+  "prerequisites": [],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["valid-palindrome-L1-v1"] }
+}

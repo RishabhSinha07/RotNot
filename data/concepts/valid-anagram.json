@@ -1,0 +1,10 @@
+{
+  "id": "valid-anagram",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Valid Anagram (LC #242)",
+  "one_liner": "Count character frequencies in a single O(n) pass to verify two strings contain the exact same letters without sorting.",
+  "tags": ["leetcode", "hashing", "frequency-map", "coding-interview"],
+  "prerequisites": [{ "concept_id": "contains-duplicate", "strength": "recommended" }],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["valid-anagram-L1-v1"] }
+}

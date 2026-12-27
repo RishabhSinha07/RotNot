@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an unsorted array of integers, return the length of the longest consecutive elements sequence—and it must run in O of N time. In 100, 4, 200, 1, 3, 2, the sequence 1, 2, 3, 4 has length 4.",
+      "visual_cue": "Readable Problem card + [100, 4, 200, 1, 3, 2] -> streak 1,2,3,4 length 4",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Sorting violates O of N time. Put all numbers into a HashSet for O of 1 lookup—then ask one brilliant question: is num minus 1 in the set? If yes, skip this number because it is in the middle of a streak. Only count upward from true sequence starts, so each number is visited at most twice.",
+      "visual_cue": "Skip if (num - 1) in num_set -> only walk forward from sequence starts -> O(n)",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace. Put all six values in num_set. At 100, 99 is absent, so streak length is 1. At 4, 3 is in the set—skip! At 200, streak is 1. At 1, 0 is absent—start counting: 1, 2, 3, 4 are all in the set, updating best to 4. Both 3 and 2 are skipped, returning 4.",
+      "visual_cue": "Live Python trace skipping 4, 3, 2 and counting streak 1->2->3->4 from true start 1",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Even with a while loop inside a for loop, every element is counted once—true O of N time and O of N space. Interview trigger: when sorting is too slow on unsorted streaks or chains, load a HashSet and only expand from true start nodes.",
+      "visual_cue": "O(n) Time, O(n) Space, Sequence-Start Guard trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

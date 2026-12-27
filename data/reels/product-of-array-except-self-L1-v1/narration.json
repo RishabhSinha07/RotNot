@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Given an integer array nums, return an array where each element equals the product of every other number in nums—in O of N time and without using division. For 1, 2, 3, 4, the answer is 24, 12, 8, 6.",
+      "visual_cue": "Readable Problem card + [1, 2, 3, 4] -> [24, 12, 8, 6], no division allowed",
+      "pause_after_sec": 0.35
+    },
+    {
+      "id": "intuition",
+      "text": "Multiplying all others per index takes O of N squared, and dividing by zero breaks total product. Instead, split every index into two halves: everything to its left times everything to its right. Pass one writes running prefix products into the result array; pass two multiplies running suffix products right back in.",
+      "visual_cue": "ans[i] = prefix(left) * suffix(right) in two O(n) passes with O(1) extra space",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Trace 1, 2, 3, 4 live. Initialize res to all ones and prefix to 1. Left to right, write prefix then multiply by nums[i], filling res with 1, 1, 2, 6. Now walk right to left with suffix starting at 1, multiplying into res: index 3 stays 6, index 2 becomes 8, index 1 becomes 12, and index 0 becomes 24.",
+      "visual_cue": "Live two-pass trace mutating res [1,1,1,1] -> [1,1,2,6] -> [24,12,8,6]",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "trigger",
+      "text": "Two linear passes give O of N time and O of 1 extra space excluding the output array. Interview trigger: whenever an answer at index i combines everything left of i and right of i—and division is banned—run a prefix pass followed by a suffix pass.",
+      "visual_cue": "O(n) Time, O(1) Extra Space, Prefix + Suffix Pass trigger card",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

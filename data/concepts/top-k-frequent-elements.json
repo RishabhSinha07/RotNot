@@ -1,0 +1,10 @@
+{
+  "id": "top-k-frequent-elements",
+  "domain_ids": ["dsa-interviews"],
+  "title": "Top K Frequent Elements (LC #347)",
+  "one_liner": "Count frequencies, then place numbers into buckets indexed by frequency so reading from the right yields the top k in O(n) time.",
+  "tags": ["leetcode", "hashing", "bucket-sort", "coding-interview"],
+  "prerequisites": [{ "concept_id": "group-anagrams", "strength": "recommended" }],
+  "source_ids": ["dsa-phase1-week01"],
+  "reels": { "L1": ["top-k-frequent-elements-L1-v1"] }
+}
