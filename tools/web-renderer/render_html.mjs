@@ -137,7 +137,7 @@ try {
   for (let f = 0; f < totalFrames; f++) {
     const sec = f / fps;
     await page.evaluate((t) => window.__renderAt(t), sec);
-    const png = await page.screenshot({ type: "png" });
+    const png = await page.screenshot({ type: "png", animations: "disabled", timeout: 120000 });
     if (!ff.stdin.write(png)) {
       await new Promise((r) => ff.stdin.once("drain", r));
     }

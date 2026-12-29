@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Longest Repeating Character Replacement gives you an uppercase string and an integer k. You may replace at most k characters with any letter to form the longest contiguous substring of one identical character. For A A B A B B with k equal to one, flipping the middle B gives four A's.",
+      "visual_cue": "Problem statement card + string with k=1 highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "In any window, the cheapest way to make every letter identical is to keep the most frequent letter and replace all the others. That costs window length minus max frequency. As long as that count is at most k, the window is valid! When it exceeds k, shrink from the left by one and decrement its count.",
+      "visual_cue": "Window validity invariant: (R - L + 1) - max_f <= k",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on A A B A B B with k equal to one. Start with an empty count map. Right expands across A, A, B, and A: length is four, max frequency of A is three, so only one replacement is needed \u2014 valid, best becomes four! At index four, another B makes length five with max frequency three, needing two flips, which exceeds k. Shrink left once, decrementing A. Best stays four, so we return four.",
+      "visual_cue": "Live trace tracking window counts, max_f, and replacements needed",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "We never even need to shrink max frequency downward, because only a strictly higher max frequency can beat our best length. That keeps time O of n and space O of twenty-six. Whenever a window allows at most k mismatches, test window length minus max frequency.",
+      "visual_cue": "O(n) time, O(1) alphabet space + Counter window trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

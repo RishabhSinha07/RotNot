@@ -1,0 +1,23 @@
+{
+  "id": "lidar-mpc-overtake-L1-v1",
+  "concept_id": "lidar-mpc-overtake",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 48,
+  "aspect_ratio": "9:16",
+  "renderer": "threejs",
+  "entry_file": "scene.html",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_liam",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "pilot-traction-test",
+      "display_text": "Paden et al. (2016) \u00b7 Survey of Motion Planning & Control for Autonomous Vehicles",
+      "url": "https://arxiv.org/abs/1604.07446"
+    }
+  ]
+}

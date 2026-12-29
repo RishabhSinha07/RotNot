@@ -1,0 +1,28 @@
+{
+  "id": "find-minimum-in-rotated-sorted-array",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Find Minimum in Rotated Sorted Array (LC #153)",
+  "one_liner": "Compare nums[mid] against nums[hi] to discard the sorted half that cannot hold the rotation pivot in O(log n) time.",
+  "tags": [
+    "leetcode",
+    "binary-search",
+    "rotated-array",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "binary-search",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "find-minimum-in-rotated-sorted-array-L1-v1"
+    ]
+  }
+}

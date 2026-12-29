@@ -1,0 +1,23 @@
+{
+  "id": "valid-parentheses",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Valid Parentheses (LC #20)",
+  "one_liner": "Push opening brackets onto a LIFO stack and verify every closing bracket matches the most recently opened bracket in O(n) time.",
+  "tags": [
+    "leetcode",
+    "stack",
+    "strings",
+    "coding-interview"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "valid-parentheses-L1-v1"
+    ]
+  }
+}

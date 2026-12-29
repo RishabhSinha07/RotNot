@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Largest Rectangle in Histogram gives you an array of bar heights, each of width one. Return the area of the largest solid rectangle you can fit inside the histogram. For two, one, five, six, two, three, the five and six bars form a rectangle of height five and width two, area ten.",
+      "visual_cue": "Problem statement card + histogram heights array",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Every maximal rectangle is limited by the shortest bar inside it. So for each bar, we want to know how far left and right it can extend before hitting a strictly shorter bar. Maintain a monotonic increasing stack of start-index and height pairs. When a shorter bar arrives, every taller bar on the stack cannot extend further right \u2014 so pop it, compute its area, and inherit its left start index!",
+      "visual_cue": "Left/right smaller boundary intuition + monotonic increasing stack",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on two, one, five, six, two, three with a zero sentinel at the end to flush everything. Push two at start zero. Bar one is shorter, so pop two with area two, and push one extending back to start zero! Next, push five at two and six at three. Bar two at index four pops six with area six, then pops five with width two giving area ten! Bar two inherits start index two. The trailing zero flushes the rest, and we return ten.",
+      "visual_cue": "Live monotonic increasing stack trace computing max rectangle area",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every bar enters and leaves the stack once, solving a classic hard problem in O of n time and O of n space. Whenever a rectangle or subarray span stops at the first smaller neighbor on both sides, use a monotonic increasing stack with a trailing zero sentinel.",
+      "visual_cue": "O(n) time & space + histogram sentinel trick trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -71,10 +71,18 @@ class FeedbackAction(StrEnum):
     WATCHED = "watched"
 
 
+class WatermarkConfig(BaseModel):
+    enabled: bool = True
+    style: Literal["footer", "none"] = "footer"
+    handle: str = "@_RishabhSinha"
+    opacity: float = Field(default=0.72, ge=0.05, le=1.0)
+
+
 class ProjectConfig(BaseModel):
     youtube_playlist_id: str | None = None
     youtube_playlist_name: str = "RotNot"
     youtube_playlist_url: str | None = None
+    watermark: WatermarkConfig = Field(default_factory=WatermarkConfig)
 
 
 class Domain(BaseModel):

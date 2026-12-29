@@ -1,0 +1,27 @@
+{
+  "id": "dsa-phase1-week04",
+  "type": "article",
+  "title": "Core Binary Trees",
+  "authors": [
+    "Rishabh Sinha"
+  ],
+  "year": 2026,
+  "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "citation_short": "DSA Patterns \u00b7 Core Binary Trees",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "introduces_concepts": [
+    "invert-binary-tree",
+    "maximum-depth-of-binary-tree",
+    "diameter-of-binary-tree",
+    "balanced-binary-tree",
+    "lowest-common-ancestor-of-a-bst",
+    "binary-tree-level-order-traversal",
+    "validate-binary-search-tree"
+  ],
+  "requires_concepts": [
+    "reverse-linked-list"
+  ],
+  "abstract": "Master the core recursive tree shapes: returning values upward, mutating a nonlocal accumulator, passing bounds downward, and level-order BFS via deque."
+}

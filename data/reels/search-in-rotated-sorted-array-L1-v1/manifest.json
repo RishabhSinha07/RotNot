@@ -1,0 +1,23 @@
+{
+  "id": "search-in-rotated-sorted-array-L1-v1",
+  "concept_id": "search-in-rotated-sorted-array",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_liam",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week03",
+      "display_text": "LeetCode #33 \u00b7 Search in Rotated Sorted Array",
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    }
+  ]
+}

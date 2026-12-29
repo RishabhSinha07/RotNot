@@ -1,0 +1,27 @@
+{
+  "id": "binary-search",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Binary Search (LC #704)",
+  "one_liner": "Maintain a strict closed interval [lo, hi] and halve the search space every step to locate target in O(log n) time with zero off-by-one bugs.",
+  "tags": [
+    "leetcode",
+    "binary-search",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "two-sum-ii",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "binary-search-L1-v1"
+    ]
+  }
+}

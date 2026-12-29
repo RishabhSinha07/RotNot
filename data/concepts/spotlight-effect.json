@@ -1,0 +1,23 @@
+{
+  "id": "spotlight-effect",
+  "domain_ids": [
+    "psychology"
+  ],
+  "title": "The Spotlight Effect",
+  "one_liner": "Why our brains overestimate how much strangers notice our mistakes by more than 2x (50% predicted vs 23% actual in Gilovich et al., 2000).",
+  "tags": [
+    "psychology",
+    "cognitive-bias",
+    "storytelling",
+    "social-science"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "pilot-traction-test"
+  ],
+  "reels": {
+    "L1": [
+      "spotlight-effect-L1-v1"
+    ]
+  }
+}

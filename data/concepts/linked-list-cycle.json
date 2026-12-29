@@ -1,0 +1,28 @@
+{
+  "id": "linked-list-cycle",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Linked List Cycle (LC #141)",
+  "one_liner": "Advance slow by one step and fast by two steps (Floyd's tortoise and hare); if a cycle exists they must collide in O(n) time and O(1) space.",
+  "tags": [
+    "leetcode",
+    "linked-list",
+    "fast-slow-pointers",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "reverse-linked-list",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "linked-list-cycle-L1-v1"
+    ]
+  }
+}

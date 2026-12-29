@@ -1,0 +1,24 @@
+{
+  "id": "lidar-mpc-overtake",
+  "domain_ids": [
+    "robotics-3d"
+  ],
+  "title": "How Self-Driving Cars Overtake (LiDAR + MPC)",
+  "one_liner": "How roof-mounted LiDAR rays detect a slow obstacle in 3D while Model Predictive Control optimizes a smooth, collision-free lane change.",
+  "tags": [
+    "autonomous-vehicles",
+    "lidar",
+    "mpc",
+    "robotics",
+    "3d-simulation"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "pilot-traction-test"
+  ],
+  "reels": {
+    "L1": [
+      "lidar-mpc-overtake-L1-v1"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "two-sum-ii",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Two Sum II \u2014 Sorted Array (LC #167)",
+  "one_liner": "Use inward left and right pointers on a sorted array to steer the pair sum toward target in O(n) time and O(1) extra space.",
+  "tags": [
+    "leetcode",
+    "two-pointers",
+    "sorted-array",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "two-sum",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "two-sum-ii-L1-v1"
+    ]
+  }
+}

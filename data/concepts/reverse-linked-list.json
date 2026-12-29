@@ -1,0 +1,23 @@
+{
+  "id": "reverse-linked-list",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Reverse Linked List (LC #206)",
+  "one_liner": "Walk three pointers (prev, curr, nxt) down the list, flipping each next arrow backward in place in O(n) time and O(1) space.",
+  "tags": [
+    "leetcode",
+    "linked-list",
+    "two-pointers",
+    "coding-interview"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "reverse-linked-list-L1-v1"
+    ]
+  }
+}

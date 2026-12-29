@@ -1,0 +1,30 @@
+{
+  "id": "dsa-phase1-week02",
+  "type": "article",
+  "title": "Sliding Window & Monotonic Stack",
+  "authors": [
+    "Rishabh Sinha"
+  ],
+  "year": 2026,
+  "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "citation_short": "DSA Patterns \u00b7 Sliding Window & Monotonic Stack",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "introduces_concepts": [
+    "two-sum-ii",
+    "container-with-most-water",
+    "best-time-to-buy-and-sell-stock",
+    "longest-substring-without-repeating-characters",
+    "longest-repeating-character-replacement",
+    "minimum-window-substring",
+    "valid-parentheses",
+    "daily-temperatures",
+    "largest-rectangle-in-histogram"
+  ],
+  "requires_concepts": [
+    "two-sum",
+    "three-sum"
+  ],
+  "abstract": "Variable-size sliding windows and monotonic stacks: growing and shrinking index structures to maintain invariants in O(n) amortized time."
+}

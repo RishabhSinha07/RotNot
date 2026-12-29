@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Binary Tree Level Order Traversal asks you to return a binary tree's values grouped level by level from left to right. For root three, children nine and twenty, and leaves fifteen and seven, return list of lists: three, then nine and twenty, then fifteen and seven.",
+      "visual_cue": "Problem statement card + level-grouped tree output",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Depth-first search dives vertically, but here we want horizontal layers \u2014 that is Breadth-First Search with a queue! The key trick that separates levels cleanly without storing depth tuples is snapshotting len of q BEFORE the inner for-loop. That exact integer tells you how many nodes belong to the current level while new children safely append behind them.",
+      "visual_cue": "BFS deque + len(q) per-level snapshot invariant",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace with a deque starting at root three. Level one snapshot: length is one. Pop three, record three, enqueue children nine and twenty. Level two snapshot: length is two! Pop nine, then pop twenty \u2014 recording nine and twenty while pushing fifteen and seven into the back. Level three snapshot: length is two. Pop fifteen and seven. Queue is empty, return all three levels!",
+      "visual_cue": "Live BFS deque trace snapshotting len(q) per level",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every node enters and leaves the deque exactly once: O of n time and O of w space, where w is max tree width. Whenever an interview asks for tree levels, right-side view, zigzag order, or unweighted shortest path, write `for _ in range(len(q)):` from muscle memory.",
+      "visual_cue": "O(n) time + BFS len(q) snapshot trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "spotlight-effect-L1-v1",
+  "concept_id": "spotlight-effect",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 48,
+  "aspect_ratio": "9:16",
+  "renderer": "puppet-2d",
+  "entry_file": "scene.mjs",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_alice",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "pilot-traction-test",
+      "display_text": "Gilovich, Medvec & Savitsky (2000) \u00b7 Cornell Spotlight Study",
+      "url": "https://doi.org/10.1037/0022-3514.78.2.211"
+    }
+  ]
+}

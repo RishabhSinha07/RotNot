@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "scan",
+      "text": "How does a self-driving car decide the exact millisecond to overtake a slower vehicle at seventy miles per hour? It starts with the spinning roof LiDAR, firing laser pulses thirty times a second to build a real-time 3D distance map.",
+      "visual_cue": "Ego car cruising with green LiDAR fan rays sweeping the highway",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "detect",
+      "text": "The instant those beams bounce off a slower car ahead, the rays flip red and lock a 3D bounding box onto its exact distance and closing speed \u2014 triggering an immediate collision-horizon alert.",
+      "visual_cue": "Red LiDAR rays intersect slow car + red 3D bounding box appears",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "overtake",
+      "text": "Instead of yanking the steering wheel, Model Predictive Control simulates dozens of candidate future paths and picks the smoothest S-curve that clears the obstacle while keeping lateral jerk comfortable.",
+      "visual_cue": "Gold MPC trajectory ribbon curves smoothly into left lane to overtake",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "merge",
+      "text": "Once the lane ahead clears, the planner re-solves every fifty milliseconds and guides the car safely back to center \u2014 turning raw laser reflections into calm, human-like driving.",
+      "visual_cue": "Ego car merges cleanly back to center lane with green ribbon",
+      "pause_after_sec": 0.4
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Valid Parentheses gives you a string of round, square, and curly brackets. Return true only if every opening bracket is closed by the same type in the exact nested order. Open round, open square, close square, close round is valid, while interleaved brackets fail.",
+      "visual_cue": "Problem statement card + nested bracket string",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Simple counters fail when brackets interleave, because counts cannot remember nesting order. Notice the rule: the most recently opened bracket must always be the very first one closed. That is Last-In First-Out \u2014 the exact definition of a stack.",
+      "visual_cue": "Why counters fail on nesting vs LIFO stack invariant",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on open-round, open-square, close-square, close-round. Map each closing bracket to its matching opener. Index zero pushes open-round onto the stack. Index one pushes open-square. Index two is close-square: the stack top is open-square, exact match, so we pop! Index three is close-round: stack top is open-round, pop again! The stack is now empty, so return true.",
+      "visual_cue": "Live stack push/pop trace matching closing brackets",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every character is pushed or popped at most once: O of n time and O of n space. Whenever an interview has nested scopes, matching pairs, or undo order, reach straight for a stack and remember to check that it finishes empty.",
+      "visual_cue": "O(n) time & space + nested LIFO stack trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "spike",
+      "text": "One buggy retry loop or bot flood can hammer your API with ten thousand requests a second, pegging CPU at one hundred percent and taking down every legitimate customer. How do Stripe and AWS stop that in microseconds?",
+      "visual_cue": "CPU overload meter spiking to 100% + 200 OK vs 429 cards",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "bucket",
+      "text": "Meet the Token Bucket! Imagine each user gets a bucket that holds up to four tokens and refills at one token per second. Every request grabs a token and passes with two hundred OK. If a flood drains the bucket to zero, extra requests get rejected instantly with HTTP four twenty-nine.",
+      "visual_cue": "Animated token bucket filling, absorbing bursts, and blocking at zero",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "code",
+      "text": "Here is the best engineering trick: you never run a background timer to refill tokens! Instead, store just two numbers \u2014 token count and last timestamp. Whenever a request arrives, lazily add elapsed seconds times refill rate, cap it at bucket size, and check if at least one token is left.",
+      "visual_cue": "12-line Python TokenBucket live trace with request decisions",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "scale",
+      "text": "That takes strictly O of one time and just sixteen bytes of memory per user, while gracefully absorbing real bursts. Across distributed servers, run those six lines atomically in a Redis Lua script to protect billions of requests.",
+      "visual_cue": "O(1) time, 16 bytes/user, Stripe/AWS/NGINX production summary",
+      "pause_after_sec": 0.4
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "daily-temperatures",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Daily Temperatures (LC #739)",
+  "one_liner": "Keep a monotonic decreasing stack of unresolved day indices; whenever a warmer temperature arrives, pop colder days and record index gaps in O(n).",
+  "tags": [
+    "leetcode",
+    "monotonic-stack",
+    "stack",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "valid-parentheses",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "daily-temperatures-L1-v1"
+    ]
+  }
+}

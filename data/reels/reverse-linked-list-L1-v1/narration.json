@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Reverse Linked List gives you the head of a singly linked list and asks you to reverse all pointers in place and return the new head. Turning one points to two, three, four into four points to three, two, one.",
+      "visual_cue": "Problem statement card + linked list nodes",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "If you flip curr dot next backward before saving where it originally pointed, you drop the rest of the list into memory limbo! The fix is a mechanical three-pointer dance: save next first, flip curr dot next to prev, then step prev and curr one node forward.",
+      "visual_cue": "Save nxt -> flip arrow -> advance prev & curr",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on one, two, three, four. Start prev at None and curr at node one. Save next as two, flip one's pointer to None, then move prev to one and curr to two. Next step saves three, flips two to point to one, and advances. Repeat for three and four. Once curr hits None, prev sits right on node four \u2014 the new head! Return prev.",
+      "visual_cue": "Live 3-pointer trace flipping arrows one by one",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Each node is rewired once in O of n time and strictly O of one extra space. Memorize the four-line order \u2014 save next, flip pointer, advance prev, advance curr \u2014 because palindrome lists and reverse-in-k-group reuse this exact engine.",
+      "visual_cue": "O(n) time, O(1) space + 3-pointer rewire trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

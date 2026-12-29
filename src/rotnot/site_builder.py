@@ -1111,7 +1111,7 @@ def build_static_site(store: DataStore, out_dir: Path | None = None) -> SiteBuil
 
         with_prereqs_pub = [b for b in with_prereqs if b.manifest.youtube_id]
         paper_only_pub = [b for b in paper_only if b.manifest.youtube_id]
-        if not with_prereqs_pub:
+        if not paper_only_pub:
             continue
 
         for b in with_prereqs_pub:
@@ -1133,6 +1133,7 @@ def build_static_site(store: DataStore, out_dir: Path | None = None) -> SiteBuil
             }
         )
 
+    published_domain_ids = {did for p in papers_payload for did in p["domain_ids"]}
     catalog = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "playlist": cfg.model_dump(),
@@ -1143,6 +1144,7 @@ def build_static_site(store: DataStore, out_dir: Path | None = None) -> SiteBuil
                 "description": d.description,
             }
             for d in sorted(kg.domains.values(), key=lambda x: x.id)
+            if d.id in published_domain_ids
         ],
         "graph": kg.to_ui_dict(profile=None),
         "papers": papers_payload,

@@ -1,0 +1,29 @@
+{
+  "id": "maximum-depth-of-binary-tree",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Maximum Depth of Binary Tree (LC #104)",
+  "one_liner": "Return 0 at null leaves and 1 + max(left, right) upward to compute the height of any binary tree in O(n) time.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "dfs",
+    "recursion",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "invert-binary-tree",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "maximum-depth-of-binary-tree-L1-v1"
+    ]
+  }
+}

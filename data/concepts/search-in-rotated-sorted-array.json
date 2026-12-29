@@ -1,0 +1,28 @@
+{
+  "id": "search-in-rotated-sorted-array",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Search in Rotated Sorted Array (LC #33)",
+  "one_liner": "At every midpoint, one half is guaranteed sorted; check whether target lies inside that sorted half to cut the search space cleanly in O(log n).",
+  "tags": [
+    "leetcode",
+    "binary-search",
+    "rotated-array",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "find-minimum-in-rotated-sorted-array",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "search-in-rotated-sorted-array-L1-v1"
+    ]
+  }
+}

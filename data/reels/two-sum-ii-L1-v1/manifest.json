@@ -1,0 +1,24 @@
+{
+  "id": "two-sum-ii-L1-v1",
+  "concept_id": "two-sum-ii",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_sarah",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week02",
+      "display_text": "LeetCode #167 \u00b7 Two Sum II (Inward Two Pointers)",
+      "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+    }
+  ],
+  "youtube_id": "8W19leq3iLg"
+}

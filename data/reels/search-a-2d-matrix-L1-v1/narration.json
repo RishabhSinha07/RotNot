@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Search a 2D Matrix gives you an m by n grid where every row is sorted and each row's first value is strictly larger than the previous row's last value. Determine if target exists in O of log m times n time. Searching for three in this two-by-three matrix returns true.",
+      "visual_cue": "Problem statement card + flattened sorted matrix values",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "You do not need two separate binary searches or extra memory to flatten the grid! Because each row continues right where the previous row ended, the entire matrix is already one sorted 1D array in row-major order. Map any virtual index mid directly to row and column with divmod of mid by the column count.",
+      "visual_cue": "Virtual 1D coordinate mapping: r, c = divmod(mid, cols)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on a two-by-three matrix flattened as one, three, five, seven, ten, eleven searching for three. Columns equals three, so lo is zero and hi is five. Mid is two: divmod two by three gives row zero, column two, value five. Five is greater than three, so hi becomes one. Next mid is zero, value one, too small, so lo becomes one. Mid is one \u2014 row zero, column one, value three! Match found, return true.",
+      "visual_cue": "Live virtual 1D binary search trace with divmod(mid, cols)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "One clean binary search runs in O of log m times n time and O of one extra space. Whenever a 2D grid is globally sorted across row boundaries, skip two-step row/column searches and map indices directly with divmod.",
+      "visual_cue": "O(log(m*n)) time, O(1) space + divmod coordinate trick",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "lowest-common-ancestor-of-a-bst",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Lowest Common Ancestor of a BST (LC #235)",
+  "one_liner": "Exploit BST ordering iteratively: walk left if both targets are smaller, right if both are larger, and stop at the first split node in O(h) time and O(1) space.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "bst",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "invert-binary-tree",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "lowest-common-ancestor-of-a-bst-L1-v1"
+    ]
+  }
+}

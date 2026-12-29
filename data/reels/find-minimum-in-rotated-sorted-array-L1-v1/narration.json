@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Find Minimum in Rotated Sorted Array gives you a sorted array of unique numbers that was rotated at an unknown pivot. Return the minimum element in O of log n time. For three, four, five, one, two, the drop happens at index three, so the minimum is one.",
+      "visual_cue": "Problem statement card + rotated sorted array highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "A rotated sorted array has two ascending ramps separated by one sharp cliff \u2014 and the minimum sits right at the bottom of that cliff. Compare nums at mid against the right endpoint nums at hi. If mid is greater than hi, mid sits on the taller left ramp, so the cliff MUST lie strictly to the right: lo equals mid plus one. Otherwise mid is already on the lower right ramp, so set hi equal to mid.",
+      "visual_cue": "Two ramps + comparing nums[mid] vs nums[hi] invariant",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on four, five, six, seven, zero, one, two. Start lo at zero, hi at six. Mid is three, value seven. Compare seven to nums at hi, two: seven is greater than two, so the pivot cliff must be to the right \u2014 lo jumps to four! Next, lo is four, hi is six, mid is five, value one. One is less than two, so hi moves to five. Mid is four, value zero, less than one \u2014 hi becomes four. Lo equals hi, return zero!",
+      "visual_cue": "Live rotated-array binary search narrowing onto pivot zero",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Comparing against nums at hi handles both rotated and already-sorted arrays with zero special cases in O of log n time. Never compare against nums at lo \u2014 comparing against hi cleanly tells you which ramp mid lives on.",
+      "visual_cue": "O(log n) time + compare-with-hi trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

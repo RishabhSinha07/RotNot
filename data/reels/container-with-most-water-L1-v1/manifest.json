@@ -1,0 +1,24 @@
+{
+  "id": "container-with-most-water-L1-v1",
+  "concept_id": "container-with-most-water",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_liam",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week02",
+      "display_text": "LeetCode #11 \u00b7 Container With Most Water (Greedy Two Pointers)",
+      "url": "https://leetcode.com/problems/container-with-most-water/"
+    }
+  ],
+  "youtube_id": "Y6s23YBCrgI"
+}

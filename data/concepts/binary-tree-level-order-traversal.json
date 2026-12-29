@@ -1,0 +1,29 @@
+{
+  "id": "binary-tree-level-order-traversal",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Binary Tree Level Order Traversal (LC #102)",
+  "one_liner": "Run BFS with a deque and snapshot len(q) at the start of every outer loop iteration to collect each tree level cleanly in O(n) time.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "bfs",
+    "queue",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "maximum-depth-of-binary-tree",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "binary-tree-level-order-traversal-L1-v1"
+    ]
+  }
+}

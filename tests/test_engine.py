@@ -340,5 +340,40 @@ def test_multi_renderer_manifest_loading(tmp_path: Path) -> None:
     assert p_bundle.scene_path.name == "scene.mjs"
 
 
+def test_global_footer_watermark_config_and_overlay(tmp_path: Path) -> None:
+    from rotnot.renderer import _build_watermark_overlay
+    from rotnot.schemas import WatermarkConfig
+
+    # Repo data/config.json should configure footer-only YouTube handle watermark
+    repo_store = DataStore()
+    cfg = repo_store.load_config()
+    assert cfg.watermark.enabled is True
+    assert cfg.watermark.style == "footer"
+    assert cfg.watermark.handle == "@_RishabhSinha"
+
+    # Generates a real transparent PNG overlay
+    out_png = tmp_path / "watermark.png"
+    produced = _build_watermark_overlay(
+        store=repo_store,
+        watermark=cfg.watermark,
+        pixel_w=1080,
+        pixel_h=1920,
+        out_png=out_png,
+    )
+    assert produced == out_png
+    assert out_png.exists() and out_png.stat().st_size > 500
+
+    # Disabled watermark produces None cleanly
+    disabled = _build_watermark_overlay(
+        store=repo_store,
+        watermark=WatermarkConfig(enabled=False, style="none", handle="@_RishabhSinha"),
+        pixel_w=1080,
+        pixel_h=1920,
+        out_png=tmp_path / "disabled.png",
+    )
+    assert disabled is None
+
+
+
 
 

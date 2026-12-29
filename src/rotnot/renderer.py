@@ -10,7 +10,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from rotnot.schemas import RendererType
+from rotnot.schemas import RendererType, WatermarkConfig
 from rotnot.store import DataStore, ReelBundle
 from rotnot.tts import probe_duration_sec, synthesize_narration
 
@@ -273,6 +273,102 @@ def _render_puppet_video(
     return silent_video
 
 
+def _build_watermark_overlay(
+    store: DataStore,
+    watermark: WatermarkConfig,
+    pixel_w: int,
+    pixel_h: int,
+    out_png: Path,
+) -> Path | None:
+    """Render a transparent global footer watermark PNG when enabled in data/config.json."""
+    handle = watermark.handle.strip()
+    if not watermark.enabled or watermark.style == "none" or not handle:
+        return None
+
+    puppet_tools = store.paths.root / "tools" / "puppet-engine"
+    script = puppet_tools / "render_watermark.mjs"
+    if not script.exists() or not (puppet_tools / "node_modules").exists():
+        return None
+
+    cmd = [
+        _resolve_node_command(),
+        str(script.resolve()),
+        str(out_png.resolve()),
+        str(pixel_w),
+        str(pixel_h),
+        handle,
+        f"{watermark.opacity:.2f}",
+        watermark.style,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Watermark overlay render failed (exit {proc.returncode}):\n"
+            f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+        )
+    return out_png if out_png.exists() else None
+
+
+def _mux_video_and_audio(
+    silent_video: Path,
+    audio_path: Path,
+    final_video: Path,
+    watermark_png: Path | None = None,
+) -> None:
+    """Mux silent video + voiceover audio, applying the global watermark overlay if provided."""
+    if watermark_png and watermark_png.exists():
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(silent_video),
+            "-i",
+            str(watermark_png),
+            "-i",
+            str(audio_path),
+            "-filter_complex",
+            "[0:v][1:v]overlay=0:0:format=auto[v]",
+            "-map",
+            "[v]",
+            "-map",
+            "2:a",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            str(final_video),
+        ]
+    else:
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(silent_video),
+            "-i",
+            str(audio_path),
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            "-shortest",
+            str(final_video),
+        ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def render_reel(
     store: DataStore,
     reel_id: str,
@@ -322,27 +418,21 @@ def render_reel(
     else:
         silent_video = _render_web_video(store, bundle, out_dir, synth.timestamps_path, quality)
 
-    # 3. Mux silent video + voiceover audio into final video.mp4
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(silent_video),
-            "-i",
-            str(synth.audio_path),
-            "-c:v",
-            "copy",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "160k",
-            "-shortest",
-            str(final_video),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+    # 3. Apply global footer watermark (from data/config.json) & mux video + voiceover audio
+    pixel_w, pixel_h, _fw, _fh, _fps = _geometry_for(bundle.manifest.aspect_ratio, quality)
+    project_cfg = store.load_config()
+    watermark_png = _build_watermark_overlay(
+        store=store,
+        watermark=project_cfg.watermark,
+        pixel_w=pixel_w,
+        pixel_h=pixel_h,
+        out_png=out_dir / "watermark.png",
+    )
+    _mux_video_and_audio(
+        silent_video=silent_video,
+        audio_path=synth.audio_path,
+        final_video=final_video,
+        watermark_png=watermark_png,
     )
 
     sheet = _extract_beat_contact_sheet(final_video, synth.timestamps_path, contact_sheet)

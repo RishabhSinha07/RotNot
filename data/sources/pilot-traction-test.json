@@ -1,0 +1,23 @@
+{
+  "id": "pilot-traction-test",
+  "type": "article",
+  "title": "Cross-Domain Pilot Pack (Psychology \u00b7 3D Engineering \u00b7 System Design)",
+  "authors": [
+    "Rishabh Sinha"
+  ],
+  "year": 2026,
+  "url": "https://rotnot-web.vercel.app",
+  "citation_short": "RotNot Multi-Domain Pilots",
+  "domain_ids": [
+    "psychology",
+    "robotics-3d",
+    "system-design"
+  ],
+  "introduces_concepts": [
+    "spotlight-effect",
+    "lidar-mpc-overtake",
+    "token-bucket-rate-limiter"
+  ],
+  "requires_concepts": [],
+  "abstract": "Three 45-second pilot reels spanning Psychology (Puppet 2D), 3D Engineering (Three.js), and System Design (Remotion) built to benchmark YouTube Shorts retention and reach."
+}

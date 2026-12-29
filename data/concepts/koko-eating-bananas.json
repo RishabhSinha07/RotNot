@@ -1,0 +1,28 @@
+{
+  "id": "koko-eating-bananas",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Koko Eating Bananas (LC #875)",
+  "one_liner": "Binary search over the monotonic answer space [1, max(piles)] to find the minimum eating speed k that finishes within h hours in O(n log M).",
+  "tags": [
+    "leetcode",
+    "binary-search",
+    "binary-search-on-answer",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "binary-search",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "koko-eating-bananas-L1-v1"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "search-a-2d-matrix",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Search a 2D Matrix (LC #74)",
+  "one_liner": "Treat a globally sorted m\u00d7n matrix as a single virtual 1D sorted array using divmod(mid, cols) to search in O(log(m\u00b7n)) time.",
+  "tags": [
+    "leetcode",
+    "binary-search",
+    "matrix",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "binary-search",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "search-a-2d-matrix-L1-v1"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Balanced Binary Tree asks whether a binary tree is height-balanced: meaning for EVERY node in the tree, the height of its left and right subtrees differs by at most one. If even one inner subtree tilts by two or more, return false.",
+      "visual_cue": "Problem statement card + unbalanced subtree highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Checking heights from the top down recalculates child heights repeatedly, costing O of n squared time. Instead, go bottom-up with a negative-one poison sentinel! Each call returns its true height if balanced, OR returns negative one the instant it detects an imbalance \u2014 and any parent seeing negative one immediately propagates negative one straight to the top.",
+      "visual_cue": "Top-down O(n^2) vs bottom-up -1 sentinel short-circuit O(n)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on root one whose left subtree leans two levels deep down to node four, while right is just leaf two. Leaf four returns height one to node three. Node three's right is None, height zero \u2014 difference is one, still valid, returning height two to node two. At node two, left is two and right is zero! Absolute difference is two, greater than one \u2014 node two immediately returns negative one! Root one sees negative one and returns false.",
+      "visual_cue": "Live bottom-up DFS returning heights and short-circuiting -1 on imbalance",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Short-circuiting with negative one guarantees O of n time and O of h stack space. Whenever a bottom-up tree recursion must return BOTH a number like height AND a boolean validity flag, pack failure into a sentinel like negative one.",
+      "visual_cue": "O(n) time + -1 sentinel propagation trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

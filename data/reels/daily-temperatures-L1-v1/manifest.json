@@ -1,0 +1,24 @@
+{
+  "id": "daily-temperatures-L1-v1",
+  "concept_id": "daily-temperatures",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_liam",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week02",
+      "display_text": "LeetCode #739 \u00b7 Daily Temperatures (Monotonic Stack)",
+      "url": "https://leetcode.com/problems/daily-temperatures/"
+    }
+  ],
+  "youtube_id": "bqmhx04QezM"
+}

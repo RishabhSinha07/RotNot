@@ -1,0 +1,28 @@
+{
+  "id": "container-with-most-water",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Container With Most Water (LC #11)",
+  "one_liner": "Start pointers at both ends and greedily advance the shorter wall inward since moving the taller wall can never increase trapped area.",
+  "tags": [
+    "leetcode",
+    "two-pointers",
+    "greedy",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "two-sum-ii",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "container-with-most-water-L1-v1"
+    ]
+  }
+}

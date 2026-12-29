@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "entry",
+      "text": "Ever walk into a room wearing something awkward, or trip on the sidewalk, and feel every single eye burn straight through you? Psychologists at Cornell put this exact fear to the test with an intentionally embarrassing T-shirt.",
+      "visual_cue": "Maya walks into the room feeling self-conscious",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "spotlight",
+      "text": "Right after leaving the room, volunteers estimated that roughly fifty percent of the people inside had noticed their shirt. Our brain turns on a giant imaginary spotlight aimed squarely at ourselves.",
+      "visual_cue": "Golden spotlight beam drops onto Maya; 50% prediction bar fills",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "reality",
+      "text": "When researchers actually asked the room, only twenty-three percent noticed \u2014 less than half! Why? Because everyone else is stuck inside their own head, worrying about whether they locked their front door.",
+      "visual_cue": "Actual 23% vs 50% bar chart + Sam thought bubble",
+      "pause_after_sec": 0.4
+    },
+    {
+      "id": "takeaway",
+      "text": "That bias is the Spotlight Effect. The next time you replay an awkward moment at two in the morning, remember: nobody is watching your movie \u2014 they are busy starring in their own.",
+      "visual_cue": "Both characters smile and wave; takeaway message",
+      "pause_after_sec": 0.4
+    }
+  ]
+}

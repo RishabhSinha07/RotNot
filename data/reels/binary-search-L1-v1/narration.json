@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Binary Search gives you a strictly sorted array of integers and a target value. Return the index of target if it exists, or negative one if absent, in strictly logarithmic O of log n time. On negative one, zero, three, five, nine, twelve with target nine, we return index four.",
+      "visual_cue": "Problem statement card + sorted array highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Most binary search bugs come from mixing half-open and closed boundaries. Pick one invariant and lock it in forever: lo and hi are both inclusive, so the loop condition is lo less than or equal to hi. Because mid is checked right now, always move lo to mid plus one or hi to mid minus one \u2014 never leave mid inside.",
+      "visual_cue": "Linear O(n) vs closed-interval [lo, hi] halving invariant",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Let's trace the Python code on negative one, zero, three, five, nine, twelve searching for nine. Start lo at zero, hi at five. Mid is two, value three. Three is less than nine, so discard everything up to two: lo jumps to three. Now lo is three, hi is five, mid is four, value nine \u2014 exact match! Return index four immediately.",
+      "visual_cue": "Live lo/mid/hi binary search trace finding index 4",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Halving the range each step guarantees O of log n time and O of one space. Lock down this exact closed-interval template \u2014 lo less than or equal to hi, mid plus one, mid minus one \u2014 and you will never write an infinite loop or off-by-one bug again.",
+      "visual_cue": "O(log n) time + closed interval invariant trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

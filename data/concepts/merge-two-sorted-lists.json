@@ -1,0 +1,28 @@
+{
+  "id": "merge-two-sorted-lists",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Merge Two Sorted Lists (LC #21)",
+  "one_liner": "Use a dummy head node and repeatedly attach the smaller front node from list1 or list2, then splice the remaining tail in O(n + m) time.",
+  "tags": [
+    "leetcode",
+    "linked-list",
+    "dummy-head",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "reverse-linked-list",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "merge-two-sorted-lists-L1-v1"
+    ]
+  }
+}

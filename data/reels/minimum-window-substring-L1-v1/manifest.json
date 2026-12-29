@@ -1,0 +1,24 @@
+{
+  "id": "minimum-window-substring-L1-v1",
+  "concept_id": "minimum-window-substring",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_george",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week02",
+      "display_text": "LeetCode #76 \u00b7 Minimum Window Substring (Canonical Hard Window)",
+      "url": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  ],
+  "youtube_id": "oBEms5nH5ag"
+}

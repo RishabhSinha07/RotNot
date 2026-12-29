@@ -1,0 +1,29 @@
+{
+  "id": "longest-repeating-character-replacement",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Longest Repeating Character Replacement (LC #424)",
+  "one_liner": "Maintain a window frequency counter and shrink from the left whenever window length minus max frequency exceeds k replacements.",
+  "tags": [
+    "leetcode",
+    "sliding-window",
+    "hashmap",
+    "strings",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "longest-substring-without-repeating-characters",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "longest-repeating-character-replacement-L1-v1"
+    ]
+  }
+}

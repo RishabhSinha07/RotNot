@@ -1,0 +1,29 @@
+{
+  "id": "diameter-of-binary-tree",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Diameter of Binary Tree (LC #543)",
+  "one_liner": "Return subtree height upward while updating a nonlocal best diameter with left_h + right_h at every node in one O(n) DFS pass.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "dfs",
+    "recursion",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "maximum-depth-of-binary-tree",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "diameter-of-binary-tree-L1-v1"
+    ]
+  }
+}

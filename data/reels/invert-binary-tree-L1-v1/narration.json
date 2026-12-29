@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Invert Binary Tree gives you the root of a binary tree and asks you to mirror it left to right, returning the root. A tree with root four and children two and seven becomes root four with children seven and two, and every subtree mirrors too.",
+      "visual_cue": "Problem statement card + mirrored tree level representation",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Don't try to trace the whole tree in your head at once \u2014 trust recursion! Mirroring a tree means just two steps: swap the root's left and right child pointers, then recursively invert the left subtree and the right subtree. When you hit a None node, simply return None.",
+      "visual_cue": "Base case None + swap children + recurse on both subtrees",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on root four, children two and seven, and leaves one, three, six, nine. At node four, swap left and right so seven moves left and two moves right. Recurse into seven: swap its children six and nine into nine and six. Recurse into two: swap one and three into three and one. All leaves hit None and return immediately. The mirrored tree is complete!",
+      "visual_cue": "Live DFS trace swapping children down each subtree",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every node is visited once in O of n time, and recursion stack space is O of tree height h. Whenever a tree transformation applies identically to every node and its subtrees, write the null base case first, do the local node action, and recurse left and right.",
+      "visual_cue": "O(n) time, O(h) stack + clean DFS recursion shape",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

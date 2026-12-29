@@ -1,0 +1,29 @@
+{
+  "id": "balanced-binary-tree",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Balanced Binary Tree (LC #110)",
+  "one_liner": "Return height bottom-up or short-circuit with a -1 sentinel the instant any node's left and right heights differ by more than 1 in O(n) time.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "dfs",
+    "recursion",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "maximum-depth-of-binary-tree",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "balanced-binary-tree-L1-v1"
+    ]
+  }
+}

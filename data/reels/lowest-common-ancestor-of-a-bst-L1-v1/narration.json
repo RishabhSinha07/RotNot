@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Lowest Common Ancestor of a Binary Search Tree gives you a BST and two nodes p and q. Return the deepest node that has both p and q as descendants \u2014 where a node is allowed to be a descendant of itself. For p equal to two and q equal to four in this tree, the split happens at node two.",
+      "visual_cue": "Problem statement card + BST values highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "You do NOT need full DFS or parent maps here \u2014 exploit the BST ordering! Start at the root. If both p and q are strictly smaller than curr, the LCA MUST lie to the left. If both are strictly larger, it MUST lie to the right. The very first node where p and q split sides \u2014 or where curr equals one of them \u2014 IS the lowest common ancestor!",
+      "visual_cue": "BST steering: both < curr go left, both > curr go right, else split point IS LCA",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the iterative Python trace finding the LCA of two and four in a BST rooted at six. Start curr at six. Both two and four are smaller than six, so step left to node two! Now check node two: are both two and four strictly smaller than two? No. Strictly greater? No! Because curr equals two while four is on its right, the split happened right here \u2014 return node two!",
+      "visual_cue": "Live iterative BST walk stopping at the first split point",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Walking straight down one root-to-node branch takes O of tree height h time and strictly O of one space with zero recursion! Whenever a tree problem specifies Binary SEARCH Tree, always check if value ordering lets you discard an entire subtree at every step.",
+      "visual_cue": "O(h) time, O(1) space + BST split-point trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

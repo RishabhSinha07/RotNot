@@ -1,0 +1,29 @@
+{
+  "id": "longest-substring-without-repeating-characters",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Longest Substring Without Repeating Chars (LC #3)",
+  "one_liner": "Expand the right edge and shrink the left edge whenever a duplicate enters the window set to find the longest unique substring in O(n).",
+  "tags": [
+    "leetcode",
+    "sliding-window",
+    "hashset",
+    "strings",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "best-time-to-buy-and-sell-stock",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "longest-substring-without-repeating-characters-L1-v1"
+    ]
+  }
+}

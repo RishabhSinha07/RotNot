@@ -1,0 +1,28 @@
+{
+  "id": "best-time-to-buy-and-sell-stock",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Best Time to Buy & Sell Stock (LC #121)",
+  "one_liner": "Slide a single pass tracking the lowest buy price seen so far and updating the best profit at every day in O(n) time and O(1) space.",
+  "tags": [
+    "leetcode",
+    "sliding-window",
+    "greedy",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "container-with-most-water",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "best-time-to-buy-and-sell-stock-L1-v1"
+    ]
+  }
+}

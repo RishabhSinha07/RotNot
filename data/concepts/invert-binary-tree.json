@@ -1,0 +1,24 @@
+{
+  "id": "invert-binary-tree",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Invert Binary Tree (LC #226)",
+  "one_liner": "Swap each node's left and right children and recurse on both subtrees to mirror the entire binary tree in O(n) time.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "dfs",
+    "recursion",
+    "coding-interview"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "invert-binary-tree-L1-v1"
+    ]
+  }
+}

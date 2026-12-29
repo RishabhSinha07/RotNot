@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "LRU Cache asks you to design a fixed-capacity key-value cache where both get and put run in strict O of one average time. Whenever inserting a new key exceeds capacity, evict the least recently used key.",
+      "visual_cue": "Problem statement card + capacity=2 cache sequence",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "No single data structure gives O of one lookup AND O of one recency ordering. A hash map finds any key in O of one, while a doubly linked list with sentinel head and tail unlinks and promotes any node to the most-recent end in O of one. Compose them: the map points straight from each key to its exact list node!",
+      "visual_cue": "HashMap (O(1) lookup) + Doubly Linked List (O(1) reorder & evict)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace with capacity two. Put key one, then put key two \u2014 our list holds one at the LRU left and two at the MRU right. Now get key one! Our hash map jumps straight to node one, unlinks it, and inserts it at the MRU right \u2014 now two is least recently used. Next, put key three! Capacity overflows, so we immediately unlink head dot next, evicting key two, and delete two from the map!",
+      "visual_cue": "Live LRU cache trace showing get promotion and O(1) eviction",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Both get and put touch only four pointer updates and one dict access: guaranteed O of one time and O of capacity space. Whenever an interview demands O of one lookup PLUS O of one eviction or recency order, compose a hash map with a doubly linked list.",
+      "visual_cue": "O(1) get/put + HashMap + DLL composition trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

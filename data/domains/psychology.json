@@ -1,0 +1,15 @@
+{
+  "id": "psychology",
+  "name": "Psychology & Biases",
+  "description": "Animated 2D storytelling explainers of cognitive biases, social psychology experiments, and behavioral science.",
+  "entry_concepts": [
+    "spotlight-effect"
+  ],
+  "arxiv_categories": [],
+  "default_topics": [
+    "cognitive-bias",
+    "psychology",
+    "behavioral-economics",
+    "storytelling"
+  ]
+}

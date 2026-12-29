@@ -1,0 +1,23 @@
+{
+  "id": "binary-tree-level-order-traversal-L1-v1",
+  "concept_id": "binary-tree-level-order-traversal",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_george",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week04",
+      "display_text": "LeetCode #102 \u00b7 Binary Tree Level Order Traversal (BFS)",
+      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+    }
+  ]
+}

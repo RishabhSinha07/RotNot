@@ -82,14 +82,14 @@ type Props = {
 };
 
 const highlightPython = (line: string) => {
-  const kw = /\b(def|for|while|in|not|if|elif|else|return|continue|and|or|True|False|enumerate|range|len|set|dict|list|int|str|bool|tuple|ord|max|defaultdict|isalnum|lower|sort)\b/g;
+  const kw = /\b(def|class|for|while|in|not|if|elif|else|return|continue|break|and|or|is|None|True|False|nonlocal|self|enumerate|range|len|set|dict|list|int|str|bool|tuple|ord|max|min|abs|float|defaultdict|Counter|deque|isalnum|lower|sort|ceil)\b/g;
   const parts: React.ReactNode[] = [];
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = kw.exec(line)) !== null) {
     if (m.index > last) parts.push(line.slice(last, m.index));
     const word = m[0];
-    const isBuiltin = ["enumerate", "range", "len", "set", "dict", "list", "int", "str", "bool", "tuple", "ord", "max", "defaultdict", "isalnum", "lower", "sort"].includes(word);
+    const isBuiltin = ["enumerate", "range", "len", "set", "dict", "list", "int", "str", "bool", "tuple", "ord", "max", "min", "abs", "float", "defaultdict", "Counter", "deque", "isalnum", "lower", "sort", "ceil", "self"].includes(word);
     parts.push(
       <span key={m.index} style={{ color: isBuiltin ? "#7DD3FC" : "#F5B841", fontWeight: 700 }}>
         {word}
@@ -154,8 +154,10 @@ export const DsaReelLayout: React.FC<Props> = ({ timings, manifest, config }) =>
   const tileItems = step.overrideValues || config.traceItems;
   const itemCount = tileItems.length;
   const tileFontSize = itemCount >= 7 ? 28 : itemCount >= 6 ? 32 : 38;
-  const codeFontSize = config.codeLines.length >= 12 ? 19 : config.codeLines.length >= 10 ? 20.5 : 22.5;
-  const codeLineHeight = config.codeLines.length >= 12 ? 1.5 : 1.62;
+  const codeFontSize =
+    config.codeLines.length >= 14 ? 17 : config.codeLines.length >= 12 ? 18.5 : config.codeLines.length >= 10 ? 20.5 : 22.5;
+  const codeLineHeight =
+    config.codeLines.length >= 14 ? 1.42 : config.codeLines.length >= 12 ? 1.5 : 1.62;
 
   return (
     <AbsoluteFill
@@ -180,7 +182,7 @@ export const DsaReelLayout: React.FC<Props> = ({ timings, manifest, config }) =>
           opacity: headerSpring,
         }}
       >
-        <div style={{ fontSize: config.title.length > 22 ? 44 : 52, fontWeight: 800, letterSpacing: "-0.025em", color: "#F8FAFC" }}>
+        <div style={{ fontSize: config.title.length > 34 ? 36 : config.title.length > 22 ? 42 : 52, fontWeight: 800, letterSpacing: "-0.025em", color: "#F8FAFC", lineHeight: 1.12 }}>
           {config.title} <span style={{ color: "#94A3B8", fontWeight: 600 }}>#{config.lcNumber}</span>
         </div>
         <div

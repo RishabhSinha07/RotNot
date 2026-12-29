@@ -207,6 +207,34 @@ def synthesize_narration(
         allow_silent_fallback = provider_override is None
     _load_env()
     out_dir.mkdir(parents=True, exist_ok=True)
+    audio_path = out_dir / "audio.mp3"
+    timestamps_path = out_dir / "timestamps.json"
+    if provider_override is None and audio_path.exists() and timestamps_path.exists():
+        try:
+            cached_ts = json.loads(timestamps_path.read_text(encoding="utf-8"))
+            cached_beats = [
+                BeatTiming(
+                    id=b["id"],
+                    start_sec=float(b["start_sec"]),
+                    audio_duration_sec=float(b["audio_duration_sec"]),
+                    duration_sec=float(b["duration_sec"]),
+                    text=b["text"],
+                )
+                for b in cached_ts.get("beats", [])
+            ]
+            if len(cached_beats) == len(narration.beats) and all(
+                cb.id == nb.id and cb.text == nb.text for cb, nb in zip(cached_beats, narration.beats)
+            ):
+                return SynthesisResult(
+                    audio_path=audio_path,
+                    timestamps_path=timestamps_path,
+                    total_duration_sec=float(cached_ts.get("total_duration_sec", probe_duration_sec(audio_path))),
+                    beats=cached_beats,
+                    provider_used=str(cached_ts.get("provider", "cached")),
+                )
+        except Exception:
+            pass
+
     beats_dir = out_dir / "beats"
     beats_dir.mkdir(parents=True, exist_ok=True)
 

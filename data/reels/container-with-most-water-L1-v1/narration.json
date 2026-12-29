@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Container With Most Water gives you an array of vertical wall heights. Pick two walls that together with the x-axis hold the most water. Area equals the shorter wall times the distance between them. On one, eight, six, two, five, four, eight, the maximum area is forty-nine.",
+      "visual_cue": "Problem statement card + wall heights array",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Testing every pair of walls takes quadratic O of n squared time. Instead, start left and right at the widest possible span. Now ask: which wall should move inward? Since width shrinks by one, moving the taller wall can never beat the current area because the shorter wall still caps the water height. Only moving the shorter wall gives a chance at a taller bottleneck.",
+      "visual_cue": "Brute O(n^2) vs move-the-shorter-wall greedy proof",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Let's trace the Python code on one, eight, six, two, five, four, eight. Start left at zero and right at six. Width is six, shorter wall is one, so area is six. Wall zero is shorter, so move left to index one, height eight. Now left and right are both eight, width is five, giving area forty! Move inward past six and four; no narrower span beats forty on this slice, so we return forty.",
+      "visual_cue": "Live pointer trace tracking best area and moving shorter wall",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Each pointer steps inward at most n times, giving O of n time and O of one space. Whenever area or capacity is bottlenecked by the minimum of two endpoints times width, start at the widest span and advance the limiting side.",
+      "visual_cue": "O(n) time, O(1) space + limiting-endpoint trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

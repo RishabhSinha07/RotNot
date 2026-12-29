@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Diameter of Binary Tree asks for the length in edges of the longest path between ANY two nodes in the tree. Watch out: that longest path does not have to pass through the root! On this five-node tree, the longest path goes four to two to one to three, length three edges.",
+      "visual_cue": "Problem statement card + tree diameter path highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Computing heights fresh at every node takes O of n squared time. Here is the single most important tree DFS pattern in interviews: return ONE thing upward, and track ANOTHER in a nonlocal accumulator! Every node returns its single-branch height upward, while updating nonlocal best with left height plus right height \u2014 the longest bend passing through that node.",
+      "visual_cue": "Return height upward (1 + max(L,R)) while mutating nonlocal best = max(best, L+R)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on root one, left two with leaves four and five, and right leaf three. Leaves four and five each return height one to node two. At node two, left plus right equals two edges, so nonlocal best updates to two, and node two returns height two upward! Leaf three returns height one to root one. At root one, left two plus right one equals three edges! Nonlocal best hits three, and we return three.",
+      "visual_cue": "Live DFS trace returning height while updating nonlocal best diameter",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "One post-order DFS pass gives O of n time and O of h stack space. Whenever the optimal tree path can bend at any node and skip the root, return the extendable single branch upward and update a nonlocal global best inside every node.",
+      "visual_cue": "O(n) time + return-one-track-another DFS trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

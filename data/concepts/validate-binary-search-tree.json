@@ -1,0 +1,29 @@
+{
+  "id": "validate-binary-search-tree",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Validate Binary Search Tree (LC #98)",
+  "one_liner": "Pass strict (lo, hi) bounds downward through DFS so every descendant satisfies ancestor constraints, not just immediate parent checks, in O(n) time.",
+  "tags": [
+    "leetcode",
+    "trees",
+    "bst",
+    "dfs",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "lowest-common-ancestor-of-a-bst",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week04"
+  ],
+  "reels": {
+    "L1": [
+      "validate-binary-search-tree-L1-v1"
+    ]
+  }
+}

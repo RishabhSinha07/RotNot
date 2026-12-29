@@ -1,0 +1,18 @@
+{
+  "id": "robotics-3d",
+  "name": "3D Engineering & Robotics",
+  "description": "Interactive 3D simulations explaining autonomous driving, sensors, control loops, and physical engineering systems.",
+  "entry_concepts": [
+    "lidar-mpc-overtake"
+  ],
+  "arxiv_categories": [
+    "cs.RO"
+  ],
+  "default_topics": [
+    "autonomous-vehicles",
+    "lidar",
+    "mpc",
+    "robotics",
+    "control-theory"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Search in Rotated Sorted Array gives you a rotated sorted array of distinct integers and a target value. Return the target's index in O of log n time, or negative one if absent. Searching for zero in four, five, six, seven, zero, one, two returns index four.",
+      "visual_cue": "Problem statement card + rotated array search highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Here is the single golden fact: no matter where you slice a rotated sorted array at mid, at least ONE of the two halves \u2014 either lo to mid or mid to hi \u2014 is completely sorted! Identify which half is sorted first, then check if target lies cleanly inside that sorted range. If yes, search there; otherwise discard it and jump to the other half.",
+      "visual_cue": "One half is always sorted -> simple range check decides direction",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace searching for zero in four, five, six, seven, zero, one, two. Start lo zero, hi six, mid three, value seven. Since nums at lo four is less than or equal to seven, the left half four to seven is sorted. Is zero between four and seven? No! So jump right: lo becomes four. Now lo is four, hi is six, mid is five, value one. Left half zero to one is sorted, and zero is inside zero to one, so hi becomes four. Mid four hits zero \u2014 return four!",
+      "visual_cue": "Live sorted-half binary search trace locating target 0",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Checking the sorted half first cuts the array cleanly in half every step: O of log n time and O of one space. Remember the two-step rule: first ask which side is sorted, then ask if target sits inside its bounds.",
+      "visual_cue": "O(log n) time + sorted-half-first trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

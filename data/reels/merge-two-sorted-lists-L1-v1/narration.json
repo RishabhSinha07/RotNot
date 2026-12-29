@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Merge Two Sorted Lists gives you two already-sorted linked lists and asks you to splice their nodes together into one sorted list. Merging one, three, five with two, four produces one, two, three, four, five.",
+      "visual_cue": "Problem statement card + two sorted lists highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Trying to handle empty lists and picking the very first head node separately creates messy edge-case bugs. The trick every senior interviewer loves is a dummy head node! Attach a tail pointer to dummy, repeatedly hook up whichever front node is smaller, and at the end attach whichever list still has nodes left in one O of one pointer move.",
+      "visual_cue": "Dummy head eliminates empty-head edge cases + tail splicing",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace merging one, three, five with two, four. Start tail at dummy. Compare one and two: one is smaller, so attach one and advance list one to three. Compare three and two: attach two, advance list two to four. Compare three and four: attach three. Compare five and four: attach four, list two finishes! Now list one still holds five \u2014 attach it in one single line and return dummy dot next!",
+      "visual_cue": "Live merge trace stitching smaller node onto tail",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every node is visited at most once in O of n plus m time and O of one extra space. Whenever a linked list problem builds or rearranges a list whose head might change, drop in a dummy head on line one to kill every edge case.",
+      "visual_cue": "O(n+m) time, O(1) space + dummy head trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "merge-two-sorted-lists-L1-v1",
+  "concept_id": "merge-two-sorted-lists",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_charlie",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week03",
+      "display_text": "LeetCode #21 \u00b7 Merge Two Sorted Lists (Dummy Head Pattern)",
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+    }
+  ]
+}

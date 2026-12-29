@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Minimum Window Substring is the canonical hard sliding window problem. Given strings s and t, return the shortest contiguous substring of s that contains every character of t including duplicates. For s equal to A B C B A C and t equal to A C, the shortest window is A C of length two.",
+      "visual_cue": "Problem statement card + strings s and t highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Comparing two frequency maps at every step would slow us down. Instead, track two integers: need is how many distinct characters of t we must satisfy, and have is how many currently meet their required count. Expand right until have equals need. Then shrink left aggressively while have still equals need, recording the tightest window.",
+      "visual_cue": "have == need O(1) validity counter + expand then contract",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Let's trace the Python code on A B C B A C with target A C. Need is two distinct letters: one A and one C. Right scans A, B, and C: at index two, both A and C are satisfied, so have equals two! We record A B C, length three, then shrink left past A, dropping have to one. Right expands through B and A to index five, C: have hits two again! Left shrinks right up to index four, capturing A C of length two, and we return A C.",
+      "visual_cue": "Live expand-and-shrink trace with have/need counters",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Each character enters and exits the window once, yielding O of n plus m time and O of k space. Whenever an interview asks for the shortest substring covering a target multiset, pair a need map with a single have counter.",
+      "visual_cue": "O(n+m) time + canonical hard sliding window trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

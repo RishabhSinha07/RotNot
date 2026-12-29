@@ -1,0 +1,23 @@
+{
+  "id": "search-a-2d-matrix-L1-v1",
+  "concept_id": "search-a-2d-matrix",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 85,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_matilda",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "dsa-phase1-week03",
+      "display_text": "LeetCode #74 \u00b7 Search a 2D Matrix (Virtual 1D Binary Search)",
+      "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+    }
+  ]
+}

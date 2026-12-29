@@ -79,23 +79,37 @@ registerRoot(Root);
   "utf-8"
 );
 
-const res = spawnSync(
-  REMOTION_BIN,
-  [
-    "render",
-    entryFile,
-    "RotNotReel",
-    outMp4,
-    `--props=${propsFile}`,
-    `--browser-executable=${findChrome()}`,
-  ],
-  {
-    cwd: __dirname,
-    stdio: "inherit",
-    env: process.env,
+const MAX_ATTEMPTS = 3;
+let lastStatus = 1;
+for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  const res = spawnSync(
+    REMOTION_BIN,
+    [
+      "render",
+      entryFile,
+      "RotNotReel",
+      outMp4,
+      `--props=${propsFile}`,
+      `--browser-executable=${findChrome()}`,
+      "--timeout=120000",
+      "--concurrency=3",
+    ],
+    {
+      cwd: __dirname,
+      stdio: "inherit",
+      env: process.env,
+    }
+  );
+  lastStatus = res.status ?? 1;
+  if (lastStatus === 0 && fs.existsSync(outMp4)) {
+    process.exit(0);
   }
-);
-
-if (res.status !== 0) {
-  process.exit(res.status || 1);
+  if (attempt < MAX_ATTEMPTS) {
+    console.error(
+      `[render_remotion] Attempt ${attempt}/${MAX_ATTEMPTS} failed (exit ${lastStatus}); retrying in 3s...`
+    );
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000);
+  }
 }
+
+process.exit(lastStatus || 1);

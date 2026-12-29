@@ -1,0 +1,33 @@
+{
+  "id": "lru-cache",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "LRU Cache (LC #146)",
+  "one_liner": "Combine a hash map (key -> node) with a doubly linked list with sentinel head/tail to achieve O(1) get, O(1) put, and O(1) eviction.",
+  "tags": [
+    "leetcode",
+    "linked-list",
+    "hashmap",
+    "design",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "two-sum",
+      "strength": "required"
+    },
+    {
+      "concept_id": "merge-two-sorted-lists",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week03"
+  ],
+  "reels": {
+    "L1": [
+      "lru-cache-L1-v1"
+    ]
+  }
+}

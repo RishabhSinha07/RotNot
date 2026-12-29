@@ -1,0 +1,23 @@
+{
+  "id": "token-bucket-rate-limiter-L1-v1",
+  "concept_id": "token-bucket-rate-limiter",
+  "tier": "L1",
+  "version": 1,
+  "target_duration_sec": 48,
+  "aspect_ratio": "9:16",
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "scene_class": "Scene",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_george",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "pilot-traction-test",
+      "display_text": "System Design \u00b7 Token Bucket Rate Limiter (Stripe \u00b7 AWS \u00b7 NGINX)",
+      "url": "https://stripe.com/blog/rate-limiters"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Best Time to Buy and Sell Stock gives you daily stock prices. You can buy on one day and sell on a later day to maximize your profit, or return zero if prices only fall. For seven, one, five, three, six, four, buying at one and selling at six yields five.",
+      "visual_cue": "Problem statement card + daily price array",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Comparing every buy day with every later sell day costs O of n squared. Instead, think of a sliding window where left is your best buy day so far and right scans forward. If today's price is cheaper than our buy price, today becomes the new buy anchor. Otherwise, check today's profit against our running maximum.",
+      "visual_cue": "All pairs O(n^2) vs single-pass running minimum O(n)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Let's trace the Python loop on seven, one, five, three, six, four. Start min_price at infinity and best at zero. Day zero sets min_price to seven. Day one drops to one, so min_price resets to one. Day two is five: profit is five minus one, four, so best becomes four. Day three gives profit two. Day four hits six: six minus one is five, new best! Day five gives three, so we return five.",
+      "visual_cue": "Live single-pass trace updating min_price and best profit",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "One linear pass gives O of n time and O of one space. Whenever you must maximize a future value minus an earlier value in one transaction, carry the running prefix minimum and compute the gap on the fly.",
+      "visual_cue": "O(n) time, O(1) space + prefix-min trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

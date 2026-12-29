@@ -1,0 +1,29 @@
+{
+  "id": "minimum-window-substring",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Minimum Window Substring (LC #76)",
+  "one_liner": "Expand right until every required character count is satisfied, then greedily contract left to capture the shortest valid substring in O(n).",
+  "tags": [
+    "leetcode",
+    "sliding-window",
+    "hashmap",
+    "hard",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "longest-repeating-character-replacement",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "minimum-window-substring-L1-v1"
+    ]
+  }
+}

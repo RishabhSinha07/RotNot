@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Maximum Depth of Binary Tree asks for the number of nodes along the longest path from the root down to the farthest leaf node. For root three with left nine and right subtree twenty having children fifteen and seven, the maximum depth is three.",
+      "visual_cue": "Problem statement card + tree depth highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "This problem teaches information flowing UP the call stack. An empty None node has depth zero. Every real node asks its left child and right child for their depths, takes the larger one, and adds one for itself! One single recurrence solves the entire tree.",
+      "visual_cue": "Bottom-up return flow: depth(root) = 1 + max(left, right)",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace bottom-up on root three, left nine, right twenty, with children fifteen and seven. Leaf nine has two None children returning zero, so nine returns one. On the right, leaves fifteen and seven each return one up to node twenty. Node twenty computes one plus max of one and one, returning two up to root three! Finally, root three computes one plus max of one and two, returning three.",
+      "visual_cue": "Live bottom-up DFS returning heights from leaves up to root",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every node computes its height once in O of n time and O of h stack space. Master this exact bottom-up return pattern \u2014 returning a number upward from leaves \u2014 because Diameter, Balanced Tree, and Maximum Path Sum all build directly on it.",
+      "visual_cue": "O(n) time + bottom-up height return trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

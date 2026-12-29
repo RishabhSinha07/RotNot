@@ -1,0 +1,24 @@
+{
+  "id": "token-bucket-rate-limiter",
+  "domain_ids": [
+    "system-design"
+  ],
+  "title": "Token Bucket Rate Limiter",
+  "one_liner": "How APIs like Stripe and AWS absorb traffic bursts while blocking floods in O(1) time and O(1) memory per user using a refilling token bucket.",
+  "tags": [
+    "system-design",
+    "rate-limiter",
+    "backend",
+    "distributed-systems",
+    "architecture"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "pilot-traction-test"
+  ],
+  "reels": {
+    "L1": [
+      "token-bucket-rate-limiter-L1-v1"
+    ]
+  }
+}

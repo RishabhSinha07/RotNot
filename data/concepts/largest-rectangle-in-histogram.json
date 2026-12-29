@@ -1,0 +1,28 @@
+{
+  "id": "largest-rectangle-in-histogram",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "title": "Largest Rectangle in Histogram (LC #84)",
+  "one_liner": "Use a monotonic increasing stack of (start_index, height) pairs to compute the widest rectangle each bar can anchor in a single O(n) pass.",
+  "tags": [
+    "leetcode",
+    "monotonic-stack",
+    "hard",
+    "coding-interview"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "daily-temperatures",
+      "strength": "required"
+    }
+  ],
+  "source_ids": [
+    "dsa-phase1-week02"
+  ],
+  "reels": {
+    "L1": [
+      "largest-rectangle-in-histogram-L1-v1"
+    ]
+  }
+}

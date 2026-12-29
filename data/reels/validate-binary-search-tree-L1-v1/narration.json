@@ -1,0 +1,28 @@
+{
+  "beats": [
+    {
+      "id": "problem",
+      "text": "Validate Binary Search Tree asks whether a binary tree obeys strict BST rules everywhere: every node in any left subtree must be strictly less than its ancestor, and every node in any right subtree must be strictly greater. Look at five, right child seven, left child four \u2014 four is less than seven, yet illegally smaller than root five!",
+      "visual_cue": "Problem statement card + classic BST trap tree highlight",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "intuition",
+      "text": "Checking only root dot left less than root and root dot right greater than root is the classic interview trap \u2014 it misses violations deeper down! Instead, pass information DOWN the call stack: carry a strict open interval lo to hi. Going left tightens the upper bound to node dot val; going right tightens the lower bound to node dot val!",
+      "visual_cue": "Local child check trap vs passing strict (lo, hi) bounds downward",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "code_walkthrough",
+      "text": "Watch the Python trace on root five, left one, right seven, whose children are four and eight. Start at root five with negative infinity to positive infinity \u2014 valid! Go left to one with bounds negative infinity to five \u2014 valid! Now go right from five to seven with bounds five to infinity \u2014 valid! Step left from seven to four: bounds tighten to five to seven. Is four strictly greater than five? NO! Return false immediately!",
+      "visual_cue": "Live top-down bounds DFS catching node 4 violating lower bound 5",
+      "pause_after_sec": 0.45
+    },
+    {
+      "id": "trigger",
+      "text": "Every node is checked once in O of n time and O of h stack space. Whenever a tree constraint depends on ALL ancestors above a node \u2014 not just its parent \u2014 pass bounds, depths, or path state DOWN as recursion parameters.",
+      "visual_cue": "O(n) time + pass-bounds-down top-down DFS trigger",
+      "pause_after_sec": 0.45
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dsa-phase1-week03",
+  "type": "article",
+  "title": "Binary Search & Linked Lists",
+  "authors": [
+    "Rishabh Sinha"
+  ],
+  "year": 2026,
+  "url": "https://leetcode.com/problems/binary-search/",
+  "citation_short": "DSA Patterns \u00b7 Binary Search & Linked Lists",
+  "domain_ids": [
+    "dsa-interviews"
+  ],
+  "introduces_concepts": [
+    "binary-search",
+    "search-a-2d-matrix",
+    "koko-eating-bananas",
+    "find-minimum-in-rotated-sorted-array",
+    "search-in-rotated-sorted-array",
+    "reverse-linked-list",
+    "merge-two-sorted-lists",
+    "linked-list-cycle",
+    "lru-cache"
+  ],
+  "requires_concepts": [
+    "two-sum-ii"
+  ],
+  "abstract": "Bug-free binary search invariants (arrays, 2D matrices, answer-space predicates, rotated arrays) paired with pointer-rewiring linked list patterns and LRU Cache."
+}
