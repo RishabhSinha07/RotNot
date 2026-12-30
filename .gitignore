@@ -12,6 +12,7 @@ site/
 # Renderer R&D bake-off & web/puppet renderer node_modules
 experiments/renderer-bakeoff/node_modules
 experiments/renderer-bakeoff/out/
+experiments/blender-poc/out/
 tools/web-renderer/node_modules
 tools/puppet-engine/node_modules
 

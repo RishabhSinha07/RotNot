@@ -266,7 +266,15 @@ def test_multi_renderer_router_and_api(tmp_path: Path) -> None:
     assert d_story.entry_file == "scene.mjs"
     assert d_story.template == "character-storytelling"
 
-    # 7. Explicit override
+    # 7. Cinematic 3D Engineering Interview -> Headless Blender 3D
+    d_blender = route_renderer(
+        topic="Waymo Tesla urban canyon GNSS multipath pose-graph engineering interview blender"
+    )
+    assert d_blender.renderer == RendererType.BLENDER_3D
+    assert d_blender.entry_file == "scene_blender.py"
+    assert d_blender.template == "cinematic-3d-interview"
+
+    # 8. Explicit override
     d_override = route_renderer(
         topic="Self-attention transformers",
         override=RendererType.THREEJS,
@@ -338,6 +346,47 @@ def test_multi_renderer_manifest_loading(tmp_path: Path) -> None:
     p_bundle = store.load_reel("dot-product-L2-v1")
     assert p_bundle.manifest.renderer == RendererType.PUPPET_2D
     assert p_bundle.scene_path.name == "scene.mjs"
+
+    # Also verify blender-3d resolves scene_blender.py cleanly
+    b_dir = store.paths.reels_dir / "dot-product-L3-v1"
+    b_dir.mkdir(parents=True, exist_ok=True)
+    (b_dir / "manifest.json").write_text(
+        """{
+  "id": "dot-product-L3-v1",
+  "concept_id": "dot-product",
+  "tier": "L3",
+  "version": 1,
+  "renderer": "blender-3d",
+  "target_duration_sec": 45,
+  "credits": [{"source_id": "arxiv-1706.03762", "display_text": "Vaswani et al., 2017", "url": "https://arxiv.org/abs/1706.03762"}]
+}""",
+        encoding="utf-8",
+    )
+    (b_dir / "narration.json").write_text(
+        """{"beats": [{"id": "hook", "text": "Hello Blender 3D."}]}""",
+        encoding="utf-8",
+    )
+    (b_dir / "scene_blender.py").write_text("# blender entry\n", encoding="utf-8")
+    b_bundle = store.load_reel("dot-product-L3-v1")
+    assert b_bundle.manifest.renderer == RendererType.BLENDER_3D
+    assert b_bundle.scene_path.name == "scene_blender.py"
+
+
+def test_blender_universal_palette_module() -> None:
+    import importlib.util
+
+    palette_path = Path(__file__).resolve().parents[1] / "tools" / "blender-engine" / "palette.py"
+    spec = importlib.util.spec_from_file_location("rotnot_blender_palette", palette_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    for key in ("void_bg", "ground_road", "env_wire", "hero_body", "signal_primary", "signal_error", "accent_energy"):
+        assert key in mod.PALETTE
+        rgba = mod.hex_to_linear_rgba(mod.PALETTE[key])
+        assert len(rgba) == 4 and all(0.0 <= c <= 1.0 for c in rgba)
+    assert mod.DEFAULT_SCENE_OPTIONS["motion_blur"] is True
+    assert mod.DEFAULT_SCENE_OPTIONS["color_transform"] == "AgX"
 
 
 def test_global_footer_watermark_config_and_overlay(tmp_path: Path) -> None:

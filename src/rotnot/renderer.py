@@ -233,6 +233,65 @@ def _render_web_video(
     return silent_video
 
 
+def _resolve_blender_command() -> str:
+    for candidate in (
+        os.environ.get("ROTNOT_BLENDER_BIN"),
+        shutil.which("blender"),
+        "/Applications/Blender.app/Contents/MacOS/Blender",
+    ):
+        if candidate and Path(candidate).exists():
+            return str(candidate)
+    raise RuntimeError(
+        "Headless Blender ('blender') is required for blender-3d reels. Install via: brew install --cask blender"
+    )
+
+
+def _render_blender_video(
+    store: DataStore,
+    bundle: ReelBundle,
+    out_dir: Path,
+    timestamps_path: Path,
+    quality: str,
+) -> Path:
+    pixel_w, pixel_h, _fw, _fh, fps = _geometry_for(bundle.manifest.aspect_ratio, quality)
+    samples = 6 if quality == "draft" else 10
+    silent_video = out_dir / "silent.mp4"
+
+    env = os.environ.copy()
+    blender_tools = str((store.paths.root / "tools" / "blender-engine").resolve())
+    existing_py = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{blender_tools}:{existing_py}" if existing_py else blender_tools
+
+    cmd = [
+        _resolve_blender_command(),
+        "-b",
+        "--python",
+        str(bundle.scene_path.resolve()),
+        "--",
+        "--timestamps",
+        str(timestamps_path.resolve()),
+        "--out",
+        str(silent_video.resolve()),
+        "--width",
+        str(pixel_w),
+        "--height",
+        str(pixel_h),
+        "--fps",
+        str(fps),
+        "--samples",
+        str(samples),
+    ]
+    proc = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"blender-3d render failed for {bundle.manifest.id} (exit {proc.returncode}):\n"
+            f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+        )
+    if not silent_video.exists():
+        raise FileNotFoundError(f"Blender renderer succeeded but produced no video at {silent_video}")
+    return silent_video
+
+
 def _render_puppet_video(
     store: DataStore,
     bundle: ReelBundle,
@@ -410,11 +469,13 @@ def render_reel(
         provider_override=tts_provider,
     )
 
-    # 2. Dispatch video rendering to the manifest's chosen engine (manim | remotion | html-gsap | threejs | puppet-2d)
+    # 2. Dispatch video rendering to the manifest's chosen engine (manim | remotion | html-gsap | threejs | puppet-2d | blender-3d)
     if bundle.manifest.renderer == RendererType.MANIM:
         silent_video = _render_manim_video(store, bundle, out_dir, synth.timestamps_path, quality)
     elif bundle.manifest.renderer == RendererType.PUPPET_2D:
         silent_video = _render_puppet_video(store, bundle, out_dir, synth.timestamps_path, quality)
+    elif bundle.manifest.renderer == RendererType.BLENDER_3D:
+        silent_video = _render_blender_video(store, bundle, out_dir, synth.timestamps_path, quality)
     else:
         silent_video = _render_web_video(store, bundle, out_dir, synth.timestamps_path, quality)
 

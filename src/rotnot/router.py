@@ -19,6 +19,25 @@ class RouteDecision:
     playbook_path: str
 
 
+_BLENDER_3D_KEYWORDS = {
+    "blender",
+    "blender-3d",
+    "cinematic-3d",
+    "photoreal",
+    "urban-canyon",
+    "gnss",
+    "multipath",
+    "tesla",
+    "waymo",
+    "anduril",
+    "humanoid",
+    "robotaxi",
+    "point-cloud",
+    "pose-graph",
+    "engineering-interview",
+    "robotics-interview",
+}
+
 _THREEJS_KEYWORDS = {
     "3d",
     "autonomous",
@@ -226,6 +245,7 @@ _PLAYBOOK_PATHS: dict[RendererType, str] = {
     RendererType.HTML_GSAP: ".agents/skills/rotnot-author-reel/renderers/html-gsap.md",
     RendererType.THREEJS: ".agents/skills/rotnot-author-reel/renderers/threejs.md",
     RendererType.PUPPET_2D: ".agents/skills/rotnot-author-reel/renderers/puppet-2d.md",
+    RendererType.BLENDER_3D: ".agents/skills/rotnot-author-reel/renderers/blender-3d.md",
 }
 
 
@@ -285,6 +305,7 @@ def route_renderer(
     combined_lower = combined.lower()
     tokens = _extract_tokens(combined)
 
+    hits_blender = _match_keywords(combined_lower, tokens, _BLENDER_3D_KEYWORDS)
     hits_3d = _match_keywords(combined_lower, tokens, _THREEJS_KEYWORDS)
     hits_lc = _match_keywords(combined_lower, tokens, _LEETCODE_KEYWORDS)
     hits_remotion = _match_keywords(combined_lower, tokens, _REMOTION_KEYWORDS)
@@ -294,6 +315,7 @@ def route_renderer(
 
     # Score each renderer (specialized visual signals carry slightly higher weight than broad AI/LLM tags)
     scores: dict[RendererType, float] = {
+        RendererType.BLENDER_3D: len(hits_blender) * 3.1,
         RendererType.THREEJS: len(hits_3d) * 2.4,
         RendererType.REMOTION: len(hits_lc) * 3.0 + len(hits_remotion) * 2.0,
         RendererType.HTML_GSAP: len(hits_gsap) * 2.2,
@@ -309,11 +331,14 @@ def route_renderer(
         scores[RendererType.REMOTION] += 3.0
     if "biotech" in all_domains or "robotics" in all_domains or "physics-3d" in all_domains:
         scores[RendererType.THREEJS] += 3.0
+    if "engineering-interviews" in all_domains or "blender-3d" in all_domains:
+        scores[RendererType.BLENDER_3D] += 3.6
     if "storytelling" in all_domains or "psychology" in all_domains or "philosophy" in all_domains:
         scores[RendererType.PUPPET_2D] += 3.2
 
     best_renderer = max(
         [
+            RendererType.BLENDER_3D,
             RendererType.PUPPET_2D,
             RendererType.THREEJS,
             RendererType.REMOTION,
@@ -348,6 +373,10 @@ def route_renderer(
             if is_leetcode
             else "Detected software/system-design signals → Remotion (React + CSS + syntax-highlighted code & architecture packets)."
         )
+    elif best_renderer == RendererType.BLENDER_3D:
+        template = "cinematic-3d-interview"
+        matched = hits_blender
+        reason = "Detected cinematic 3D robotics/company-interview signals → Headless Blender 3D (EEVEE GPU, Subsurf meshes, 6-layer semantic palette, Motion Blur & 4-frame Palette QA)."
     elif best_renderer == RendererType.THREEJS:
         template = "3d-world-simulation"
         matched = hits_3d
