@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Your API gets slammed with one hundred thousand reads per second on a viral profile. Sending every request straight to Postgres spikes CPU to one hundred percent and drags latency past four seconds."
+    },
+    {
+      "id": "cache_aside",
+      "text": "The fix is Cache-Aside. Place an in-memory Redis layer in front of Postgres. On a cache miss, your app fetches from disk once, stores the value in RAM with a TTL, and every next read returns in half a millisecond — cutting database load by ninety-eight percent."
+    },
+    {
+      "id": "stampede",
+      "text": "Now here is the Senior interview trap: what happens the exact millisecond that hot key expires? Fifty thousand requests miss at once and stampede straight into Postgres, crashing it anyway. The fix is Singleflight coalescing: lock the first miss, hold the rest in flight, and fan the single fresh result back out."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "On writes, state your tradeoff clearly. Cache-Aside with delete-on-write keeps writes fast with brief staleness. Write-Through keeps cache fresh at the cost of slower writes. Name that tradeoff, and you ace the caching round."
+    }
+  ]
+}

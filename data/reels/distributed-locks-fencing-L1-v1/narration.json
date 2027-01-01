@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Two workers try to book the last concert seat at once. You add a Redis lock with a ten-second TTL so only one worker touches storage at a time. Problem solved, right?"
+    },
+    {
+      "id": "gc_pause_trap",
+      "text": "Here is Kleppmann's famous Senior interview trap: Worker One acquires the lock, then freezes for twelve seconds in a garbage-collection pause. Its lease quietly expires. Worker Two grabs the lock and writes safely. Then Worker One wakes up thinking it still holds the lock, silently corrupting storage."
+    },
+    {
+      "id": "fencing_tokens",
+      "text": "The true fix is Fencing Tokens. A consensus lock service like etcd or ZooKeeper issues a strictly increasing number on every acquire. Worker One gets token thirty-three; Worker Two gets token thirty-four. Storage remembers the highest token seen and rejects any write carrying a lower number — stopping the zombie write cold."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In interviews, split locks by purpose. Use a Redis TTL lock for efficiency, when rare duplicate work is harmless. Use etcd or ZooKeeper with fencing tokens for correctness — mandatory for billing, inventory, and state integrity."
+    }
+  ]
+}

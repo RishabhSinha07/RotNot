@@ -1,0 +1,13 @@
+{
+  "id": "design-job-scheduler",
+  "title": "Design a Notification & Job Scheduler",
+  "domain_ids": ["system-design"],
+  "one_liner": "Execute millions of scheduled jobs and notifications reliably with partitioned time-wheel buckets, priority queues, lease heartbeats, and exponential backoff DLQs.",
+  "tags": ["system-design", "case-study", "scheduler", "notifications", "queues"],
+  "prerequisites": [
+    {"concept_id": "queues-backpressure-dlq", "strength": "required"},
+    {"concept_id": "idempotency-keys-retries", "strength": "recommended"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-job-scheduler-L1-v1"], "L2": [], "L3": []}
+}

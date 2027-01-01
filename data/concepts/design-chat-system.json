@@ -1,0 +1,13 @@
+{
+  "id": "design-chat-system",
+  "title": "Design a Chat System (WhatsApp)",
+  "domain_ids": ["system-design"],
+  "one_liner": "Deliver billions of real-time messages with stateful WebSocket gateways, Redis session discovery, Snowflake ordering IDs, LSM storage, and offline push sync.",
+  "tags": ["system-design", "case-study", "chat", "websockets", "lsm"],
+  "prerequisites": [
+    {"concept_id": "realtime-polling-sse-ws", "strength": "required"},
+    {"concept_id": "database-indexing-btree-lsm", "strength": "recommended"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-chat-system-L1-v1"], "L2": [], "L3": []}
+}

@@ -1,0 +1,13 @@
+{
+  "id": "design-video-pipeline",
+  "title": "Design a Video Streaming Pipeline (YouTube)",
+  "domain_ids": ["system-design"],
+  "one_liner": "Stream 4K video globally with resumable chunked uploads, parallel DAG transcoding into HLS/DASH bitrates, and multi-tier Edge CDN caching.",
+  "tags": ["system-design", "case-study", "video", "youtube", "cdn", "hls"],
+  "prerequisites": [
+    {"concept_id": "queues-backpressure-dlq", "strength": "recommended"},
+    {"concept_id": "caching-and-invalidation", "strength": "recommended"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-video-pipeline-L1-v1"], "L2": [], "L3": []}
+}

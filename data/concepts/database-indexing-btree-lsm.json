@@ -1,0 +1,32 @@
+{
+  "id": "database-indexing-btree-lsm",
+  "title": "Database Indexing: B-Trees vs. LSM-Trees",
+  "domain_ids": [
+    "system-design"
+  ],
+  "one_liner": "Understand why B-Trees dominate read-heavy relational databases while append-only LSM-Trees with MemTables and SSTables dominate write-heavy workloads.",
+  "tags": [
+    "system-design",
+    "database",
+    "btree",
+    "lsm",
+    "indexing",
+    "storage-engine"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "caching-and-invalidation",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "system-design-core"
+  ],
+  "reels": {
+    "L1": [
+      "database-indexing-btree-lsm-L1-v1"
+    ],
+    "L2": [],
+    "L3": []
+  }
+}

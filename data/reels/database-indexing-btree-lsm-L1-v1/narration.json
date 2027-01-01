@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Without an index, finding one user inside ten million rows forces a full table scan — linear O of N disk reads burning nearly four seconds."
+    },
+    {
+      "id": "btree",
+      "text": "B-Trees, the engine behind Postgres and MySQL, organize sorted pages into a balanced tree. A query hops just three levels — O of log N, around four milliseconds — straight to the target leaf. Point lookups and range scans stay fast, but heavy random writes cause expensive in-place disk seeks and page splits."
+    },
+    {
+      "id": "lsm",
+      "text": "LSM-Trees in Cassandra and RocksDB flip that trade. Every write appends sequentially to a Write-Ahead Log and an in-memory MemTable in zero point two milliseconds. When full, it flushes immutable sorted SSTables to disk that merge via background compaction, while Bloom Filters skip missing files on reads without touching disk."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Match the storage engine to your workload. Choose B-Trees for predictable fast reads, range queries, and low read amplification. Choose LSM-Trees for massive sequential write throughput, trading background compaction and extra read amplification for raw ingest speed."
+    }
+  ]
+}

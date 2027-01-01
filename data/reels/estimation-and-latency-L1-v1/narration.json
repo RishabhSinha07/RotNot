@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Senior engineers anchor every interview with sixty seconds of math. Look at the logarithmic latency cliff: L1 cache takes half a nanosecond, RAM takes one hundred nanoseconds, SSD takes one hundred microseconds, same-zone takes half a millisecond, and cross-ocean takes one hundred fifty milliseconds. RAM beats SSD one thousand times."
+    },
+    {
+      "id": "qps_math",
+      "text": "Next, turn traffic into servers. One hundred million daily users at ten requests each hit one billion calls daily. Divide by eighty-six thousand four hundred seconds for eleven thousand five hundred average QPS. Triple for peak — thirty-five thousand QPS — needing thirty-five stateless servers at one thousand QPS each."
+    },
+    {
+      "id": "storage_math",
+      "text": "Now size five-year storage. One hundred million users writing one kilobyte daily add one hundred gigabytes per day — thirty-six point five terabytes a year, or one hundred eighty terabytes over five years. At ten terabytes per node, you need eighteen shards."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Keep three shortcuts handy: round eighty-six thousand four hundred seconds to ten to the fifth, multiply average QPS by two to three for peak, and remember RAM beats SSD by one thousand times."
+    }
+  ]
+}

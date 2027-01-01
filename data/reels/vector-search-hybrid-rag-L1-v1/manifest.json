@@ -1,0 +1,22 @@
+{
+  "id": "vector-search-hybrid-rag-L1-v1",
+  "concept_id": "vector-search-hybrid-rag",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 70,
+  "aspect_ratio": "9:16",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_chris",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "system-design-specialized",
+      "display_text": "Malkov & Yashunin (HNSW, TPAMI) · Reciprocal Rank Fusion",
+      "url": "https://arxiv.org/abs/1603.09320"
+    }
+  ]
+}

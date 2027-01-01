@@ -13,6 +13,8 @@ site/
 experiments/renderer-bakeoff/node_modules
 experiments/renderer-bakeoff/out/
 experiments/blender-poc/out/
+experiments/tensor-splat-poc/out/
+experiments/viral-explainers/*/out/
 tools/web-renderer/node_modules
 tools/puppet-engine/node_modules
 

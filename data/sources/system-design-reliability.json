@@ -1,0 +1,28 @@
+{
+  "id": "system-design-reliability",
+  "type": "book",
+  "title": "Distributed Reliability & Coordination",
+  "authors": [
+    "Martin Kleppmann",
+    "Alex Xu"
+  ],
+  "year": 2026,
+  "url": "https://dataintensive.net/",
+  "citation_short": "Kleppmann (DDIA) · Distributed Reliability",
+  "domain_ids": [
+    "system-design"
+  ],
+  "introduces_concepts": [
+    "token-bucket-rate-limiter",
+    "queues-backpressure-dlq",
+    "idempotency-keys-retries",
+    "cdc-transactional-outbox",
+    "distributed-locks-fencing",
+    "raft-consensus-quorum"
+  ],
+  "requires_concepts": [
+    "caching-and-invalidation",
+    "replication-quorum-consistency"
+  ],
+  "abstract": "Senior and Staff reliability primitives for distributed systems interviews: rate limiting, async message queues & backpressure, idempotency keys, transactional outbox & CDC, distributed locks with fencing tokens, and Raft consensus."
+}

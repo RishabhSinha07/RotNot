@@ -1,0 +1,22 @@
+{
+  "id": "distributed-locks-fencing-L1-v1",
+  "concept_id": "distributed-locks-fencing",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 70,
+  "aspect_ratio": "9:16",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_chris",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "system-design-reliability",
+      "display_text": "Martin Kleppmann (How to Do Distributed Locking · DDIA Ch. 8)",
+      "url": "https://dataintensive.net/"
+    }
+  ]
+}

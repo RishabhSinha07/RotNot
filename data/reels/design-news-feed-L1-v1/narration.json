@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design a social news feed for five hundred million users. Querying and joining posts from everyone you follow on every home-screen load takes seconds and melts your database under read spikes."
+    },
+    {
+      "id": "fanout_write",
+      "text": "For normal users, use Fan-out on Write. When someone publishes a post, asynchronous Kafka workers push that post ID directly into each follower's precomputed Redis Timeline Cache. Now opening the app becomes a single five-millisecond RAM lookup instead of an expensive cross-table join."
+    },
+    {
+      "id": "celebrity_hybrid",
+      "text": "Now here is the Senior interview trap: what happens when a celebrity with one hundred million followers posts? Pushing to one hundred million Redis lists triggers a massive hot-key storm and minutes of lag. The fix is Hybrid Fan-out: push normal authors on write, skip fan-out for mega-celebrities, and merge their latest posts on read."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "State the tradeoff clearly. Fan-out on Write delivers five-millisecond reads with heavy write amplification. Fan-out on Read eliminates write storms at the cost of slower read-time merges. Combining both into Hybrid Fan-out wins at global scale."
+    }
+  ]
+}

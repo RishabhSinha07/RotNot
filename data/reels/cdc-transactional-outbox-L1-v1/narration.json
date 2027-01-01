@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Your service writes a new order to Postgres, then publishes an event to Kafka so Search and Analytics stay synced. If your app crashes right between those two calls, Postgres has the order while Kafka never hears about it — the classic Dual-Write Bug."
+    },
+    {
+      "id": "outbox",
+      "text": "The Transactional Outbox fixes this with one ACID commit. Write the order row and an outbox events row inside the exact same Postgres transaction. Either both commit together or both roll back, leaving zero silent drift across your stack."
+    },
+    {
+      "id": "cdc_wal",
+      "text": "Instead of polling the database every second, attach Change Data Capture like Debezium directly to the Postgres Write-Ahead Log. Every committed row streams out in milliseconds to Kafka, Elasticsearch, and Redis in exact commit order, without adding read load."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "State the tradeoff clearly. A Polling Outbox is simple to ship, but adds database read load and lag. WAL-based CDC gives millisecond latency and zero query load, with extra connector ops. And remember: downstream consumers must still be idempotent."
+    }
+  ]
+}

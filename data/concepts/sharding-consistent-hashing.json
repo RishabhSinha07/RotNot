@@ -1,0 +1,31 @@
+{
+  "id": "sharding-consistent-hashing",
+  "title": "Sharding & Consistent Hashing",
+  "domain_ids": [
+    "system-design"
+  ],
+  "one_liner": "Scale storage horizontally without reshuffling 75% of keys using a Consistent Hashing ring and Virtual Nodes to eliminate hot-shard skew.",
+  "tags": [
+    "system-design",
+    "sharding",
+    "consistent-hashing",
+    "virtual-nodes",
+    "partitioning"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "database-indexing-btree-lsm",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "system-design-core"
+  ],
+  "reels": {
+    "L1": [
+      "sharding-consistent-hashing-L1-v1"
+    ],
+    "L2": [],
+    "L3": []
+  }
+}

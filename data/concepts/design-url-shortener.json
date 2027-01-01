@@ -1,0 +1,13 @@
+{
+  "id": "design-url-shortener",
+  "title": "Design a URL Shortener",
+  "domain_ids": ["system-design"],
+  "one_liner": "Scale 100M daily short links with Base62 encoding, pre-generated Key Generation Service (KGS) ranges, Redis Cache-Aside, and 301 vs. 302 analytics tradeoffs.",
+  "tags": ["system-design", "case-study", "url-shortener", "base62", "caching"],
+  "prerequisites": [
+    {"concept_id": "caching-and-invalidation", "strength": "required"},
+    {"concept_id": "sharding-consistent-hashing", "strength": "recommended"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-url-shortener-L1-v1"], "L2": [], "L3": []}
+}

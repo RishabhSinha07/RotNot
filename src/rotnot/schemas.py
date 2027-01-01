@@ -80,11 +80,17 @@ class WatermarkConfig(BaseModel):
     opacity: float = Field(default=0.72, ge=0.05, le=1.0)
 
 
+class WorkflowConfig(BaseModel):
+    kinetic_visual_enabled: bool = True
+    static_slide_decks_enabled: bool = False
+
+
 class ProjectConfig(BaseModel):
     youtube_playlist_id: str | None = None
     youtube_playlist_name: str = "RotNot"
     youtube_playlist_url: str | None = None
     watermark: WatermarkConfig = Field(default_factory=WatermarkConfig)
+    workflows: WorkflowConfig = Field(default_factory=WorkflowConfig)
 
 
 class Domain(BaseModel):

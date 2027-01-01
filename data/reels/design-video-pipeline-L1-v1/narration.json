@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design YouTube. Creators upload ten-gigabyte 4K raw files while millions watch on shaky subway Wi-Fi. Streaming one giant MP4 straight from your origin server fails instantly, saturating bandwidth and stalling playback."
+    },
+    {
+      "id": "dag_transcode",
+      "text": "Split uploads into resumable five-megabyte chunks straight to Object Storage via pre-signed URLs. Next, an async Transcoding DAG slices the video into GOP segments and encodes them in parallel across worker pools into 360p, 720p, 1080p, and 4K, finishing in minutes instead of hours."
+    },
+    {
+      "id": "abr_cdn",
+      "text": "Viewers fetch a tiny HLS or DASH manifest pointing to four-second segments cached at nearby Edge CDN PoPs. With Adaptive Bitrate streaming, the player measures bandwidth on every chunk and silently drops from 1080p to 480p when signal dips, keeping playback smooth with zero buffering stalls."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In the interview, decouple the Upload Path, chunked S3 and a parallel DAG, from the Delivery Path, Edge CDN with four-second ABR segments. Apply the eighty-twenty rule: top five percent viral videos serve ninety-nine percent from Edge, while long-tail videos pull from Origin."
+    }
+  ]
+}

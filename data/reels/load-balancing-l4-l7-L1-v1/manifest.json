@@ -1,0 +1,22 @@
+{
+  "id": "load-balancing-l4-l7-L1-v1",
+  "concept_id": "load-balancing-l4-l7",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 70,
+  "aspect_ratio": "9:16",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_chris",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "system-design-core",
+      "display_text": "Kleppmann (DDIA) · NGINX / Envoy Architecture",
+      "url": "https://dataintensive.net/"
+    }
+  ]
+}

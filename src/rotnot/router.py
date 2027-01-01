@@ -93,6 +93,25 @@ _LEETCODE_KEYWORDS = {
     "coding-interview",
 }
 
+_KINETIC_VISUAL_KEYWORDS = {
+    "kinetic",
+    "kinetic-visual",
+    "viral-explainer",
+    "touchscreen",
+    "capacitive",
+    "airpods",
+    "noise-cancellation",
+    "battery",
+    "zip-bomb",
+    "blood",
+    "programming-language",
+    "ai-agent",
+    "ai-agents",
+    "how-it-works",
+    "everyday-tech",
+    "hardware-explainer",
+}
+
 _REMOTION_KEYWORDS = {
     "software",
     "swe",
@@ -308,6 +327,7 @@ def route_renderer(
     hits_blender = _match_keywords(combined_lower, tokens, _BLENDER_3D_KEYWORDS)
     hits_3d = _match_keywords(combined_lower, tokens, _THREEJS_KEYWORDS)
     hits_lc = _match_keywords(combined_lower, tokens, _LEETCODE_KEYWORDS)
+    hits_kinetic = _match_keywords(combined_lower, tokens, _KINETIC_VISUAL_KEYWORDS)
     hits_remotion = _match_keywords(combined_lower, tokens, _REMOTION_KEYWORDS)
     hits_gsap = _match_keywords(combined_lower, tokens, _HTML_GSAP_KEYWORDS)
     hits_puppet = _match_keywords(combined_lower, tokens, _PUPPET_2D_KEYWORDS)
@@ -317,7 +337,7 @@ def route_renderer(
     scores: dict[RendererType, float] = {
         RendererType.BLENDER_3D: len(hits_blender) * 3.1,
         RendererType.THREEJS: len(hits_3d) * 2.4,
-        RendererType.REMOTION: len(hits_lc) * 3.0 + len(hits_remotion) * 2.0,
+        RendererType.REMOTION: len(hits_kinetic) * 3.4 + len(hits_lc) * 3.0 + len(hits_remotion) * 2.0,
         RendererType.HTML_GSAP: len(hits_gsap) * 2.2,
         RendererType.PUPPET_2D: len(hits_puppet) * 2.5,
         RendererType.MANIM: len(hits_manim) * 1.6,
@@ -364,15 +384,23 @@ def route_renderer(
     total_score = sum(scores.values())
     confidence = round(min(0.99, best_score / max(total_score, 1e-6)), 2)
 
+    playbook_path = _PLAYBOOK_PATHS[best_renderer]
     if best_renderer == RendererType.REMOTION:
-        is_leetcode = bool(hits_lc) or "leetcode" in all_domains
-        template = "two-phase-leetcode" if is_leetcode else "swe-architecture-code"
-        matched = hits_lc + hits_remotion
-        reason = (
-            "Detected LeetCode/algorithm signals → Remotion Two-Phase (Phase 1 Visual Intuition → Phase 2 Live Pointer-Synced Code)."
-            if is_leetcode
-            else "Detected software/system-design signals → Remotion (React + CSS + syntax-highlighted code & architecture packets)."
-        )
+        is_kinetic = bool(hits_kinetic) or "viral-explainers" in all_domains
+        is_leetcode = (not is_kinetic) and (bool(hits_lc) or "leetcode" in all_domains)
+        if is_kinetic:
+            template = "kinetic-visual"
+            matched = hits_kinetic + hits_remotion
+            playbook_path = ".agents/skills/rotnot-author-reel/renderers/kinetic-visual.md"
+            reason = "Detected viral/hardware/tech explainer signals → Remotion Kinetic-Visual (zero slide chrome, 12–16 rapid-fire modular Canvas/3D shots + synced 48 kHz Foley SFX)."
+        elif is_leetcode:
+            template = "two-phase-leetcode"
+            matched = hits_lc + hits_remotion
+            reason = "Detected LeetCode/algorithm signals → Remotion Two-Phase (Phase 1 Visual Intuition → Phase 2 Live Pointer-Synced Code)."
+        else:
+            template = "swe-architecture-code"
+            matched = hits_lc + hits_remotion
+            reason = "Detected software/system-design signals → Remotion (React + CSS + syntax-highlighted code & architecture packets)."
     elif best_renderer == RendererType.BLENDER_3D:
         template = "cinematic-3d-interview"
         matched = hits_blender
@@ -401,5 +429,5 @@ def route_renderer(
         confidence=confidence,
         matched_signals=matched[:8],
         reason=reason,
-        playbook_path=_PLAYBOOK_PATHS[best_renderer],
+        playbook_path=playbook_path,
     )

@@ -3,6 +3,7 @@
   "name": "System Design",
   "description": "Visual architecture deep dives covering rate limiters, distributed consensus, caching, sharding, and backend scale.",
   "entry_concepts": [
+    "caching-and-invalidation",
     "token-bucket-rate-limiter"
   ],
   "arxiv_categories": [

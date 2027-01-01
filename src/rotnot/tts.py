@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import os
 import subprocess
@@ -20,6 +21,7 @@ DEFAULT_ELEVENLABS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"  # George (clear warm narra
 # Curated pool of distinct ElevenLabs premade narrator voices for rotating across papers
 ELEVENLABS_VOICE_ALIASES: dict[str, str] = {
     "default_narrator": "JBFqnCBsd6RMkjVDRZzb",  # George — warm British storyteller
+    "narrator_chris": "iP95p4xoKVk53GoZ742B",    # Chris — warm, conversational American explainer
     "narrator_george": "JBFqnCBsd6RMkjVDRZzb",   # George — warm British storyteller
     "narrator_sarah": "EXAVITQu4vr4xnSDxMaL",    # Sarah — crisp, articulate female narrator
     "narrator_liam": "TX3LPaxmHKxFdv7VOQHJ",     # Liam — energetic modern tech explainer
@@ -109,6 +111,121 @@ def _estimate_speech_seconds(text: str, speed: float = 1.0) -> float:
     words = max(1, len(text.split()))
     # ~2.55 words/sec is natural narration pace
     return max(1.5, (words / 2.55) / max(0.5, speed))
+
+
+def _extract_words_from_alignment(alignment: dict) -> list[dict]:
+    chars = alignment.get("characters", [])
+    starts = alignment.get("character_start_times_seconds", [])
+    ends = alignment.get("character_end_times_seconds", [])
+    words: list[dict] = []
+    buf: list[str] = []
+    w_start: float | None = None
+    w_end: float | None = None
+    for ch, st, en in zip(chars, starts, ends):
+        if ch.isspace():
+            if buf and w_start is not None and w_end is not None:
+                words.append({"word": "".join(buf), "start": round(float(w_start), 3), "end": round(float(w_end), 3)})
+                buf = []
+                w_start = None
+                w_end = None
+        else:
+            if w_start is None:
+                w_start = st
+            w_end = en
+            buf.append(ch)
+    if buf and w_start is not None and w_end is not None:
+        words.append({"word": "".join(buf), "start": round(float(w_start), 3), "end": round(float(w_end), 3)})
+    return words
+
+
+def _synthesize_elevenlabs_continuous(
+    narration: Narration,
+    voice: VoiceConfig,
+    audio_path: Path,
+    timestamps_path: Path,
+) -> SynthesisResult:
+    """Synthesize all beats in ONE continuous ElevenLabs /with-timestamps request for natural human cadence."""
+    _load_env()
+    api_key = os.environ.get("ELEVENLABS_API_KEY")
+    if not api_key:
+        raise RuntimeError("ELEVENLABS_API_KEY is not set.")
+    voice_id = _resolve_elevenlabs_voice_id(voice.voice_id)
+    full_text = "\n\n".join(b.text.strip() for b in narration.beats)
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
+    headers = {
+        "xi-api-key": api_key,
+        "content-type": "application/json",
+    }
+    payload = {
+        "text": full_text,
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+            "stability": 0.36,
+            "similarity_boost": 0.78,
+            "style": 0.25,
+            "use_speaker_boost": True,
+            "speed": voice.speed,
+        },
+    }
+    with httpx.Client(timeout=90.0) as client:
+        resp = client.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
+
+    audio_path.write_bytes(base64.b64decode(data["audio_base64"]))
+    total_dur = probe_duration_sec(audio_path)
+
+    alignment = data.get("alignment") or data.get("normalized_alignment") or {}
+    all_words = _extract_words_from_alignment(alignment)
+
+    raw_starts: list[float] = []
+    word_cursor = 0
+    for idx, b in enumerate(narration.beats):
+        n_words = max(1, len(b.text.strip().split()))
+        start_idx = min(word_cursor, max(0, len(all_words) - 1))
+        st = 0.0 if idx == 0 else (float(all_words[start_idx]["start"]) if all_words else 0.0)
+        raw_starts.append(st)
+        word_cursor += n_words
+
+    timings: list[BeatTiming] = []
+    for i, b in enumerate(narration.beats):
+        st = raw_starts[i]
+        nxt = raw_starts[i + 1] if i + 1 < len(narration.beats) else total_dur
+        dur = round(max(1.0, nxt - st), 3)
+        timings.append(
+            BeatTiming(
+                id=b.id,
+                start_sec=round(st, 3),
+                audio_duration_sec=dur,
+                duration_sec=dur,
+                text=b.text,
+            )
+        )
+
+    timestamps_payload = {
+        "provider": "elevenlabs",
+        "voice_mode": "single_continuous_take",
+        "total_duration_sec": round(total_dur, 3),
+        "beats": [
+            {
+                "id": t.id,
+                "start_sec": t.start_sec,
+                "audio_duration_sec": t.audio_duration_sec,
+                "duration_sec": t.duration_sec,
+                "text": t.text,
+            }
+            for t in timings
+        ],
+        "words": all_words,
+    }
+    timestamps_path.write_text(json.dumps(timestamps_payload, indent=2) + "\n", encoding="utf-8")
+    return SynthesisResult(
+        audio_path=audio_path,
+        timestamps_path=timestamps_path,
+        total_duration_sec=total_dur,
+        beats=timings,
+        provider_used="elevenlabs",
+    )
 
 
 def _synthesize_elevenlabs_beat(text: str, voice: VoiceConfig, out_path: Path) -> None:
@@ -243,6 +360,14 @@ def synthesize_narration(
         provider = "edge-tts"
     elif provider_override is None and provider == "edge-tts" and os.environ.get("ELEVENLABS_API_KEY"):
         provider = "elevenlabs"
+
+    if provider == "elevenlabs":
+        try:
+            return _synthesize_elevenlabs_continuous(narration, voice, audio_path, timestamps_path)
+        except Exception:
+            if not allow_silent_fallback:
+                raise
+            provider = "silent"
 
     part_files: list[Path] = []
     timings: list[BeatTiming] = []

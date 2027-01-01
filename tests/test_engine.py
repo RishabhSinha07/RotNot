@@ -274,6 +274,12 @@ def test_multi_renderer_router_and_api(tmp_path: Path) -> None:
     assert d_blender.entry_file == "scene_blender.py"
     assert d_blender.template == "cinematic-3d-interview"
 
+    # 7b. Kinetic-Visual Viral Tech Explainer -> Remotion kinetic-visual
+    d_kv = route_renderer(topic="How your phone touchscreen detects your finger capacitive hardware-explainer")
+    assert d_kv.renderer == RendererType.REMOTION
+    assert d_kv.template == "kinetic-visual"
+    assert d_kv.playbook_path.endswith("kinetic-visual.md")
+
     # 8. Explicit override
     d_override = route_renderer(
         topic="Self-attention transformers",

@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design a URL shortener handling one hundred million new links per day and a one-hundred-to-one read-heavy redirect workload — roughly one hundred fifteen thousand redirects per second at peak, where every single millisecond counts."
+    },
+    {
+      "id": "write_kgs",
+      "text": "On the write path, seven Base62 characters give three point five trillion unique codes. Instead of hashing long URLs and fighting database collisions under load, run a Key Generation Service that pre-generates unused key ranges into memory. Every POST shorten request grabs a guaranteed unique code in one millisecond with zero locks."
+    },
+    {
+      "id": "read_cache",
+      "text": "On the read path, store hot short codes in Redis using Cache-Aside. Ninety-eight percent of incoming clicks resolve and redirect straight from RAM in half a millisecond, leaving the sharded NoSQL database barely touched even during massive traffic spikes."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Now nail the classic Senior follow-up: HTTP 301 Permanent versus HTTP 302 Temporary. A 301 lets browsers cache the redirect, keeping servers cheaper with zero click analytics. A 302 hits your servers on every click, trading slightly higher load for complete analytics tracking."
+    }
+  ]
+}

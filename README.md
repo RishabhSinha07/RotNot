@@ -54,7 +54,7 @@ Instead of forcing every subject into a single graphics tool, `uv run rotnot rou
 | Engine | Entry File | Best Sectors | Est. One-Time Authoring Cost (30s Reel) |
 | :--- | :--- | :--- | :--- |
 | **Manim Community** | `scene.py` | AI/ML papers, linear algebra, proofs, equations, attention math | ~$0.07–$0.14 (LLM + ElevenLabs) |
-| **Remotion (React + TS)** | `Scene.tsx` | Software engineering, distributed systems, **Two-Phase LeetCode** (Intuition → Live Code) | ~$0.12–$0.22 (LLM + ElevenLabs) |
+| **Remotion (React + TS · `kinetic-visual` & 2-Phase LeetCode)** | `Scene.tsx` | Viral tech/hardware explainers (**12–16 rapid-fire modular Canvas/3D kinetic shots + synced 48 kHz Foley SFX, zero slide decks**), Two-Phase LeetCode, and System Design | ~$0.12–$0.22 (LLM + ElevenLabs) |
 | **HTML + SVG + GSAP** | `scene.html` | Finance, quant/yield curves, economics, editorial data charts & KPIs | ~$0.06–$0.11 (LLM + ElevenLabs) |
 | **Three.js WebGL 3D** | `scene.html` | 3D physical simulations (autonomous cars/LiDAR, drones, biotech DNA, hybrid LLM state pipelines) | ~$0.09–$0.17 (LLM + ElevenLabs) |
 | **Puppet 2D (`@napi-rs/canvas`)** | `scene.mjs` | Non-mathematical storytelling, psychology, cognitive biases, character dialogues (2-bone IK + locked cutout rigs + safe-area QA) | ~$0.06–$0.12 (LLM + ElevenLabs) |
@@ -81,7 +81,14 @@ Before running a full HD Blender render, every `blender-3d` scene executes a **4
 
 Every reel render automatically generates a beat-aligned `contact_sheet.png` for visual QA (verifying zero overlapping labels and clean safe zones before export).
 
-#### 1. Headless Blender 3D (EEVEE Metal GPU) — *Urban Canyon GNSS Multipath & Pose-Graph SLAM*
+#### 1. Remotion `kinetic-visual` (Multi-Shot Motion Graphics + 48 kHz Foley SFX) — *Capacitive Touchscreens* & *Blood AI-Agent Language*
+Zero slide headers, zero dashboard cards, and zero progress bars: pure `#08080A` void, upper-third word-highlighted captions with `#3B82F6` corner-handle bounding boxes, 12–13 rapid-fire modular HTML5 `<canvas>` + CSS 3D shots (`tools/web-renderer/KineticPrimitives.tsx`), `1.25x` pitch-preserved single-take ElevenLabs narration, and frame-synced procedural `48 kHz` Foley SFX (`tools/web-renderer/synth_motion_sfx.py`). Static slide-deck authoring is disabled via `data/config.json` (`workflows.static_slide_decks_enabled: false`).
+
+![Kinetic-Visual Capacitive Touchscreen Physics 12-Shot Contact Sheet](docs/images/13_kinetic_visual_touchscreen.png)
+
+![Kinetic-Visual Blood AI-Agent Programming Language 12-Shot Contact Sheet](docs/images/12_kinetic_visual_blood.png)
+
+#### 2. Headless Blender 3D (EEVEE Metal GPU) — *Urban Canyon GNSS Multipath & Pose-Graph SLAM*
 Smooth Subdivision-Surface clearcoat sedan on wet asphalt with EEVEE Motion Blur, 6 dynamic camera cuts, hairline cyan multipath bounce splines, octahedral Mint vs. Coral LiDAR point clouds, single-take conversational ElevenLabs narration with 1–2 word kinetic captions, bare floating math (`Δd = c · Δt`, `e(x) ≠ const`), and an A–D big-tech engineering interview quiz.
 
 ![Headless Blender 3D Engineering Interview Contact Sheet](docs/images/10_blender_3d_interview.png)

@@ -1,0 +1,26 @@
+{
+  "id": "system-design-specialized",
+  "type": "book",
+  "title": "Specialized Production Engines",
+  "authors": [
+    "Martin Kleppmann",
+    "Alex Xu"
+  ],
+  "year": 2026,
+  "url": "https://dataintensive.net/",
+  "citation_short": "Kleppmann (DDIA) · Specialized Data Engines",
+  "domain_ids": [
+    "system-design"
+  ],
+  "introduces_concepts": [
+    "search-inverted-indexes",
+    "geospatial-indexing-h3",
+    "realtime-polling-sse-ws",
+    "vector-search-hybrid-rag"
+  ],
+  "requires_concepts": [
+    "database-indexing-btree-lsm",
+    "sharding-consistent-hashing"
+  ],
+  "abstract": "Specialized production data and delivery engines for modern interviews: full-text inverted indexes, geospatial H3/Quadtree indexing, real-time SSE/WebSockets, and HNSW hybrid vector RAG."
+}

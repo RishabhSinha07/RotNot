@@ -1,0 +1,10 @@
+{
+  "id": "idempotency-keys-retries",
+  "title": "Idempotency Keys & Safe Retries",
+  "domain_ids": ["system-design"],
+  "one_liner": "Prevent double-charges and duplicate side effects across network retries using client-generated Idempotency Keys and atomic deduplication.",
+  "tags": ["system-design", "idempotency", "retries", "payments", "reliability"],
+  "prerequisites": [{"concept_id": "queues-backpressure-dlq", "strength": "recommended"}],
+  "source_ids": ["system-design-reliability"],
+  "reels": {"L1": ["idempotency-keys-retries-L1-v1"], "L2": [], "L3": []}
+}

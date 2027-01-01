@@ -1,0 +1,26 @@
+{
+  "id": "estimation-and-latency",
+  "title": "Back-of-the-Envelope Estimation & Latency",
+  "domain_ids": [
+    "system-design"
+  ],
+  "one_liner": "Frame every system design interview in 60 seconds using the latency hierarchy (RAM vs. SSD vs. Network), QPS peak multipliers, and 5-year storage math.",
+  "tags": [
+    "system-design",
+    "estimation",
+    "latency",
+    "qps",
+    "capacity-planning"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "system-design-core"
+  ],
+  "reels": {
+    "L1": [
+      "estimation-and-latency-L1-v1"
+    ],
+    "L2": [],
+    "L3": []
+  }
+}

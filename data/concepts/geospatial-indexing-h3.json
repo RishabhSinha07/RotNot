@@ -1,0 +1,10 @@
+{
+  "id": "geospatial-indexing-h3",
+  "title": "Geospatial Indexing: Quadtrees, Geohash & H3",
+  "domain_ids": ["system-design"],
+  "one_liner": "Query nearby drivers in milliseconds without 2D SQL scans using Quadtree subdivision, Geohash prefixes, and Uber H3 hexagonal cells.",
+  "tags": ["system-design", "geospatial", "quadtree", "geohash", "h3", "uber"],
+  "prerequisites": [{"concept_id": "database-indexing-btree-lsm", "strength": "recommended"}],
+  "source_ids": ["system-design-specialized"],
+  "reels": {"L1": ["geospatial-indexing-h3-L1-v1"], "L2": [], "L3": []}
+}

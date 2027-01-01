@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "When one database fills up, you shard across servers using hash modulo N. But add a fourth shard, and modulo changes for seventy-five percent of all keys — triggering a massive migration storm that crushes your cluster."
+    },
+    {
+      "id": "ring",
+      "text": "Consistent Hashing maps both servers and keys onto a single circular hash ring. Each key walks clockwise to the first server it meets. Now add Shard Four: only the tiny slice between Shard Three and Shard Four moves — seventy-five percent of keys never budge."
+    },
+    {
+      "id": "vnodes",
+      "text": "Here is the Senior follow-up: what if random ring placement leaves one shard owning sixty percent of the arc? That creates a hot shard. The fix is Virtual Nodes — place one hundred fifty virtual tokens per server evenly around the ring, balancing load smoothly to twenty-five percent each."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "State your sharding tradeoff clearly. Consistent Hashing with Virtual Nodes delivers even load and minimal rebalancing, while Range Sharding keeps scans fast at the cost of hot-key skew. Name that tradeoff, and you ace the sharding round."
+    }
+  ]
+}

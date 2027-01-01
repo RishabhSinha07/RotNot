@@ -1,6 +1,8 @@
 # Renderer Playbook: Remotion (`renderer: "remotion"`, `Scene.tsx`)
 
-**Best for:** Software engineering, system design, distributed consensus, databases, cybersecurity flows, UI/architecture diagrams, and **Two-Phase LeetCode explainers**.
+> **Workflow Policy (`data/config.json`):** Static slide-deck templates (`workflows.static_slide_decks_enabled: false`) are **disabled** for new explainer reels (existing reels stay intact on disk). For all new tech/hardware/engineering explainers, follow the active **`kinetic-visual`** playbook: [kinetic-visual.md](kinetic-visual.md).
+
+**Best for:** Kinetic multi-shot tech explainers (`kinetic-visual`), software engineering, system design, and Two-Phase LeetCode explainers.
 
 ## Contract with `rotnot render`
 - Set `"renderer": "remotion"` in `manifest.json`; entry file is `Scene.tsx`.

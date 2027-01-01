@@ -1,0 +1,13 @@
+{
+  "id": "design-news-feed",
+  "title": "Design a News Feed (X / Instagram)",
+  "domain_ids": ["system-design"],
+  "one_liner": "Serve sub-50ms timelines across millions of followers using Hybrid Fan-Out (push for normal users, pull-merge on read for mega-celebrities).",
+  "tags": ["system-design", "case-study", "news-feed", "fanout", "caching"],
+  "prerequisites": [
+    {"concept_id": "caching-and-invalidation", "strength": "required"},
+    {"concept_id": "queues-backpressure-dlq", "strength": "required"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-news-feed-L1-v1"], "L2": [], "L3": []}
+}

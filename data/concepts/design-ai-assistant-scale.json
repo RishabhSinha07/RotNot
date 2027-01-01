@@ -1,0 +1,13 @@
+{
+  "id": "design-ai-assistant-scale",
+  "title": "Design an AI Assistant at Scale",
+  "domain_ids": ["system-design", "ai-llms"],
+  "one_liner": "Serve low-TTFT LLM responses at scale with Semantic Caching, Hybrid Vector RAG, continuous GPU batching + KV-cache routing, and SSE token streaming.",
+  "tags": ["system-design", "case-study", "ai-assistant", "llm-serving", "rag", "sse"],
+  "prerequisites": [
+    {"concept_id": "vector-search-hybrid-rag", "strength": "required"},
+    {"concept_id": "realtime-polling-sse-ws", "strength": "required"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-ai-assistant-scale-L1-v1"], "L2": [], "L3": []}
+}

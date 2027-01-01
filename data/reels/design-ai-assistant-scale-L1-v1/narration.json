@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design ChatGPT or an AI coding assistant for millions of users. Unlike normal APIs, a single LLM generation holds expensive GPU memory for ten seconds, so naive request-per-GPU serving blows up both latency and cost."
+    },
+    {
+      "id": "cache_rag",
+      "text": "First, cut redundant GPU calls before they reach inference. Check a Semantic Cache at similarity above zero point nine five to return recurring prompts in fifteen milliseconds. For fresh queries, enrich context via Hybrid Vector RAG — BM25, HNSW, and a reranker — then route shared system prefixes to the exact GPU worker holding that warm KV cache."
+    },
+    {
+      "id": "gpu_batch_sse",
+      "text": "Inside the GPU cluster, swap static queues for Continuous Batching and vLLM PagedAttention. You pack dozens of concurrent requests tightly into GPU high-bandwidth memory without wasting fragmented blocks, then stream each token back over Server-Sent Events so Time-to-First-Token drops under three hundred milliseconds."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In interviews, separate the two LLM serving bottlenecks cleanly: Time-to-First-Token is prefill compute-bound, while Time-Per-Output-Token is memory-bandwidth-bound. Pair Semantic Caching with Prefix KV Routing to slash GPU spend by over sixty percent."
+    }
+  ]
+}

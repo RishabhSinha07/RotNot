@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "A flash sale hits and checkout traffic spikes ten times in seconds. When your API calls Order and Email workers synchronously, downstream pools saturate, requests time out, and you drop paid customer orders."
+    },
+    {
+      "id": "buffer_partitions",
+      "text": "The fix is an asynchronous partitioned message queue like Kafka or SQS. Producers append checkout events in two milliseconds and return immediately, while consumer groups pull messages across ordered partitions at their own sustainable pace."
+    },
+    {
+      "id": "backpressure_dlq",
+      "text": "Now here is the Senior failure mode: what if consumer lag explodes, or one malformed poison message crashes workers in an infinite retry loop? Apply consumer backpressure with pull-based rate control and 429 load shedding at the edge. After three failed retries, shunt that poison pill into an isolated Dead-Letter Queue so healthy orders keep flowing uninterrupted."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In interviews, name your queue architecture clearly. Choose a Log Queue like Kafka when you need replayable ordered partitions and multiple independent consumer groups. Choose a Work Queue like SQS for simple per-message acknowledgments and effortless worker auto-scaling."
+    }
+  ]
+}

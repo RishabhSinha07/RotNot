@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "You need the five nearest drivers to a rider out of ten million moving cars. A two-dimensional SQL range query on latitude and longitude scans huge index slices and collapses under high-frequency GPS updates."
+    },
+    {
+      "id": "geohash_quadtree",
+      "text": "First, collapse 2D coordinates into 1D spatial keys. Geohash interleaves latitude and longitude bits into shared string prefixes like 9q8yy, while Quadtrees recursively split dense downtown zones into tiny cells and leave sparse suburbs wide."
+    },
+    {
+      "id": "h3_hexagons",
+      "text": "Here is why Uber invented H3 Hexagons. Square grids have four close edge neighbors and four farther diagonal corners, creating jagged distance bias on every radius search. Every hexagon has six equidistant neighbors, so a single k-ring lookup checks the center hex plus its six surrounding neighbors in under two milliseconds with completely uniform geometry."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In an interview, name the tradeoff directly. Quadtrees adapt cleanly to uneven city density, but rebalancing slows down under live updates. Geohash and Uber H3 give you constant-time cell ID hash lookups and a uniform k-ring radius built for millions of moving drivers."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "When a primary database crashes in a five-node cluster, how do the remaining nodes agree on a single new leader without splitting into two competing leaders that corrupt your data?"
+    },
+    {
+      "id": "election",
+      "text": "Raft solves this with randomized election timeouts and term numbers. When the leader's heartbeats stop, each follower counts down a random timer. The first follower whose timer expires bumps the term, votes for itself, and requests votes from peers. Once a strict majority — three of five nodes — says yes, it becomes the sole leader."
+    },
+    {
+      "id": "log_replication",
+      "text": "Every write flows through that leader. It appends the entry locally, streams AppendEntries to followers, and commits only once a majority acknowledges. Even if the old leader returns from a partition with a stale term, it sees the higher term and steps down immediately — zero split-brain."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "State the tradeoff clearly. Consensus buys linearizable metadata and zero split-brain, powering etcd and CockroachDB. The cost is an extra network round-trip on every write, and complete unavailability if a majority fails."
+    }
+  ]
+}

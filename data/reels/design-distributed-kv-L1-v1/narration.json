@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design a globally available key-value store like DynamoDB or Cassandra. It must survive sudden server crashes without losing a single write or slowing down, even at petabyte scale."
+    },
+    {
+      "id": "ring_quorum",
+      "text": "Place storage nodes on a Consistent Hashing Ring with Virtual Nodes so data spreads evenly. Every incoming key automatically replicates to the next three clockwise nodes. A tunable quorum where W plus R exceeds N dials your consistency, backed by local LSM-Tree storage engines for blazing sequential write speed."
+    },
+    {
+      "id": "anti_entropy",
+      "text": "Now a node goes temporarily offline. Instead of failing writes, a healthy neighbor catches them via Hinted Handoff and replays them once the node recovers. In the background, replicas compare compact Merkle Trees — hashing key ranges upward — to spot and sync diverging keys in milliseconds without scanning terabytes of disk."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Remember the three pillars of the Dynamo architecture: Consistent Hashing Rings with Virtual Nodes for elastic scale, tunable W plus R greater than N quorums as your consistency dial, and Hinted Handoff with Merkle Trees for self-healing durability."
+    }
+  ]
+}

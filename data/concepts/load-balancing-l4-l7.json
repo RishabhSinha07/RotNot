@@ -1,0 +1,32 @@
+{
+  "id": "load-balancing-l4-l7",
+  "title": "Load Balancing & L4 vs. L7 Routing",
+  "domain_ids": [
+    "system-design"
+  ],
+  "one_liner": "Eliminate single points of failure with L4 TCP forwarding, L7 content-aware HTTP routing, and automated health-check failover.",
+  "tags": [
+    "system-design",
+    "load-balancer",
+    "l4",
+    "l7",
+    "reverse-proxy",
+    "failover"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "estimation-and-latency",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "system-design-core"
+  ],
+  "reels": {
+    "L1": [
+      "load-balancing-l4-l7-L1-v1"
+    ],
+    "L2": [],
+    "L3": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "voice": "narrator_chris",
+  "beats": [
+    {
+      "id": "s01_hook_tap",
+      "text": "Your phone screen reacts to the lightest brush of your finger — yet completely ignores a plastic pen pressed down as hard as you can."
+    },
+    {
+      "id": "s02_exploded_layers",
+      "text": "Because your screen isn't feeling pressure at all. Peel back the glass, and hidden underneath sits an invisible mesh of transparent metal."
+    },
+    {
+      "id": "s03_ito_grid",
+      "text": "Microscopic diamonds of Indium Tin Oxide — clear enough for light to pass right through, yet conductive enough to hold an electric charge."
+    },
+    {
+      "id": "s04_electric_field",
+      "text": "At every single crossing, tiny electric field lines arch up through the glass, forming thousands of invisible capacitors."
+    },
+    {
+      "id": "s05_plastic_pen",
+      "text": "Push a plastic pen onto the screen, and nothing changes. Plastic is an insulator — those electric field lines pass right through untouched."
+    },
+    {
+      "id": "s06_finger_steal",
+      "text": "Now bring your finger within a millimeter. Your body is seventy percent salty water — a giant conductor wired straight to ground."
+    },
+    {
+      "id": "s07_cap_drop",
+      "text": "Your finger literally steals part of that electric field, causing stored charge at that exact crossing to plummet in microseconds."
+    },
+    {
+      "id": "s08_240hz_scan",
+      "text": "Two hundred and forty times every second, a tiny controller pulses every column and scans every row."
+    },
+    {
+      "id": "s09_heatmap",
+      "text": "It turns those voltage drops into a live 2D heatmap — tracking ten fingers at once down to a fraction of a millimeter."
+    },
+    {
+      "id": "s10_rain_ghosts",
+      "text": "That's also why a single raindrop makes your phone go crazy — water conducts electricity too, firing phantom touches across the grid."
+    },
+    {
+      "id": "s11_gloves_fix",
+      "text": "And why thick winter gloves lock you out — unless conductive silver threads are woven right into the fingertips."
+    },
+    {
+      "id": "s12_comment_hook",
+      "text": "Every swipe you make is really you bending an invisible electric field. What's the weirdest thing you've ever used to tap your phone?"
+    }
+  ]
+}

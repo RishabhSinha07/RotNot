@@ -1,0 +1,10 @@
+{
+  "id": "queues-backpressure-dlq",
+  "title": "Message Queues, Backpressure & DLQs",
+  "domain_ids": ["system-design"],
+  "one_liner": "Absorb traffic spikes with partitioned message queues, protect consumers with backpressure, and isolate poison messages in Dead-Letter Queues.",
+  "tags": ["system-design", "queues", "kafka", "sqs", "backpressure", "dlq"],
+  "prerequisites": [{"concept_id": "load-balancing-l4-l7", "strength": "recommended"}],
+  "source_ids": ["system-design-reliability"],
+  "reels": {"L1": ["queues-backpressure-dlq-L1-v1"], "L2": [], "L3": []}
+}

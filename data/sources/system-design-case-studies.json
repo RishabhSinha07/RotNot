@@ -1,0 +1,35 @@
+{
+  "id": "system-design-case-studies",
+  "type": "book",
+  "title": "End-to-End System Design Case Studies",
+  "authors": [
+    "Alex Xu",
+    "Martin Kleppmann"
+  ],
+  "year": 2026,
+  "url": "https://dataintensive.net/",
+  "citation_short": "System Design Interview · End-to-End Case Studies",
+  "domain_ids": [
+    "system-design"
+  ],
+  "introduces_concepts": [
+    "design-url-shortener",
+    "design-news-feed",
+    "design-chat-system",
+    "design-payment-ledger",
+    "design-ride-matcher",
+    "design-distributed-kv",
+    "design-job-scheduler",
+    "design-video-pipeline",
+    "design-search-autocomplete",
+    "design-ai-assistant-scale"
+  ],
+  "requires_concepts": [
+    "caching-and-invalidation",
+    "sharding-consistent-hashing",
+    "replication-quorum-consistency",
+    "queues-backpressure-dlq",
+    "idempotency-keys-retries"
+  ],
+  "abstract": "Ten end-to-end interview case studies composing core scaling, reliability, and specialized primitives: URL Shortener, News Feed, Chat, Payment Ledger, Ride-Matcher, Distributed KV, Job Scheduler, Video Pipeline, Autocomplete, and AI Assistant at Scale."
+}

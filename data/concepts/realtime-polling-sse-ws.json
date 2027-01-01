@@ -1,0 +1,10 @@
+{
+  "id": "realtime-polling-sse-ws",
+  "title": "Real-Time Delivery: Polling, SSE & WebSockets",
+  "domain_ids": ["system-design"],
+  "one_liner": "Choose the right live transport—Short Polling, Long Polling, Server-Sent Events (SSE), or full-duplex WebSockets—for chat, feeds, and LLM streaming.",
+  "tags": ["system-design", "realtime", "websockets", "sse", "long-polling"],
+  "prerequisites": [{"concept_id": "load-balancing-l4-l7", "strength": "recommended"}],
+  "source_ids": ["system-design-specialized"],
+  "reels": {"L1": ["realtime-polling-sse-ws-L1-v1"], "L2": [], "L3": []}
+}

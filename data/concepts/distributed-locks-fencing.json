@@ -1,0 +1,10 @@
+{
+  "id": "distributed-locks-fencing",
+  "title": "Distributed Locks & Fencing Tokens",
+  "domain_ids": ["system-design"],
+  "one_liner": "Stop race conditions and GC-pause stale writes across workers by pairing lease-based locks with monotonically increasing Fencing Tokens.",
+  "tags": ["system-design", "distributed-locks", "fencing-tokens", "redlock", "etcd"],
+  "prerequisites": [{"concept_id": "replication-quorum-consistency", "strength": "recommended"}],
+  "source_ids": ["system-design-reliability"],
+  "reels": {"L1": ["distributed-locks-fencing-L1-v1"], "L2": [], "L3": []}
+}

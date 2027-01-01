@@ -1,0 +1,13 @@
+{
+  "id": "design-ride-matcher",
+  "title": "Design a Ride-Matcher (Uber)",
+  "domain_ids": ["system-design"],
+  "one_liner": "Match riders to nearby drivers in under 200ms using H3 hexagonal k-ring lookup, ephemeral location streams, and atomic dispatch locks to prevent double-booking.",
+  "tags": ["system-design", "case-study", "uber", "geospatial", "distributed-locks"],
+  "prerequisites": [
+    {"concept_id": "geospatial-indexing-h3", "strength": "required"},
+    {"concept_id": "distributed-locks-fencing", "strength": "required"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-ride-matcher-L1-v1"], "L2": [], "L3": []}
+}

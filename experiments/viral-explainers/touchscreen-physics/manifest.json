@@ -1,0 +1,11 @@
+{
+  "id": "touchscreen-capacitive-physics-L1-v1",
+  "concept_id": "touchscreen-capacitive-physics",
+  "renderer": "remotion",
+  "template": "kinetic-visual",
+  "title": "How Your Phone Screen Actually Feels Your Finger",
+  "credits": {
+    "source": "Projected Mutual-Capacitance ITO Sensing Physics",
+    "url": "https://en.wikipedia.org/wiki/Capacitive_sensing"
+  }
+}

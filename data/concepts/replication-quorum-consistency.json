@@ -1,0 +1,32 @@
+{
+  "id": "replication-quorum-consistency",
+  "title": "Replication & Quorum Consistency",
+  "domain_ids": [
+    "system-design"
+  ],
+  "one_liner": "Eliminate stale reads and split-brain failures with leaderless Quorum overlap (W + R > N), read repair, and explicit CAP partition tradeoffs.",
+  "tags": [
+    "system-design",
+    "replication",
+    "quorum",
+    "consistency",
+    "cap-theorem",
+    "distributed"
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "sharding-consistent-hashing",
+      "strength": "recommended"
+    }
+  ],
+  "source_ids": [
+    "system-design-core"
+  ],
+  "reels": {
+    "L1": [
+      "replication-quorum-consistency-L1-v1"
+    ],
+    "L2": [],
+    "L3": []
+  }
+}

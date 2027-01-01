@@ -1,0 +1,10 @@
+{
+  "id": "cdc-transactional-outbox",
+  "title": "Change Data Capture & Outbox Pattern",
+  "domain_ids": ["system-design"],
+  "one_liner": "Eliminate dual-write bugs between Postgres, Kafka, and Search by committing to an Outbox table atomically and tailing the WAL via CDC.",
+  "tags": ["system-design", "cdc", "outbox", "debezium", "kafka", "dual-write"],
+  "prerequisites": [{"concept_id": "queues-backpressure-dlq", "strength": "recommended"}],
+  "source_ids": ["system-design-reliability"],
+  "reels": {"L1": ["cdc-transactional-outbox-L1-v1"], "L2": [], "L3": []}
+}

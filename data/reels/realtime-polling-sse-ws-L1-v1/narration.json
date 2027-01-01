@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "You need live stock prices or chat messages. With Short Polling, thousands of clients ping your server every second asking, 'anything new?' Ninety-nine percent return empty, burning CPU and bandwidth on wasted HTTP handshakes."
+    },
+    {
+      "id": "sse_stream",
+      "text": "When data only flows one way — like live dashboards, notifications, or LLM token streaming — use Server-Sent Events, or SSE. One plain HTTP connection stays open, pushing lightweight text chunks downstream with automatic browser reconnect and clean proxy compatibility."
+    },
+    {
+      "id": "websockets",
+      "text": "When both sides talk constantly — like WhatsApp chat, multiplayer games, or collaborative cursors — upgrade to WebSockets. One persistent full-duplex TCP pipe streams tiny frames in both directions simultaneously. The catch: servers become stateful, demanding sticky routing plus ping-pong heartbeats to reap dead sockets."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "State the tradeoff cleanly in interviews. Choose SSE for one-way server push like live feeds and LLM streaming: plain HTTP, CDN-friendly, with built-in reconnect. Upgrade to WebSockets only for true two-way full-duplex traffic with minimal frame overhead — and account for scaling a stateful connection fleet."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "raft-consensus-quorum",
+  "title": "Consensus: Raft Leader Election & Quorum",
+  "domain_ids": ["system-design"],
+  "one_liner": "Understand how Raft achieves linearizable consensus with randomized election timeouts, term numbers, and majority log replication—and what it costs.",
+  "tags": ["system-design", "consensus", "raft", "leader-election", "quorum"],
+  "prerequisites": [{"concept_id": "replication-quorum-consistency", "strength": "required"}],
+  "source_ids": ["system-design-reliability"],
+  "reels": {"L1": ["raft-consensus-quorum-L1-v1"], "L2": [], "L3": []}
+}

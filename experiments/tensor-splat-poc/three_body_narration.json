@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "two_body",
+      "text": "Two stars locked in gravity are completely predictable. Newton solved their exact orbits three hundred years ago — smooth ellipses repeating like clockwork forever."
+    },
+    {
+      "id": "three_body_chaos",
+      "text": "Now drop in a third star. Every star pulls the other two continuously, and no general formula can predict their path. Watch smooth symmetry shatter into violent gravitational slingshots."
+    },
+    {
+      "id": "ejection",
+      "text": "Eventually, two stars snap into a tight binary and fling the third straight into deep space. Shift just one star by a single millimeter, and you get a totally different universe."
+    },
+    {
+      "id": "question_hook",
+      "text": "If Earth orbited three suns like this, would we freeze or burn first? Drop your answer below."
+    }
+  ]
+}

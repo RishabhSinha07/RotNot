@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design WhatsApp for one hundred billion messages a day. Millions of users stay online simultaneously across different chat servers — how does Alice on Server One reach Bob on Server Four in under fifty milliseconds?"
+    },
+    {
+      "id": "ws_routing",
+      "text": "Keep persistent full-duplex WebSocket connections pinned to stateful Chat Gateways, backed by a lightweight Redis Session Map linking user ID to gateway ID. Alice sends to Gateway One, which looks up Bob's gateway in RAM and routes directly over internal RPC. When Bob is offline, it drops into an offline queue and fires a push notification."
+    },
+    {
+      "id": "storage_sync",
+      "text": "Every message gets a time-ordered Snowflake ID for causal ordering and lands in a write-heavy LSM-Tree store like Cassandra or ScyllaDB, partitioned by chat ID, while photos and videos bypass chat servers completely via pre-signed object storage and CDN links."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In the interview, match delivery to room size: direct gateway hops for one-to-one chat, fan-out to member inboxes for small groups, and pull-based cursor sync for mega channels — plus a presence heartbeat TTL."
+    }
+  ]
+}

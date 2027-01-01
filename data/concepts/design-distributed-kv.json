@@ -1,0 +1,13 @@
+{
+  "id": "design-distributed-kv",
+  "title": "Design a Distributed Key-Value Store",
+  "domain_ids": ["system-design"],
+  "one_liner": "Compose Dynamo-style storage from Consistent Hashing rings, W + R > N quorums, LSM-Tree local engines, Hinted Handoff, and Merkle-Tree anti-entropy sync.",
+  "tags": ["system-design", "case-study", "kv-store", "dynamo", "quorum"],
+  "prerequisites": [
+    {"concept_id": "sharding-consistent-hashing", "strength": "required"},
+    {"concept_id": "replication-quorum-consistency", "strength": "required"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-distributed-kv-L1-v1"], "L2": [], "L3": []}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "system-design-core",
+  "type": "book",
+  "title": "Core Scaling Primitives",
+  "authors": [
+    "Martin Kleppmann",
+    "Alex Xu"
+  ],
+  "year": 2026,
+  "url": "https://dataintensive.net/",
+  "citation_short": "Kleppmann (DDIA) · System Design Fundamentals",
+  "domain_ids": [
+    "system-design"
+  ],
+  "introduces_concepts": [
+    "estimation-and-latency",
+    "load-balancing-l4-l7",
+    "caching-and-invalidation",
+    "database-indexing-btree-lsm",
+    "sharding-consistent-hashing",
+    "replication-quorum-consistency"
+  ],
+  "requires_concepts": [],
+  "abstract": "Foundational distributed systems primitives for engineering interviews: back-of-the-envelope estimation, L4/L7 load balancing, caching & invalidation, B-Tree vs. LSM indexing, consistent hashing, and quorum replication."
+}

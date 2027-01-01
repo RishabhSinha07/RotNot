@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design a payment system like Stripe. Updating a single balance column in place — subtracting fifty dollars directly — is an instant fail. Crashes, network retries, or bugs silently corrupt money with zero audit trail."
+    },
+    {
+      "id": "double_entry",
+      "text": "Real payment systems use an immutable, append-only Double-Entry Ledger. Every fifty-dollar transfer writes two balanced rows in one ACID transaction: a minus fifty-dollar debit from the buyer, and a plus fifty-dollar credit to the merchant. Across the entire ledger, all entries always sum to zero — making silent money creation mathematically impossible."
+    },
+    {
+      "id": "idempotent_outbox",
+      "text": "Wrap every API call in an Idempotency Key so retries return the original result and never double-charge. Publish downstream card-network payouts via a Transactional Outbox committed in the same transaction. Every night, an automated reconciliation job cross-checks your ledger against the bank's settlement file to catch any single-penny mismatch."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Anchor your architecture on four non-negotiable payment pillars: a Double-Entry Ledger summing to zero, Idempotency Keys at the API edge, a Transactional Outbox for payouts, and asynchronous nightly bank reconciliation."
+    }
+  ]
+}

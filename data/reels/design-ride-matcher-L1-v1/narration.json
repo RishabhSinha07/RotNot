@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design Uber's ride matcher. Five million drivers emit GPS pings every four seconds — over one million location writes per second — while riders expect a nearby driver match in under two seconds."
+    },
+    {
+      "id": "h3_location",
+      "text": "Never write ephemeral GPS ticks to disk. Keep active drivers in an in-memory H3 hexagonal index mapping each cell to a driver set with a fifteen-second TTL. When a rider requests a trip, query their H3 cell plus its six surrounding k-ring neighbors in two milliseconds, then rank candidates by true street ETA."
+    },
+    {
+      "id": "atomic_dispatch",
+      "text": "Senior interview trap: what if two nearby riders match the exact same driver at the same millisecond? Acquire a short distributed lock — SET driver forty-two LOCKED NX with fifteen-second expiry — before sending the WebSocket offer, guaranteeing one driver never receives two colliding rides."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Close with two key tradeoffs. Separate ephemeral in-memory location with TTLs from durable ACID trip state. And use a two-second batch matching window instead of greedy first-come matching to optimize global street ETA."
+    }
+  ]
+}

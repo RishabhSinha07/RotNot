@@ -1,0 +1,10 @@
+{
+  "id": "vector-search-hybrid-rag",
+  "title": "Vector Search & Hybrid RAG: HNSW + Reranking",
+  "domain_ids": ["system-design"],
+  "one_liner": "Scale semantic retrieval across millions of embeddings using multi-layer HNSW proximity graphs, BM25 + vector hybrid fusion, and cross-encoder reranking.",
+  "tags": ["system-design", "vector-db", "hnsw", "rag", "hybrid-search", "embeddings"],
+  "prerequisites": [{"concept_id": "search-inverted-indexes", "strength": "recommended"}],
+  "source_ids": ["system-design-specialized"],
+  "reels": {"L1": ["vector-search-hybrid-rag-L1-v1"], "L2": [], "L3": []}
+}

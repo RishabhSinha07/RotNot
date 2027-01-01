@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "You add read replicas to scale Postgres, but when a user updates their avatar on the leader, their next read hits a lagging follower — showing stale data from half a second ago."
+    },
+    {
+      "id": "quorum",
+      "text": "Leaderless Quorums solve this with simple math: across three replicas, write to W equals two and read from R equals two. Because W plus R is greater than N, your read set is guaranteed to overlap an up-to-date node, returning the newest version and triggering background read repair."
+    },
+    {
+      "id": "cap",
+      "text": "Now trigger a network partition that isolates Node Three. Under CAP, you must choose: CP keeps W equals two on the majority side and rejects minority writes to protect consistency, while AP drops to W equals one so both sides stay writable and reconcile conflicts later."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Dial W plus R greater than N for your workload: W equals two, R equals two for strong overlap; W equals one, R equals three for fast writes; or W equals three, R equals one for fast reads."
+    }
+  ]
+}

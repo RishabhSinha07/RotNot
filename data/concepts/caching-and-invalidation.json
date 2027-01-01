@@ -1,0 +1,28 @@
+{
+  "id": "caching-and-invalidation",
+  "title": "Caching & Cache Invalidation",
+  "domain_ids": [
+    "system-design"
+  ],
+  "one_liner": "Serve hot reads from RAM in 0.5 ms with Cache-Aside, stop Cache Stampedes with Singleflight coalescing, and choose between stale-read vs. write-latency tradeoffs.",
+  "tags": [
+    "system-design",
+    "caching",
+    "redis",
+    "cache-aside",
+    "write-through",
+    "thundering-herd",
+    "singleflight"
+  ],
+  "prerequisites": [],
+  "source_ids": [
+    "system-design-core"
+  ],
+  "reels": {
+    "L1": [
+      "caching-and-invalidation-L1-v1"
+    ],
+    "L2": [],
+    "L3": []
+  }
+}

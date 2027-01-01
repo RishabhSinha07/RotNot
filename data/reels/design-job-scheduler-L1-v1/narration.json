@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design a distributed job scheduler and notification system firing ten million scheduled reminders and billing jobs every single minute. Polling one shared SQL table where run-at is due locks the database, saturates disk I/O, and triggers duplicate executions across racing workers."
+    },
+    {
+      "id": "time_buckets",
+      "text": "Instead, partition every job into minute-level time buckets using floor of run-at divided by sixty. Lightweight dispatchers claim only the current minute's bucket and route due jobs into separate Priority Queues — keeping urgent OTP alerts ahead of low-priority marketing blasts."
+    },
+    {
+      "id": "leases_backoff",
+      "text": "Workers pick up jobs with an atomic visibility lease and emit steady heartbeats while running. If a worker crashes mid-job, its lease expires and another worker safely retries — guarded by Idempotency Keys and exponential backoff with jitter before routing permanent failures to a Dead-Letter Queue."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Anchor your architecture on three pillars: Time-Bucket Sharding eliminates full-table scans, Priority Isolation ensures OTP alerts never sit behind bulk mail, and Lease Heartbeats with Idempotent Backoff deliver at-least-once safety without duplicate side effects."
+    }
+  ]
+}

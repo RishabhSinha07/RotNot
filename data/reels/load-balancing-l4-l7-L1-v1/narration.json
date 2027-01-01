@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Fifty thousand requests per second slam into a single application server. CPU pegs at one hundred percent, latency spikes, and one hardware fault turns that node into a total single point of failure."
+    },
+    {
+      "id": "l4_l7",
+      "text": "Place a Load Balancer in front to fan traffic across three stateless servers. At Layer Four, it forwards raw TCP packets blindly at wire speed using only IP and port. At Layer Seven, it terminates TLS and inspects HTTP paths — routing /video to the media ring and /api to the auth ring."
+    },
+    {
+      "id": "health_failover",
+      "text": "Now watch what happens when Server Two crashes mid-traffic. Active health-check heartbeats probe every node continuously, catch the dead instance within milliseconds, sever its conduit, and reroute live traffic cleanly to Servers One and Three with zero dropped requests."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In interviews, name the tradeoff. Pick Layer Four for ultra-low latency across millions of raw TCP connections. Pick Layer Seven for smart path routing and TLS termination at a slight CPU cost. And when request durations vary, choose Least-Connections over Round-Robin to prevent slow-node pileups."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "raft-consensus-quorum-L1-v1",
+  "concept_id": "raft-consensus-quorum",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 70,
+  "aspect_ratio": "9:16",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_chris",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "system-design-reliability",
+      "display_text": "Ongaro & Ousterhout (Raft, USENIX ATC 2014) · DDIA",
+      "url": "https://raft.github.io/"
+    }
+  ]
+}

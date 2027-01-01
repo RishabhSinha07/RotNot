@@ -7,5 +7,9 @@
     "style": "footer",
     "handle": "@_RishabhSinha",
     "opacity": 0.72
+  },
+  "workflows": {
+    "kinetic_visual_enabled": true,
+    "static_slide_decks_enabled": false
   }
 }

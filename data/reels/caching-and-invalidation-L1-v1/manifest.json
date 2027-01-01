@@ -1,0 +1,22 @@
+{
+  "id": "caching-and-invalidation-L1-v1",
+  "concept_id": "caching-and-invalidation",
+  "tier": "L1",
+  "version": 1,
+  "renderer": "remotion",
+  "entry_file": "Scene.tsx",
+  "target_duration_sec": 70,
+  "aspect_ratio": "9:16",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "narrator_chris",
+    "speed": 1.0
+  },
+  "credits": [
+    {
+      "source_id": "system-design-core",
+      "display_text": "Kleppmann (DDIA) · Meta Memcache Scaling Paper (NSDI)",
+      "url": "https://dataintensive.net/"
+    }
+  ]
+}

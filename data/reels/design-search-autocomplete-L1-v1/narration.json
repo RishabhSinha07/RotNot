@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Design Google Search Autocomplete. Every single keystroke fires a query — tens of thousands of prefix requests per second — and ranked suggestions must appear in under fifty milliseconds, or typing feels laggy."
+    },
+    {
+      "id": "topk_trie",
+      "text": "Store prefixes in an in-memory Trie, never traversing the whole subtree at query time. Instead, precompute and cache the Top Five suggestions directly on every Trie node. Typing S, Y, S walks just three pointers and returns the Top Five instantly in constant time — under five milliseconds."
+    },
+    {
+      "id": "offline_pipeline",
+      "text": "Never mutate the live Trie on every user search — write locks would stall readers. Instead, log search queries asynchronously to a data pipeline, aggregate frequencies offline every hour, build a fresh immutable Trie snapshot, and swap it cleanly into RAM plus browser and edge caches with one hundred fifty millisecond client debouncing."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Three sharp tradeoffs: Precomputed Top-K Tries trade slight extra RAM for five-millisecond reads, Offline Snapshot Swaps remove read-write lock contention, and Client Debouncing plus Edge Caching cuts QPS by over seventy percent."
+    }
+  ]
+}

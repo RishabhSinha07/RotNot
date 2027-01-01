@@ -1,0 +1,10 @@
+{
+  "id": "blood-ai-agent-language-L1-v1",
+  "concept_id": "blood-ai-agent-language",
+  "renderer": "remotion",
+  "title": "Is This the First Programming Language Built for AI Agents?",
+  "credits": {
+    "source": "Anomaly · github.com/anomalyco/blood (Algebraic Effects & AI-First Compilers)",
+    "url": "https://github.com/anomalyco/blood"
+  }
+}

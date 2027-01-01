@@ -29,7 +29,8 @@ The router inspects domain, tags, title, and description and outputs:
 - **`template`:** e.g., `math-vector-proof`, `two-phase-leetcode`, `swe-architecture-code`, `editorial-data-chart`, `3d-world-simulation`, `character-storytelling`, `cinematic-3d-interview`
 - **`playbook`:** Read the matched renderer playbook before writing any code:
   - **Manim (AI/ML, Math, Proofs):** [renderers/manim.md](renderers/manim.md)
-  - **Remotion (SWE, System Design, 2-Phase LeetCode):** [renderers/remotion.md](renderers/remotion.md)
+  - **Remotion Kinetic-Visual (Active Default for Tech/Hardware Explainers — ZERO slide decks):** [renderers/kinetic-visual.md](renderers/kinetic-visual.md)
+  - **Remotion (2-Phase LeetCode & Legacy SWE — static slide decks disabled in `data/config.json`):** [renderers/remotion.md](renderers/remotion.md)
   - **HTML + SVG + GSAP (Finance, Quant, Editorial Data):** [renderers/html-gsap.md](renderers/html-gsap.md)
   - **Three.js WebGL 3D (Cars, Drones, Biotech, 3D Physics):** [renderers/threejs.md](renderers/threejs.md)
   - **Puppet 2D (Storytelling, Psychology, Character Explainers):** [renderers/puppet-2d.md](renderers/puppet-2d.md)

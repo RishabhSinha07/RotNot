@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "A customer taps Pay ninety-nine dollars. The server charges their card, but Wi-Fi drops before the two hundred OK returns. The client retries automatically — and you just double-charged them one hundred ninety-eight dollars."
+    },
+    {
+      "id": "idempotency_key",
+      "text": "The fix is a client-generated Idempotency Key — a UUID attached to the request header. On first arrival, commit the charge and store the key and response inside the same database transaction. When the retry arrives with that same UUID, short-circuit immediately and replay the saved two hundred OK without touching the ledger."
+    },
+    {
+      "id": "concurrent_race",
+      "text": "Now the Senior interview trap: what if two retries arrive at the exact same millisecond, before the first finishes? Enforce a unique constraint on the idempotency key with an in-progress lock state. The second request waits or gets a four oh nine Conflict, guaranteeing exactly-once execution."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "In production, at-least-once retries paired with idempotency keys beat distributed two-phase commit — far simpler and faster than true distributed exactly-once. Just expire stored keys with a twenty-four hour TTL so your table stays lean."
+    }
+  ]
+}

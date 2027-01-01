@@ -1,0 +1,16 @@
+{
+  "beats": [
+    {
+      "id": "rational",
+      "text": "Why do sunflowers, pinecones, and galaxies all share Fibonacci numbers? Try placing each new seed at a simple angle, like one hundred thirty-five degrees. Every seed stacks into eight rigid spokes, wasting huge dark gaps of sunlight."
+    },
+    {
+      "id": "golden_lock",
+      "text": "Now sweep the angle to the most irrational number in math: the Golden Angle, one hundred thirty-seven point five degrees — three sixty divided by phi squared. Instantly, the gaps vanish, locking into twenty-one clockwise and thirty-four counter-clockwise Fibonacci spirals."
+    },
+    {
+      "id": "dome_3d",
+      "text": "Lift that exact rule into three dimensions, and nature builds pinecones, cacti, and blooms with maximum packing density and zero overlap. One simple angle, endless efficiency."
+    }
+  ]
+}

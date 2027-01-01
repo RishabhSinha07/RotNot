@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Keyword search misses meaning. Searching for heart attack symptoms completely misses documents saying myocardial infarction. Embeddings map meaning into high-dimensional vectors, but exact brute-force cosine similarity across fifty million vectors takes several seconds."
+    },
+    {
+      "id": "hnsw_graph",
+      "text": "Vector databases solve this with HNSW — Hierarchical Navigable Small World graphs. Think of an expressway stacked above local streets: a query enters the sparse top layer, takes giant greedy leaps straight into the right neighborhood, and descends to dense Layer Zero for millisecond approximate nearest neighbors."
+    },
+    {
+      "id": "hybrid_rerank",
+      "text": "Here is the production secret: pure vectors miss exact product codes and IDs. Top RAG pipelines run Hybrid Search — combining BM25 keyword hits and HNSW vector hits through Reciprocal Rank Fusion, then scoring the top fifty candidates with a precision Cross-Encoder Reranker down to the final five."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "State both tradeoffs clearly. HNSW trades heavy RAM for speed, giving you an efSearch dial to tune recall versus latency. And Hybrid Search plus reranking lifts retrieval precision by fifteen to twenty-five percent for roughly forty extra milliseconds."
+    }
+  ]
+}

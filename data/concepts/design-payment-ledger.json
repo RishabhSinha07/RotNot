@@ -1,0 +1,13 @@
+{
+  "id": "design-payment-ledger",
+  "title": "Design a Payment Ledger (Stripe)",
+  "domain_ids": ["system-design"],
+  "one_liner": "Guarantee zero lost or double-charged dollars using append-only Double-Entry Ledgers, Idempotency Keys, Transactional Outbox events, and daily reconciliation.",
+  "tags": ["system-design", "case-study", "payments", "ledger", "idempotency"],
+  "prerequisites": [
+    {"concept_id": "idempotency-keys-retries", "strength": "required"},
+    {"concept_id": "cdc-transactional-outbox", "strength": "required"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-payment-ledger-L1-v1"], "L2": [], "L3": []}
+}

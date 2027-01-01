@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "id": "prompt",
+      "text": "Running a SQL LIKE query for distributed cache across five hundred million documents forces a full-text scan. Because B-Trees cannot match mid-string keywords, your database crawls every single row on disk and stalls for tens of seconds."
+    },
+    {
+      "id": "inverted_index",
+      "text": "Elasticsearch and Lucene flip this with an Inverted Index. Every document is tokenized and stemmed into terms mapped to sorted posting lists of document IDs. Searching distributed AND cache simply intersects two tiny sorted lists in milliseconds, ranked by BM25 relevance."
+    },
+    {
+      "id": "scatter_gather",
+      "text": "At billion-document scale, a single node breaks, so you shard the index across search nodes. A coordinator runs Scatter-Gather: it fans the query to all shards in parallel, each returns its local top ten BM25 hits, and the coordinator merges them into the global top ten."
+    },
+    {
+      "id": "tradeoffs",
+      "text": "Keep this architecture boundary clear. An Inverted Index delivers millisecond keyword and boolean filtering with a near-real-time one-second refresh lag. Never treat it as primary storage — keep your SQL database as the ACID source of truth, synced via a CDC Outbox."
+    }
+  ]
+}

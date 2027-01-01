@@ -1,0 +1,10 @@
+{
+  "id": "search-inverted-indexes",
+  "title": "Full-Text Search & Inverted Indexes",
+  "domain_ids": ["system-design"],
+  "one_liner": "Turn millisecond keyword search across billions of documents from O(N) scans into tokenized posting-list intersections and BM25 scatter-gather.",
+  "tags": ["system-design", "search", "inverted-index", "elasticsearch", "bm25"],
+  "prerequisites": [{"concept_id": "database-indexing-btree-lsm", "strength": "recommended"}],
+  "source_ids": ["system-design-specialized"],
+  "reels": {"L1": ["search-inverted-indexes-L1-v1"], "L2": [], "L3": []}
+}

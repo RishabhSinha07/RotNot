@@ -1,0 +1,57 @@
+{
+  "voice": "narrator_chris",
+  "beats": [
+    {
+      "id": "s01_python_ascii",
+      "text": "Every coding language we use today was built for humans typing."
+    },
+    {
+      "id": "s02_six_logos",
+      "text": "Python, Rust, JavaScript, C, Go — all designed around human ergonomics."
+    },
+    {
+      "id": "s03_agent_cascade",
+      "text": "Then AI agents showed up, firing a hundred edit loops back to back."
+    },
+    {
+      "id": "s04_cargo_floor",
+      "text": "On a big Rust repo, one check takes nearly seven seconds. For you, a sip of coffee — for an agent, a brick wall."
+    },
+    {
+      "id": "s05_blood_intro",
+      "text": "So the OpenCode team built Blood — an experimental language engineered for AI agents first."
+    },
+    {
+      "id": "s06_dep_web",
+      "text": "Edit one function, and instead of re-checking fifteen hundred files, it verifies just that single definition in milliseconds."
+    },
+    {
+      "id": "s07_folder_rise",
+      "text": "Every function also declares its side effects upfront. Touch a file on disk without declaring it,"
+    },
+    {
+      "id": "s08_reject_slam",
+      "text": "and the compiler rejects it instantly — before a single test even runs."
+    },
+    {
+      "id": "s09_shrink_deck",
+      "text": "When a test fails across ten thousand rows, Blood automatically keeps shrinking the failing input,"
+    },
+    {
+      "id": "s10_pages_bug",
+      "text": "pinpointing the exact one-line integer bug with zero stack-trace noise."
+    },
+    {
+      "id": "s11_retro_racer",
+      "text": "No garbage collector, no Rust lifetime battles — yet LLVM compiles it fast enough for a sixty-FPS 3D racer,"
+    },
+    {
+      "id": "s12_doom_wall",
+      "text": "and even shrinks Doom down to a fifty-four kilobyte WebAssembly module."
+    },
+    {
+      "id": "s13_star_debate",
+      "text": "Full honesty: Blood is still pre-alpha and not production-ready yet. So what wins next — Rust, Python, or an AI-native language?"
+    }
+  ]
+}

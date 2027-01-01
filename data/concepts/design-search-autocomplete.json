@@ -1,0 +1,13 @@
+{
+  "id": "design-search-autocomplete",
+  "title": "Design Search Autocomplete (Typeahead)",
+  "domain_ids": ["system-design"],
+  "one_liner": "Return top-5 search suggestions under 50ms per keystroke using precomputed Top-K Trie caches, client debouncing, and offline log-aggregation rebuilds.",
+  "tags": ["system-design", "case-study", "autocomplete", "trie", "caching"],
+  "prerequisites": [
+    {"concept_id": "search-inverted-indexes", "strength": "recommended"},
+    {"concept_id": "caching-and-invalidation", "strength": "required"}
+  ],
+  "source_ids": ["system-design-case-studies"],
+  "reels": {"L1": ["design-search-autocomplete-L1-v1"], "L2": [], "L3": []}
+}
